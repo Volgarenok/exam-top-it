@@ -2,5 +2,5 @@
 
 int main()
 {
-  std::cout << "dobsov.sergey\n";
+  std::cout << "dobsov.serge\n";
 }
