@@ -9,3 +9,4 @@ int main()
   std::cout << "Сяп, на связи :call:\n";
 }
 
+
