@@ -2,5 +2,5 @@
 
 int main()
 {
-  std::cout << "hahahahha\n";
+  std::cout << "hahahahha!!\n";
 }
