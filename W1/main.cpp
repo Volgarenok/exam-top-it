@@ -1,10 +1,14 @@
 #include <iostream>
 #include <string>
 
-int main(string trait)
+void append(int* a, int b, size_t& size);
+void add(int* a, int*b, int& na, int nb);
+void get_maxln(int* a, size_t size);
+
+int main(std::string trait)
 {
   int res_size = 0;
-  int num = 0;
+  size_t num = 0;
   int *res = new int[1];
   int *sizes = new int[1];
   while (!std::cin.eof())
@@ -22,11 +26,11 @@ int main(string trait)
   }
   if (trait == "size")
   {
-    std::cout<<res_size;
+    std::cout<<res_size<<"\n";
   }
   if (trait=="maxln")
   {
-    std::cout<<get_maxln(sizes, num);
+    get_maxln(sizes, num);
   }
   return 0;
 }
@@ -39,9 +43,11 @@ void append(int* a, int b, size_t& size)
     newres[i] = a[i];
   }
   newres[size] = b;
-  delete[] a;
+  int tmp;
+  tmp = *a;
   *a = *newres;
-  *newres = nullptr;
+  *newres = tmp;
+  delete[] newres;
   size++;
 }
 
@@ -59,13 +65,15 @@ void add(int* a,int* b, int& na, int nb)
       newres[i] = b[i-na];
     }
   }
-  delete[] a;
+  int tmp;
+  tmp = *a;
   *a = *newres;
-  *newres = nullptr;
+  *newres = tmp;
+  delete[] newres;
   na = na+nb;
 }
 
-int get_maxln(int *a, size_t size)
+void get_maxln(int *a, size_t size)
 {
   int mx = 0;
   for (size_t i = 0; i<size; i++)
@@ -75,5 +83,5 @@ int get_maxln(int *a, size_t size)
       mx = a[i];
     }
   }
-  return mx;
+  std::cout<<mx<<"\n";
 }
