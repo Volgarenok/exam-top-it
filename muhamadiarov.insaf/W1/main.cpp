@@ -28,7 +28,7 @@ namespace muhamadiarov
       {
         isNegativeNumbers = true;
       }
-      if (ch < '0' || ch > '9')
+      if ((ch < '0' || ch > '9') && ch != '-')
       {
         delete [] massiveNumbers;
 	throw std::invalid_argument("failed to read numeric data");
@@ -158,4 +158,5 @@ int main(int argc, char* argv[])
     std::cerr << "There are not elements\n";
     return 3;
   }
+  return 0;
 }
