@@ -22,16 +22,47 @@ int main(int argc, char* argv[]) {
         return 11;
     }
 
+    std::vector<int> all_elements;
+
     for (const auto& file_name : input_files) {
         std::ifstream in(file_name);
         if (!in.is_open()) {
             std::cerr << "Cannot open input file: " << file_name << std::endl;
             return 11;
         }
+
+        while (in) {
+            int size = 0;
+            if (!(in >> size)) {
+                break;
+            }
+
+            std::vector<int> seq;
+            for (int i = 0; i < size; ++i) {
+                int value = 0;
+                if (!(in >> value)) {
+                    std::cerr << "Error reading element" << std::endl;
+                    return 13;
+                }
+                seq.push_back(value);
+                all_elements.push_back(value);
+            }
+
+            out << seq.size();
+            for (int val : seq) {
+                out << " " << val;
+            }
+            out << std::endl;
+        }
         in.close();
     }
 
-    std::cout << "Files opened successfully" << std::endl;
+    out.close();
+
+    if (all_elements.empty()) {
+        std::cerr << "No elements" << std::endl;
+        return 3;
+    }
 
     return 0;
 }
