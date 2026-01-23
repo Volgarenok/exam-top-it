@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -27,19 +28,14 @@ struct Sequence
 };
 
 constexpr int kExitOk = 0;
-constexpr int kExitNoMemory = 1;
 constexpr int kExitParseError = 2;
 constexpr int kExitNoElements = 3;
 constexpr int kExitBadArgs = 4;
-constexpr int kExitUnknownTrait = 5;
 constexpr int kExitEmptyInput = 6;
 constexpr int kExitPrematureEof = 7;
 
 Trait parseTrait(const std::string& trait);
 ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token);
-std::size_t countPositive(const Sequence& sequence);
-std::size_t countNegative(const Sequence& sequence);
-std::size_t computeTrait(const Sequence& sequence, Trait trait);
 
 }
 
@@ -60,9 +56,59 @@ int main(int argc, char* argv[])
     return kExitOk;
   }
 
-  (void)trait;
+  if (trait != Trait::kSize)
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    return kExitOk;
+  }
 
-  std::cout << "<NOT SUPPORT>" << std::endl;
+  bool saw_any_token = false;
+  bool saw_any_element = false;
+  std::size_t total_size = 0;
+
+  while (true)
+  {
+    Sequence sequence;
+    const ReadStatus status = readSequence(std::cin, sequence, saw_any_token);
+
+    if (status == ReadStatus::kEofBeforeSequence)
+    {
+      break;
+    }
+
+    if (status == ReadStatus::kParseError)
+    {
+      std::cerr << "Failed to parse input number" << std::endl;
+      return kExitParseError;
+    }
+
+    if (status == ReadStatus::kPrematureEof)
+    {
+      std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
+      return kExitPrematureEof;
+    }
+
+    if (!sequence.items.empty())
+    {
+      saw_any_element = true;
+    }
+
+    total_size += sequence.items.size();
+  }
+
+  if (!saw_any_token)
+  {
+    std::cerr << "Input is empty" << std::endl;
+    return kExitEmptyInput;
+  }
+
+  if (!saw_any_element)
+  {
+    std::cerr << "No elements provided" << std::endl;
+    return kExitNoElements;
+  }
+
+  std::cout << total_size << std::endl;
   return kExitOk;
 }
 
@@ -88,29 +134,48 @@ Trait parseTrait(const std::string& trait)
 
 ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token)
 {
-  (void)input;
-  (void)sequence;
-  (void)saw_any_token;
-  return ReadStatus::kEofBeforeSequence;
+  long long size_ll = 0;
+  if (!(input >> size_ll))
+  {
+    if (input.eof())
+    {
+      return ReadStatus::kEofBeforeSequence;
+    }
+    return ReadStatus::kParseError;
+  }
+
+  saw_any_token = true;
+
+  if (size_ll < 0)
+  {
+    return ReadStatus::kParseError;
+  }
+
+  if (size_ll > static_cast <long long>(std::numeric_limits <std::size_t>::max()))
+  {
+    return ReadStatus::kParseError;
+  }
+
+  const std::size_t size = static_cast <std::size_t>(size_ll);
+  sequence.items.clear();
+
+  sequence.items.reserve(size);
+
+  for (std::size_t i = 0; i < size; ++i)
+  {
+    int value = 0;
+    if (!(input >> value))
+    {
+      if (input.eof())
+      {
+        return ReadStatus::kPrematureEof;
+      }
+      return ReadStatus::kParseError;
+    }
+    sequence.items.push_back(value);
+  }
+
+  return ReadStatus::kOk;
 }
 
-std::size_t countPositive(const Sequence& sequence)
-{
-  (void)sequence;
-  return 0;
-}
-
-std::size_t countNegative(const Sequence& sequence)
-{
-  (void)sequence;
-  return 0;
-}
-
-std::size_t computeTrait(const Sequence& sequence, Trait trait)
-{
-  (void)sequence;
-  (void)trait;
-  return 0;
-}
-
-}
+}  // namespace
