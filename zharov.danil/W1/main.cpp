@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cstring>
 
-namespace zharov 
+namespace zharov
 {
   void destroy(size_t ** arr, size_t len);
   void extend(size_t *** arr_str, size_t old_size, size_t new_size);
