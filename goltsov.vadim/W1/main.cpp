@@ -251,6 +251,7 @@ int main(int argc, char** argv)
   else if (strcmp(trait, "maxln") && strcmp(trait, "maxseq") && strcmp(trait, "minln") && strcmp(trait, "minseq")
     && strcmp(trait, "medianln") && strcmp(trait, "sum-negative") && strcmp(trait, "sum-positive") && strcmp(trait, "dobsov"))
   {
+    delete[] all_el;
     return 5;
     std::cerr << "<NOT SUPPORT>" << '\n';
   }
