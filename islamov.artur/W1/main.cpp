@@ -8,12 +8,13 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string arg = argv[1];
-  if (arg != "size") {
+  if (arg != "size" && arg != "maxln") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     return 5;
   }
   std::vector<std::vector<long>> seqs;
   long total = 0;
+  long max_len = 0;
   bool has_input = false;
   while (true) {
     long n = 0;
@@ -32,6 +33,9 @@ int main(int argc, char* argv[]) {
     if (n < 0) {
       std::cerr << "Error: failed to parse number" << std::endl;
       return 2;
+    }
+    if (n > max_len) {
+      max_len = n;
     }
     std::vector<long> seq;
     try {
@@ -72,6 +76,10 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: no elements found" << std::endl;
     return 3;
   }
-  std::cout << total << std::endl;
+  if (arg == "size") {
+    std::cout << total << std::endl;
+  } else if (arg == "maxln") {
+    std::cout << max_len << std::endl;
+  }
   return 0;
 }
