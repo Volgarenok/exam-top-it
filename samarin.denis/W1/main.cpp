@@ -29,6 +29,14 @@ int main(int argc, char* argv[]) {
   const char* trait = argv[1];
 
   SequencesData data = readAllSequences();
+  checkOnlyEmpty(data);
+  bool is_supported = (strcmp(trait, "size") == 0 || strcmp(trait, "minseq") == 0 || strcmp(trait,"sum-positive") == 0);
+
+  if (!is_supported) {
+    std::cerr << "Error: Trait not supported" << std::endl;
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    return ERR_BAD_TRAIT;
+  }
 }
 
 void exitWithError(int code) {
@@ -142,4 +150,39 @@ SequencesData readAllSequences() {
   result.sizes = sizes;
   result.count = count;
   return result;
+}
+
+void freeSequences(SequencesData data) {
+  if (data.data) {
+    for (int i = 0; i < data.count; ++i) {
+      delete[] data.data[i];
+    }
+    delete[] data.data;
+  }
+  if (data.sizes) delete[] data.sizes;
+}
+
+int getSumPositive(const SequencesData& data) {
+  int sum = 0;
+  for (int i = 0; i < data.count; ++i) {
+    for (int j = 0; j < data.sizes[i]; ++j) {
+      if (data.data[i][j] > 0) sum += data.data[i][j];
+    }
+  }
+  return sum;
+}
+
+void checkOnlyEmpty(const SequencesData& data) {
+  if (data.count > 0) {
+    bool has_elements = false;
+    for (int i = 0; i < data.count; ++i) {
+      if (data.sizes[i] > 0) {
+        has_elements = true;
+        break;
+      }
+    }
+    if (!has_elements) {
+      exitWithError(ERR_ONLY_EMPTY);
+    }
+  }
 }
