@@ -151,3 +151,156 @@ void khasnulin::minseq(std::ostream &out, seq **seqs, size_t size)
     out << ' ' << shortest->nums[i];
   }
 }
+
+void khasnulin::negative(std::ostream &out, seq **seqs, size_t size)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      if (seqs[i]->nums[j] < 0)
+        ++count;
+    }
+  }
+  out << count;
+}
+
+void khasnulin::positive(std::ostream &out, seq **seqs, size_t size)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      if (seqs[i]->nums[j] > 0)
+        ++count;
+    }
+  }
+  out << count;
+}
+
+void khasnulin::medianln(std::ostream &out, seq **seqs, size_t size)
+{
+  if (size == 0)
+  {
+    out << "0.0";
+    return;
+  }
+
+  size_t *lengths = new size_t[size];
+  for (size_t i = 0; i < size; ++i)
+  {
+    lengths[i] = seqs[i]->size;
+  }
+
+  for (size_t i = 0; i < size - 1; ++i)
+  {
+    for (size_t j = 0; j < size - 1 - i; ++j)
+    {
+      if (lengths[j] > lengths[j + 1])
+      {
+        size_t tmp = lengths[j];
+        lengths[j] = lengths[j + 1];
+        lengths[j + 1] = tmp;
+      }
+    }
+  }
+
+  double med;
+  if (size % 2 == 0)
+  {
+    size_t mid1 = size / 2 - 1;
+    size_t mid2 = size / 2;
+    med = (static_cast<double>(lengths[mid1]) + static_cast<double>(lengths[mid2])) / 2.0;
+  }
+  else
+  {
+    med = static_cast<double>(lengths[size / 2]);
+  }
+
+  out << med;
+
+  delete[] lengths;
+}
+
+void khasnulin::empty(std::ostream &out, seq **seqs, size_t size)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    if (seqs[i]->size == 0)
+      ++count;
+  }
+  out << count;
+}
+
+void khasnulin::sum_negative(std::ostream &out, seq **seqs, size_t size)
+{
+  long long total = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      if (seqs[i]->nums[j] < 0)
+        total += seqs[i]->nums[j];
+    }
+  }
+  out << total;
+}
+
+void khasnulin::sum_positive(std::ostream &out, seq **seqs, size_t size)
+{
+  long long total = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      if (seqs[i]->nums[j] > 0)
+        total += seqs[i]->nums[j];
+    }
+  }
+  out << total;
+}
+
+void khasnulin::average(std::ostream &out, seq **seqs, size_t size)
+{
+  long long sum = 0;
+  size_t count = 0;
+
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      sum += seqs[i]->nums[j];
+      ++count;
+    }
+  }
+
+  if (count == 0)
+  {
+    out << "0.0";
+    return;
+  }
+
+  double avg = static_cast<double>(sum) / static_cast<double>(count);
+  out << avg;
+}
+
+void khasnulin::dobsov(std::ostream &out, seq **seqs, size_t size)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    long long seq_sum = 0;
+    for (size_t j = 0; j < seqs[i]->size; ++j)
+    {
+      seq_sum += seqs[i]->nums[j];
+    }
+    if (seq_sum < 61)
+    {
+      ++count;
+    }
+  }
+  out << count;
+}
