@@ -36,11 +36,19 @@ namespace stepanov {
   void funcSize(Line* data, size_t size, std::ostream& out);
   void funcEmpty(Line* data, size_t size, std::ostream& out);
   void funcDobsov(Line* data, size_t size, std::ostream& out);
+  void funcNegative(Line* data, size_t size, std::ostream& out);
+  void funcPositive(Line* data, size_t size, std::ostream& out);
+  void funcSumNegative(Line* data, size_t size, std::ostream& out);
+  void funcSumPositive(Line* data, size_t size, std::ostream& out);
 
   const CharacteristicFunc characteristics[] = {
       {"size", funcSize},
       {"empty", funcEmpty},
       {"dobsov", funcDobsov},
+      {"negative", funcNegative},
+      {"positive", funcPositive},
+      {"sum-negative", funcSumNegative},
+      {"sum-positive", funcSumPositive},
   };
   const size_t characteristicsSize = sizeof(characteristics) / sizeof(characteristics[0]);
 }
@@ -250,4 +258,56 @@ void stepanov::funcDobsov(Line* data, size_t size, std::ostream& out)
     }
   }
   out << count << '\n';
+}
+
+void stepanov::funcNegative(Line* data, size_t size, std::ostream& out)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; i++) {
+    for (size_t j = 0; j < data[i].size; j++) {
+      if (data[i].data[j] < 0) {
+        count++;
+      }
+    }
+  }
+  out << count << '\n';
+}
+
+void stepanov::funcPositive(Line* data, size_t size, std::ostream& out)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; i++) {
+    for (size_t j = 0; j < data[i].size; j++) {
+      if (data[i].data[j] > 0) {
+        count++;
+      }
+    }
+  }
+  out << count << '\n';
+}
+
+void stepanov::funcSumNegative(Line* data, size_t size, std::ostream& out)
+{
+  long long sum = 0;
+  for (size_t i = 0; i < size; i++) {
+    for (size_t j = 0; j < data[i].size; j++) {
+      if (data[i].data[j] < 0) {
+        sum += data[i].data[j];
+      }
+    }
+  }
+  out << sum << '\n';
+}
+
+void stepanov::funcSumPositive(Line* data, size_t size, std::ostream& out)
+{
+  long long sum = 0;
+  for (size_t i = 0; i < size; i++) {
+    for (size_t j = 0; j < data[i].size; j++) {
+      if (data[i].data[j] > 0) {
+        sum += data[i].data[j];
+      }
+    }
+  }
+  out << sum << '\n';
 }
