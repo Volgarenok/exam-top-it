@@ -99,6 +99,26 @@ int main(int argc, char ** argv)
     writeSequence(outFile, allSequences[i], seqSizes[i]);
   }
   outFile.close();
+  if (anyFileFailed)
+  {
+    freeSequences(allSequences, seqSizes, seqCount);
+    return 11;
+  }
+  if (anyFileEmpty)
+  {
+    freeSequences(allSequences, seqSizes, seqCount);
+    return 12;
+  }
+  if (incompleteSequence)
+  {
+    freeSequences(allSequences, seqSizes, seqCount);
+    return 13;
+  }
+  if (seqCount == 0)
+  {
+    freeSequences(allSequences, seqSizes, seqCount);
+    return 3;
+  }
 }
 
 bool sedov::strEqual(const char * a, const char * b)
