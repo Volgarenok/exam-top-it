@@ -9,6 +9,16 @@ namespace petrov
 
 }
 
+int* petrov::extendLen(int* old, size_t k)
+{
+  int* arr = new int[k + 5];
+  for(size_t i =0; i < k; ++i)
+  {
+    arr[i] = old[i];
+  }
+  delete[] old;
+  return arr;
+}
 
 int main(int argc, char** argv)
 {
@@ -19,23 +29,25 @@ int main(int argc, char** argv)
   }
   char* trait = argv[1];
 
-  const char* h[16];
-  h[0]="size";
-  h[1]="median";
-  h[2]="maxln";
-  h[3]="maxseq";
-  h[4]="minln";
-  h[5]="minseq";
-  h[6]="negative";
-  h[7]="positive";
-  h[8]="medianln";
-  h[9]="empty";
-  h[10]="sum-negative";
-  h[11]="sum-positive";
-  h[12]="average";
-  h[13]="sigma";
-  h[14]="dobsov";
-  h[15]="all";
+  const char * h[] =
+  {
+    "size",
+    "median",
+    "maxln",
+    "maxseq",
+    "minln",
+    "minseq",
+    "negative",
+    "positive",
+    "medianln",
+    "empty",
+    "sum-negative",
+    "sum-positive",
+    "average",
+    "sigma",
+    "dobsov",
+    "all"
+  };
 
   for(size_t i = 0; i < 12; ++i)
   {
@@ -43,13 +55,14 @@ int main(int argc, char** argv)
     {
       break;
     }
-    std::cerr << "bad haracteristic\n";
+    std::cerr << "bad input\n";
     return 5;
   }
 
   int** seqs = nullptr;
   size_t* lens = nullptr;
   size_t scounts = 0;
+
 
   return 0;
 }
