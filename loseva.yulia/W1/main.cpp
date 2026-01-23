@@ -217,3 +217,13 @@ void calculate(const Collection& col, const std::string& trait)
     }
     else exit(5);
 }
+int main(int argc, char* argv[])
+{
+    if (argc != 2) return 4;
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(NULL);
+    Collection col;
+    read_input(col);
+    calculate(col, argv[1]);
+    return 0;
+}
