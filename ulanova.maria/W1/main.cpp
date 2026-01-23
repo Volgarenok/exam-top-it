@@ -1,4 +1,8 @@
 #include <iostream>
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <limits>
 namespace ulanova
 {
   struct Num
@@ -23,7 +27,23 @@ namespace ulanova
     }
     return true;
   }
+  int run(int argc, char* argv[])
+  {
+    if (!checkArguments(argc,argv))
+    {
+      return 4;
+    }
+    const char* trait = argv[1];
+    if (std::strcmp(trait,"size")!=0)
+    {
+      std::cout<< "NOT SSUPPORT\n";
+      return 0;
+    }
+    std::cout<< "0\n"
+    return 0;
+  }
 }
-int main()
+int main(int argc, int argv)
 {
+  return ulanova::run(argc,argv);
 }
