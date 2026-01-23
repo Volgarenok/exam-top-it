@@ -1,4 +1,5 @@
 #include <iostream>
+#include <new>
 
 namespace yalovsky
 {
@@ -120,86 +121,86 @@ namespace yalovsky
   }
 
   void FreeSequences(Sequence** sequences, int total_sequences)
-	{
-		if (sequences != nullptr)
-		{
-			for (int i = 0; i < total_sequences; ++i)
-			{
-				if (sequences[i] != nullptr)
-				{
-					if (sequences[i]->elements != nullptr)
-					{
-						delete[] sequences[i]->elements;
-					}
-					delete sequences[i];
-				}
-			}
-			delete[] sequences;
-		}
-	}
+  {
+    if (sequences != nullptr)
+    {
+      for (int i = 0; i < total_sequences; ++i)
+      {
+        if (sequences[i] != nullptr)
+        {
+          if (sequences[i]->elements != nullptr)
+          {
+            delete[] sequences[i]->elements;
+          }
+          delete sequences[i];
+        }
+      }
+      delete[] sequences;
+    }
+  }
 
-	bool IsTraitSupported(const char* trait)
-	{
-		if (trait == nullptr)
-		{
-			return false;
-		}
+  bool IsTraitSupported(const char* trait)
+  {
+    if (trait == nullptr)
+    {
+      return false;
+    }
 
-		const bool is_size = (trait[0] == 's' && trait[1] == 'i' && trait[2] == 'z' &&
-													trait[3] == 'e' && trait[4] == '\0');
-		const bool is_positive = (trait[0] == 'p' && trait[1] == 'o' && trait[2] == 's' &&
-															trait[3] == 'i' && trait[4] == 't' && trait[5] == 'i' &&
-															trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
-		const bool is_negative = (trait[0] == 'n' && trait[1] == 'e' && trait[2] == 'g' &&
-															trait[3] == 'a' && trait[4] == 't' && trait[5] == 'i' &&
-															trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
+    const bool is_size = (trait[0] == 's' && trait[1] == 'i' && trait[2] == 'z' &&
+                          trait[3] == 'e' && trait[4] == '\0');
+    const bool is_positive = (trait[0] == 'p' && trait[1] == 'o' && trait[2] == 's' &&
+                              trait[3] == 'i' && trait[4] == 't' && trait[5] == 'i' &&
+                              trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
+    const bool is_negative = (trait[0] == 'n' && trait[1] == 'e' && trait[2] == 'g' &&
+                              trait[3] == 'a' && trait[4] == 't' && trait[5] == 'i' &&
+                              trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
 
-		return is_size || is_positive || is_negative;
-	}
+    return is_size || is_positive || is_negative;
+  }
 
-	void ProcessSize(Sequence** sequences, int total_sequences)
-	{
-		int total = 0;
-		for (int i = 0; i < total_sequences; ++i)
-		{
-			total += sequences[i]->size;
-		}
-		std::cout << total << std::endl;
-	}
+  void ProcessSize(Sequence** sequences, int total_sequences)
+  {
+    int total = 0;
+    for (int i = 0; i < total_sequences; ++i)
+    {
+      total += sequences[i]->size;
+    }
+    std::cout << total << std::endl;
+  }
 
-	void ProcessPositive(Sequence** sequences, int total_sequences)
-	{
-		int count = 0;
-		for (int i = 0; i < total_sequences; ++i)
-		{
-			for (int j = 0; j < sequences[i]->size; ++j)
-			{
-				if (sequences[i]->elements[j] > 0)
-				{
-					++count;
-				}
-			}
-		}
-		std::cout << count << std::endl;
-	}
+  void ProcessPositive(Sequence** sequences, int total_sequences)
+  {
+    int count = 0;
+    for (int i = 0; i < total_sequences; ++i)
+    {
+      for (int j = 0; j < sequences[i]->size; ++j)
+      {
+        if (sequences[i]->elements[j] > 0)
+        {
+          ++count;
+        }
+      }
+    }
+    std::cout << count << std::endl;
+  }
 
-	void ProcessNegative(Sequence** sequences, int total_sequences)
-	{
-		int count = 0;
-		for (int i = 0; i < total_sequences; ++i)
-		{
-			for (int j = 0; j < sequences[i]->size; ++j)
-			{
-				if (sequences[i]->elements[j] < 0)
-				{
-					++count;
-				}
-			}
-		}
-		std::cout << count << std::endl;
-	}
+  void ProcessNegative(Sequence** sequences, int total_sequences)
+  {
+    int count = 0;
+    for (int i = 0; i < total_sequences; ++i)
+    {
+      for (int j = 0; j < sequences[i]->size; ++j)
+      {
+        if (sequences[i]->elements[j] < 0)
+        {
+          ++count;
+        }
+      }
+    }
+    std::cout << count << std::endl;
+  }
 
-	void ProcessUnsupported()
+  void ProcessUnsupported()
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
   }
