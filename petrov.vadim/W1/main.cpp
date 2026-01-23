@@ -43,9 +43,14 @@ void petrov::maxseq(int** seq, size_t* lens, size_t k)
 void petrov::minseq(int** seq, size_t* lens, size_t k)
 {
   size_t m = 0;
-  for (size_t i = 1; i < k; ++i)
+  while (m < k && lens[m] == 0)
   {
-    if (lens[i] < lens[m])
+    m++;
+  }
+
+  for (size_t i = m + 1; i < k; ++i)
+  {
+    if (lens[i] > 0 && lens[i] < lens[m])
     {
       m = i;
     }
