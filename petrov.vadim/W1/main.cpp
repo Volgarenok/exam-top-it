@@ -11,6 +11,22 @@ namespace petrov
   void minseq(int** seq, size_t* lens, size_t k);
 }
 
+bool compare(const char* a, const char* b)
+{
+  while (*a != '\0' && *b != '\0')
+  {
+    if (*a != *b)
+    {
+      return false;
+    }
+    ++a;
+    ++b;
+  }
+
+  return (*a == '\0' && *b == '\0');
+}
+
+
 size_t petrov::size(size_t* lens, size_t k)
 {
   size_t res = 0;
