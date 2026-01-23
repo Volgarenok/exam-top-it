@@ -41,7 +41,7 @@ namespace gordejchik
     list.sequences[list.count].data = data;
     list.sequences[list.count].size = size;
     ++list.count;
-    return 1;
+    return true;
   }
   
   int getTotalSize(const SequenceList &list)
@@ -124,7 +124,7 @@ namespace gordejchik
   
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
-  if (std::strcmp(trait, "size") == 0) {
+    if (std::strcmp(trait, "size") == 0) {
       std::cout << getTotalSize(list) << "\n";
     } else if (std::strcmp(trait, "maxln") == 0) {
       std::cout << getMaxLength(list) << "\n";
@@ -142,7 +142,8 @@ namespace gordejchik
   }
 }
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) 
+  {
   if (argc != 2) {
   	std::cerr << "Error - incorrect number of arguments\n";
   	return 4;
@@ -203,7 +204,7 @@ int main(int argc, char *argv[]) {
       }
       hasElements = true;
     } else {
-      data = new (std::nothrow) int[1];
+      data = nullptr;
       if (!data) {
         std::cerr << "Error: memory allocation failed\n";
         gordejchik::freeSequenceList(list);
