@@ -7,6 +7,7 @@ namespace kitserov
   void traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize);
   size_t totalSize(size_t* lineSizes, size_t dataSize);
   int* minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& lineSize);
+  int dataSum(int** data, size_t* lineSizes, size_t dataSize);
 }
 
 int main(int argc, char* argv[])
@@ -101,6 +102,11 @@ void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dat
       std::cout << " " << line[i];
     }
     std::cout << '\n';
+    return;
+  }
+  if (strcmp(argv, "average") == 0) {
+    int sum = dataSum(data, lineSizes, dataSize);
+    std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
   }
 }
 
@@ -130,4 +136,15 @@ int* kitserov::minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& li
   }
   lineSize = min;
   return data[index];
+}
+
+int kitserov::dataSum(int** data, size_t* lineSizes, size_t dataSize)
+{
+  int result = 0;
+  for (size_t i = 0; i < dataSize; i++) {
+    for (size_t j = 0; j < lineSizes[i]; j++) {
+      result += data[i][j];
+    }
+  }
+  return result;
 }
