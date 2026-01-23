@@ -147,6 +147,10 @@ int bukreev::readAll(std::istream& in, int*** sequences, size_t** lenghts, size_
     {
       return code;
     }
+    if (code == 8)
+    {
+      break;
+    }
   }
 
   *sequences = seqs;
