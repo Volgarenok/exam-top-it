@@ -43,6 +43,10 @@ int main(int argc, char* argv[]) {
       delete[] lengths;
       return 11;
     }
+    if (file.tellg() == 0) {
+      std::cerr << "Empty file";
+      return 12;
+    }
     while (file >> x) {
       size_t n = x;
       try {
@@ -65,7 +69,7 @@ int main(int argc, char* argv[]) {
           }
           delete[] sequences;
           delete[] lengths;
-          return 7;
+          return 13;
         }
       }
       if (seq_count >= seq_capacity) {
