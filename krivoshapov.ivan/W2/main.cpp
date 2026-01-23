@@ -4,7 +4,46 @@
 
 namespace krivoshapov
 {
+  struct Sequence
+  {
+    int size;
+    int *data;
+  };
 
+  Sequence readSequence(std::istream &input)
+  {
+    Sequence seq;
+    seq.size = 0;
+    seq.data = nullptr;
+
+    int n;
+    if (!(input >> n))
+    {
+      seq.size = -1;
+      return seq;
+    }
+
+    if (n < 0)
+    {
+      seq.size = -2;
+      return seq;
+    }
+
+    if (n == 0)
+    {
+      seq.size = 0;
+      return seq;
+    }
+
+    seq.size = n;
+    seq.data = new int[n];
+    for (int i = 0; i < n; ++i)
+    {
+      input >> seq.data[i];
+    }
+
+    return seq;
+  }
 }
 
 int main(int argc, char *argv[])
@@ -34,10 +73,14 @@ int main(int argc, char *argv[])
       std::cerr << "Error: cannot open input file" << std::endl;
       return 11;
     }
+
+    krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
+    std::cout << "Read sequence with size: " << seq.size << std::endl;
+    delete[] seq.data;
+
     inFile.close();
   }
 
-  outFile << "File processed" << std::endl;
   outFile.close();
   return 0;
 }
