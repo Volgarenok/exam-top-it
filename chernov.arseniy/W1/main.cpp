@@ -13,26 +13,57 @@ int main()
   size_t count = 0;
   size_t * counts = nullptr;
   int result = 0;
+  char * error = nullptr;
   try {
     while (std::cin) {
       size_t line_count = 0;
       std::cin >> line_count;
       int * line_numbers = new int[line_count];
-      for (size_t i = 0; i < line_count; ++i) {
+      for (size_t i = 0; std::cin && (i < line_count); ++i) {
         int n = 0;
         std::cin >> n;
         line_numbers[i] = n;
+      }
+      if (!std::cin) {
+        if (std::cin.eof()) {
+          result = 7;
+          error = "missing elements";
+        } else {
+          result = 2;
+          error = "couldn't find the number";
+        }
+        delete [] line_numbers;
+        break;
       }
       extend(&numbers, count, line_numbers);
       extend(&counts, count, line_count);
       ++count;
     }
+    if (count == 0) {
+      result = 6;
+      error = "empty enter";
+    } else {
+      bool is_empty = true;
+      for (size_t i = 0; i < count; ++i) {
+        if (counts[i] != 0) {
+          is_empty = false;
+          break;
+        }
+      }
+      if (is_empty) {
+        result = 3;
+        error = "there is not a single element";
+      }
+    }
   } catch (const std::bad_alloc & e) {
-    std::cerr << "bad alloc error\n";
     result = 1;
+    error = "bad alloc";
   }
   destroy(&numbers, count);
   delete [] counts;
+  if (!result) {
+    std::cerr << error << "\n";
+  }
   return result;
 }
 
