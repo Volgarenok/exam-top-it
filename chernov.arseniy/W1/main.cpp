@@ -86,7 +86,9 @@ int main(int argc, char** argv)
     result = 1;
     error = "bad alloc";
   }
-  calculate_characteristic(numbers, count, counts, argv[1]);
+  if (!result) {
+    calculate_characteristic(numbers, count, counts, argv[1]);
+  }
   destroy(&numbers, count);
   delete [] counts;
   if (result) {
