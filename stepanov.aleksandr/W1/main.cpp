@@ -24,10 +24,55 @@ namespace stepanov {
       return exitCode;
     }
   };
+
+  struct CharacteristicFunc {
+    const char* name;
+    void (*func)(Line*, size_t, std::ostream&);
+  };
+
+  void funcSize(Line* data, size_t size, std::ostream& out);
+  void funcMedian(Line* data, size_t size, std::ostream& out);
+  void funcMaxLn(Line* data, size_t size, std::ostream& out);
+  void funcMaxSeq(Line* data, size_t size, std::ostream& out);
+  void funcMinLn(Line* data, size_t size, std::ostream& out);
+  void funcMinSeq(Line* data, size_t size, std::ostream& out);
+  void funcNegative(Line* data, size_t size, std::ostream& out);
+  void funcPositive(Line* data, size_t size, std::ostream& out);
+  void funcMedianLn(Line* data, size_t size, std::ostream& out);
+  void funcEmpty(Line* data, size_t size, std::ostream& out);
+  void funcSumNegative(Line* data, size_t size, std::ostream& out);
+  void funcSumPositive(Line* data, size_t size, std::ostream& out);
+  void funcAverage(Line* data, size_t size, std::ostream& out);
+  void funcSigma(Line* data, size_t size, std::ostream& out);
+  void funcDobsov(Line* data, size_t size, std::ostream& out);
+
+  const CharacteristicFunc characteristics[] = {
+    {"size", funcSize},
+    {"median", funcMedian},
+    {"maxln", funcMaxLn},
+    {"maxseq", funcMaxSeq},
+    {"minln", funcMinLn},
+    {"minseq", funcMinSeq},
+    {"negative", funcNegative},
+    {"positive", funcPositive},
+    {"medianln", funcMedianLn},
+    {"empty", funcEmpty},
+    {"sumneg", funcSumNegative},
+    {"sumpos", funcSumPositive},
+    {"average", funcAverage},
+    {"sigma", funcSigma},
+    {"dobsov", funcDobsov},
+  };
+  const size_t characteristicsSize = sizeof(characteristics) / sizeof(characteristics[0]);
 }
 
 int main(int argc, char* argv[])
 {
+  if (argc != 2) {
+    std::cerr << "incorrect arg count\n";
+    return 4;
+  }
+
   size_t lines = 0;
   stepanov::Line* inputs = nullptr;
 
@@ -42,10 +87,24 @@ int main(int argc, char* argv[])
     std::cerr << e.what() << '\n';
     return e.getExitCode();
   }
-  return 0;
+
+  if (strcmp(argv[1], "all") == 0) {
+    for (size_t i = 0; i < stepanov::characteristicsSize; i++) {
+      stepanov::characteristics[i].func(inputs, lines, std::cout);
+    }
+    return 0;
+  }
+  for (size_t i = 0; i < stepanov::characteristicsSize; i++) {
+    if (strcmp(argv[1], stepanov::characteristics[i].name) == 0) {
+      stepanov::characteristics[i].func(inputs, lines, std::cout);
+      return 0;
+    }
+  }
+  std::cout << "<NOT SUPPORT>\n";
+  return 5;
 }
 
-stepanov::Line* readInputs(std::istream& in, size_t& lines)
+stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
 {
   const size_t step = 10;
   size_t capacity = 10;
@@ -93,7 +152,7 @@ stepanov::Line* readInputs(std::istream& in, size_t& lines)
   return mem;
 }
 
-stepanov::Line readLine(std::istream& in)
+stepanov::Line stepanov::readLine(std::istream& in)
 {
   size_t size = 0;
   in >> size;
@@ -132,4 +191,22 @@ void stepanov::cleanup(Line* lines, size_t linesCount)
     delete[] lines[i].data;
   }
   delete[] lines;
+}
+
+void stepanov::funcSize(Line* data, size_t size, std::ostream& out)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; i++) {
+    count += data[i].size;
+  }
+  out << count << '\n';
+}
+
+void stepanov::funcMedian(Line* data, size_t size, std::ostream& out)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; i++) {
+    count += data[i].size;
+  }
+  
 }
