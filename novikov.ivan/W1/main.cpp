@@ -12,10 +12,12 @@ void rm(int ** sequences, size_t size)
 void extend(int *** seq_arr, size_t s, size_t & cap)
 {
   int ** temp = new int * [cap * 2];
-  for (size_t i = 0; i < s; ++i) {
-    temp[i] = (*seq_arr)[i];
+  if (*seq_arr != nullptr) {
+    for (size_t i = 0; i < s; ++i) {
+      temp[i] = (*seq_arr)[i];
+    }
+    delete[] *seq_arr;
   }
-  delete[] *seq_arr;
   *seq_arr = temp;
   cap *= 2;
 }
