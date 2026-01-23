@@ -5,7 +5,20 @@ namespace petrov
 {
   int** extendSeq(int** old, size_t k);
   size_t* extendLen(size_t* old, size_t k);
+  bool checkElements(size_t* lens, size_t k);
 
+}
+
+bool petrov::checkElements(size_t* lens, size_t k)
+{
+  for(size_t i = 0; i < k; ++i)
+  {
+    if(lens[i] > 0)
+    {
+      return true;
+    }
+  }
+  return false;
 }
 
 size_t* petrov::extendLen(size_t* old, size_t k)
@@ -137,7 +150,12 @@ int main(int argc, char** argv)
     }
     seqs[scount] = arr;
     scount++;
-}
+  }
+
+  if (!petrov::checkElements) {
+      std::cerr << "No elements in input\n";
+      return 3;
+  }
 
   return 0;
 }
