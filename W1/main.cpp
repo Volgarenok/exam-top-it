@@ -14,12 +14,28 @@ int main()
       std::cin>>temp_m[i];
     }
     add(res, temp_m, res_size, n);
+    delete [] n;
   }
   
   return 0;
 }
 
-int add(int* a,int* b, int na, int nb)
+void add(int* a,int* b, int& na, int nb)
 {
-  return 0;
+  int *newres = new int[na+nb];
+  for (size_t i = 0; i<na+nb; i++)
+  {
+    if (i<na)
+    {
+      newres[i] = a[i];
+    }
+    else
+    {
+      newres[i] = b[i-na];
+    }
+  }
+  delete[] a;
+  *a = *newres;
+  *newres = nullptr;
+  na = na+nb;
 }
