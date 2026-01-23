@@ -47,7 +47,7 @@ namespace karpenko
   {
     const char* supportedTraits[] = {"size", "negative", "positive"};
     const int supportedTraitsCount = 3;
-    
+
     for (int i = 0; i < supportedTraitsCount; ++i)
     {
       if (stringsEqual(trait, supportedTraits[i]))
@@ -89,7 +89,7 @@ namespace karpenko
   {
     FileData fileData;
     fileData.count = argc - 3;
-    
+
     try
     {
       fileData.files = new std::ifstream[fileData.count];
@@ -142,7 +142,7 @@ namespace karpenko
     sequencesData.sequences = nullptr;
     sequencesData.count = 0;
     sequencesData.totalElements = 0;
-    
+
     bool hasAnyElements = false;
     bool emptyFileFound = false;
     bool incompleteSequenceFound = false;
@@ -202,7 +202,7 @@ namespace karpenko
             break;
           }
         }
-        
+
         if (incompleteSequenceFound)
         {
           break;
@@ -334,7 +334,7 @@ int main(int argc, char* argv[])
 {
   karpenko::FileData inputFiles = {nullptr, 0};
   karpenko::SequencesData sequencesData = {nullptr, 0, 0};
-  
+
   try
   {
     karpenko::validateCommandLineArguments(argc, argv);
