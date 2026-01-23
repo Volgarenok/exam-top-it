@@ -64,6 +64,29 @@ namespace kondrat
     ok = ok || streq(s, "positive");
     return ok;
   }
+
+  int parse_args_files(int argc, char ** argv, const char ** trait, const char ** output, char *** inputs, size_t * input_count)
+  {
+    if (argc < 4)
+    {
+      std::cerr << "Invalid command line arguments\n";
+      return 4;
+    }
+
+    *trait = argv[1];
+    *output = argv[2];
+
+    if (!is_trait_in_list(*trait))
+    {
+      std::cerr << "Trait is not presented in the list\n";
+      return 5;
+    }
+
+    *inputs = argv + 3;
+    *input_count = static_cast< size_t >(argc - 3);
+
+    return 0;
+  }
 }
 
 
