@@ -129,6 +129,7 @@ int main(int argc, char** argv)
 
   size_t total_size = 0;
   int* all_el = nullptr;
+  size_t empty = 0;
 
   while (true)
   {
@@ -150,6 +151,7 @@ int main(int argc, char** argv)
     }
     if (n == 0)
     {
+      empty += 1;
       continue;
     }
     int* mas = nullptr;
@@ -161,7 +163,6 @@ int main(int argc, char** argv)
     {
         return 1;
     }
-    bool input_error = false;
     for (size_t i = 0; i < n; ++i)
     {
       if (!(std::cin >> mas[i]))
@@ -232,11 +233,11 @@ int main(int argc, char** argv)
   }
   else if (strcmp(trait, "empty") == 0)
   {
-    std::cout << 0 << '\n';
+    std::cout << empty << '\n';
   }
   else if (strcmp(trait, "all") == 0)
   {
-    std::cout << total_size << ' ' << med << ' ' << avg << ' ' << sig << '\n';
+    std::cout << total_size << ' ' << med << ' ' << avg << ' ' << sig << ' ' << empty << '\n';
   }
   else
   {
