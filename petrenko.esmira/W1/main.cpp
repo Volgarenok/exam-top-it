@@ -21,6 +21,28 @@ namespace petrenko
     return data;
   }
 
+  bool createAllElementsArray(SequenceData* data)
+  {
+    if (data->totalElements == 0)
+    {
+      return true;
+    }
+    data->allElements = new int[data->totalElements];
+    if (data->allElements == nullptr)
+    {
+        return false;
+    }
+    int idx = 0;
+    for (int i = 0; i < data->totalSequences; i++)
+    {
+      for (int j = 0; j < data->seqSizes[i]; j++)
+      {
+        data->allElements[idx++] = data->sequences[i][j];
+      }
+    }
+    return true;
+  }
+
   int processInputAndCalculate(const char* trait, SequenceData* data)
   {
     while (!std::cin.eof())
@@ -71,7 +93,12 @@ namespace petrenko
     }
     else if (data->totalSequences == 0)
     {
-        return 6;
+      return 6;
+    }
+
+    if (!createAllElementsArray(data))
+    {
+      return 1;
     }
 
     // считает в зависимости от trait
@@ -96,17 +123,15 @@ namespace petrenko
       }
       delete[] data->sequences;
     }
-
     if (data->seqSizes != nullptr)
     {
-        delete[] data->seqSizes;
+      delete[] data->seqSizes;
     }
 
     if (data->allElements != nullptr)
     {
-        delete[] data->allElements;
+      delete[] data->allElements;
     }
-
     delete data;
   }
 }
