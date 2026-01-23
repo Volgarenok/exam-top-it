@@ -45,6 +45,47 @@ int main(int argc, char ** argv)
   bool anyFileFailed = false;
   bool anyFileEmpty = true;
   bool incompleteSequence = false;
+
+  for (int i = 0; i < inputFileCount; ++i)
+  {
+    std::ifstream inFile(inputFileNames[i]);
+    if (!inFile)
+    {
+      std::cerr << "Failed to open input file: " << inputFileNames[i] << '\n';
+      anyFileFailed = true;
+      continue;
+    }
+    bool fileHasData = false;
+    while (true)
+    {
+      int * data = nullptr;
+      int size = 0;
+      if (!readSequence(inFile, &data, &size))
+      {
+        if (inFile.eof())
+        {
+          break;
+        }
+        else
+        {
+          incompleteSequence = true;
+          break;
+        }
+      }
+      fileHasData = true;
+      anyFileEmpty = false;
+      allSequences[seqCount] = data;
+      seqSizes[seqCount] = size;
+      seqCount++;
+      if (seqCount >= 1000)
+      {
+        std::cerr << "Too many sequences\n";
+        incompleteSequence = true;
+        break;
+      }
+    }
+    inFile.close();
+  }
 }
 
 bool sedov::strEqual(const char * a, const char * b)
