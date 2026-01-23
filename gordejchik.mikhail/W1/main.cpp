@@ -266,7 +266,7 @@ int main(int argc, char *argv[])
 
   if (!gordejchik::processCharacteristic(argv[1], list)) {
     gordejchik::freeSequenceList(list);
-    return 4;
+    return 5;
   }
 
   return 0;
