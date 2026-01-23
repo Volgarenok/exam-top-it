@@ -31,36 +31,10 @@ namespace stepanov {
   };
 
   void funcSize(Line* data, size_t size, std::ostream& out);
-  void funcMedian(Line* data, size_t size, std::ostream& out);
-  void funcMaxLn(Line* data, size_t size, std::ostream& out);
-  void funcMaxSeq(Line* data, size_t size, std::ostream& out);
-  void funcMinLn(Line* data, size_t size, std::ostream& out);
-  void funcMinSeq(Line* data, size_t size, std::ostream& out);
-  void funcNegative(Line* data, size_t size, std::ostream& out);
-  void funcPositive(Line* data, size_t size, std::ostream& out);
-  void funcMedianLn(Line* data, size_t size, std::ostream& out);
-  void funcEmpty(Line* data, size_t size, std::ostream& out);
-  void funcSumNegative(Line* data, size_t size, std::ostream& out);
-  void funcSumPositive(Line* data, size_t size, std::ostream& out);
-  void funcAverage(Line* data, size_t size, std::ostream& out);
-  void funcSigma(Line* data, size_t size, std::ostream& out);
   void funcDobsov(Line* data, size_t size, std::ostream& out);
 
   const CharacteristicFunc characteristics[] = {
     {"size", funcSize},
-    {"median", funcMedian},
-    {"maxln", funcMaxLn},
-    {"maxseq", funcMaxSeq},
-    {"minln", funcMinLn},
-    {"minseq", funcMinSeq},
-    {"negative", funcNegative},
-    {"positive", funcPositive},
-    {"medianln", funcMedianLn},
-    {"empty", funcEmpty},
-    {"sumneg", funcSumNegative},
-    {"sumpos", funcSumPositive},
-    {"average", funcAverage},
-    {"sigma", funcSigma},
     {"dobsov", funcDobsov},
   };
   const size_t characteristicsSize = sizeof(characteristics) / sizeof(characteristics[0]);
@@ -124,7 +98,7 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
       try {
         new_mem = new stepanov::Line[capacity + step];
       } catch (const std::bad_alloc& e) {
-        delete[] mem;
+        stepanov::cleanup(mem, lines);
         throw;
       }
       capacity += step;
@@ -137,7 +111,7 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
     mem[lines] = line;
     try {
       line = stepanov::readLine(in);
-    } catch (const std::bad_alloc) {
+    } catch (const std::bad_alloc& e) {
       stepanov::cleanup(mem, lines);
       throw;
     }
@@ -202,11 +176,17 @@ void stepanov::funcSize(Line* data, size_t size, std::ostream& out)
   out << count << '\n';
 }
 
-void stepanov::funcMedian(Line* data, size_t size, std::ostream& out)
+void stepanov::funcDobsov(Line* data, size_t size, std::ostream& out)
 {
   size_t count = 0;
   for (size_t i = 0; i < size; i++) {
-    count += data[i].size;
+    long long sum = 0;
+    for (size_t j = 0; j < data[i].size; j++) {
+      sum += data[i].data[j];
+    }
+    if (sum < 61) {
+      count++;
+    }
   }
-  
+  out << count << '\n';
 }
