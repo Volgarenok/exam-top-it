@@ -176,5 +176,21 @@ int main(int argc, char ** argv)
     }
     std::cout << result << "\n";
   }
+  if (sequences) 
+  {
+    for (int i = 0; i < seqCount; ++i)
+    {
+      if (sequences[i])
+      {
+        delete[] sequences[i];
+      }
+    }
+    delete[] sequences;
+  }
+  if (seqSizes)
+  {
+    delete[] seqSizes;
+  }
+  return returnCode;
 }
 
