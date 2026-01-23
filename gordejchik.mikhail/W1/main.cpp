@@ -31,7 +31,7 @@ namespace gordejchik
   {
     if (list.count >= list.capacity) {
       int newCapacity = list.capacity * 2;
-      Sequence *newSequences = new (std::nothrow) Sequence[newCapacity];
+      Sequence *newSequences = new (std::nothrow) Sequence[newCapacity]();
 
       if (!newSequences) {
         return false;
@@ -49,7 +49,6 @@ namespace gordejchik
     list.sequences[list.count].data = data;
     list.sequences[list.count].size = size;
     ++list.count;
-
     return true;
   }
 
@@ -186,7 +185,7 @@ int main(int argc, char *argv[])
   gordejchik::SequenceList list;
   list.capacity = 4;
   list.count = 0;
-  list.sequences = new (std::nothrow) gordejchik::Sequence[list.capacity];
+  list.sequences = new (std::nothrow) gordejchik::Sequence[list.capacity]();
 
   if (!list.sequences) {
     std::cerr << "Error: memory allocation failed\n";
