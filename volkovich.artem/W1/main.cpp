@@ -2,7 +2,6 @@
 #include <cstring>
 #include <limits>
 #include <algorithm>
-#include <fstream>
 
 
 namespace volkovich {
@@ -25,7 +24,6 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   char* par_type = argv[1];
-  // char* output_file = argv[2];
 
   int** sequences = nullptr;
   size_t* lengths = nullptr;
@@ -35,11 +33,7 @@ int main(int argc, char* argv[]) {
   int**tmp{};
   size_t* tmp_lengths{};
   int* seq{};
-  for (int i = 3;i< argc;i++) {
-    char* filename = argv[i];
-
-  }
-  while (std::cin>> x) {
+  while (std::cin >> x) {
     size_t n = x;
     try {
       seq = new int[n];
