@@ -48,6 +48,11 @@ int main(int argc, char* argv[])
       return alekseev::kExitFileOpenFailed;
     }
 
+    std::size_t total = 0;
+    bool has_any_elements = false;
+    bool all_files_only_empty_sequences = true;
+    bool has_empty_file = false;
+
     for (int arg_index = 3; arg_index < argc; ++arg_index)
     {
       const std::string input_path = argv[arg_index];
@@ -60,6 +65,7 @@ int main(int argc, char* argv[])
       }
 
       bool file_saw_any_token = false;
+      bool file_has_non_empty_sequence = false;
 
       while (true)
       {
@@ -80,12 +86,85 @@ int main(int argc, char* argv[])
 
         if (status == alekseev::ReadStatus::kPrematureEof)
         {
-          std::cerr << "Unexpected EOF while reading sequence" << std::endl;
+          std::cerr << "At least one input file ends before sequence is complete" << std::endl;
           return alekseev::kExitFilePrematureEof;
         }
 
         output << alekseev::formatSequenceLine(sequence) << '\n';
+
+        if (!sequence.items.empty())
+        {
+          has_any_elements = true;
+          file_has_non_empty_sequence = true;
+        }
+
+        if (trait == alekseev::Trait::kSize)
+        {
+          total += sequence.items.size();
+        }
+        else if (trait == alekseev::Trait::kPositive)
+        {
+          for (const int value : sequence.items)
+          {
+            if (value > 0)
+            {
+              ++total;
+            }
+          }
+        }
+        else if (trait == alekseev::Trait::kNegative)
+        {
+          for (const int value : sequence.items)
+          {
+            if (value < 0)
+            {
+              ++total;
+            }
+          }
+        }
+        else if (trait == alekseev::Trait::kDobsov)
+        {
+          long long sum = 0;
+
+          for (const int value : sequence.items)
+          {
+            sum += value;
+          }
+
+          if (sum < 61)
+          {
+            ++total;
+          }
+        }
       }
+
+      if (!file_saw_any_token)
+      {
+        has_empty_file = true;
+      }
+
+      if (file_has_non_empty_sequence)
+      {
+        all_files_only_empty_sequences = false;
+      }
+    }
+
+    if (has_empty_file)
+    {
+      std::cerr << "At least one input file is empty" << std::endl;
+      return alekseev::kExitFileEmpty;
+    }
+
+    if (!has_any_elements)
+    {
+      if (all_files_only_empty_sequences)
+      {
+        std::cerr << "No elements provided" << std::endl;
+        return alekseev::kExitNoElements;
+      }
+
+      std::cerr << "Input is empty" << std::endl;
+      return alekseev::kExitEmptyInput;
     }
 
     if (trait == alekseev::Trait::kNotSupported)
@@ -94,7 +173,7 @@ int main(int argc, char* argv[])
       return alekseev::kExitOk;
     }
 
-    std::cout << 0 << std::endl;
+    std::cout << total << std::endl;
     return alekseev::kExitOk;
   }
   catch (const std::bad_alloc&)
