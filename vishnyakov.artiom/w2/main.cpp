@@ -306,9 +306,24 @@ int main(int argc, char* argv[])
     }
 
   }
+  catch (const std::bad_alloc&)
+  {
+    std::cerr << "Memory allocation failed" << std::endl;
+    processor.writeOutputFile(outputFile);
+    return 1;
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error: " << e.what() << std::endl;
+    processor.writeOutputFile(outputFile);
+    return 2;
+  }
   catch (...)
   {
-    std::cerr << "error";
+    std::cerr << "Unknown error" << std::endl;
+    processor.writeOutputFile(outputFile);
+    return 2;
   }
+
   return 0;
 }
