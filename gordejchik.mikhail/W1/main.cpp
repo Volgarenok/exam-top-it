@@ -73,7 +73,64 @@ int main(int argc, char *argv[]) {
     }
 
     hasInput = true;
-    
-  return 0;
+
+    if (size < 0) {
+      std::cerr << "Error: negative sequence size\n";
+      gordejchik::freeSequenceList(list);
+      return 2;
+    }
+
+    int *data = nullptr;
+    if (size > 0) {
+      data = new (std::nothrow) int[size];
+      if (!data) {
+        std::cerr << "Error: memory allocation failed\n";
+        gordejchik::freeSequenceList(list);
+        return 1;
+      }
+
+      for (int i = 0; i < size; ++i) {
+        if (!(std::cin >> data[i])) {
+          if (std::cin.eof()) {
+            std::cerr << "Error: unexpected end of input\n";
+            delete[] data;
+            gordejchik::freeSequenceList(list);
+            return 7;
+          }
+          std::cerr << "Error: failed to read number\n";
+          delete[] data;
+          gordejchik::freeSequenceList(list);
+          return 2;
+        }
+      }
+      hasElements = true;
+    } else {
+      data = new (std::nothrow) int[1];
+      if (!data) {
+        std::cerr << "Error: memory allocation failed\n";
+        gordejchik::freeSequenceList(list);
+        return 1;
+      }
+    }
+
+    if (!gordejchik::addSequence(list, data, size)) {
+      std::cerr << "Error: memory allocation failed\n";
+      delete[] data;
+      gordejchik::freeSequenceList(list);
+      return 1;
+    }    
   }
+
+  if (!hasInput) {
+    std::cerr << "Error: empty input\n";
+    gordejchik::freeSequenceList(list);
+    return 6;
+  }
+
+  if (!hasElements) {
+    std::cerr << "Error: no elements\n";
+    gordejchik::freeSequenceList(list);
+    return 3;
+  }  
+  return 0;
 }
