@@ -309,13 +309,15 @@ int main(int argc, char *argv[])
     {
       for (size_t j = 0; j < lengths[i]; j++)
       {
-        if (sequences[i][j] < 0)
+        if (sequences[i][j] > 0)
         {
           out += sequences[i][j];
         }
       }
     }
     std::cout << out;
+  } else if (strcmp(par_type, "") == 0) {
+
   }
   else
   {
