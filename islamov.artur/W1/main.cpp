@@ -13,10 +13,10 @@ int main(int argc, char* argv[]) {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     return 5;
   }
-  std::vector<std::vector<long>> seqs;
+  std::vector< std::vector< long > > seqs;
   long total = 0;
   long max_len = 0;
-  long min_len = std::numeric_limits<long>::max();
+  long min_len = std::numeric_limits< long >::max();
   long neg_count = 0;
   long pos_count = 0;
   bool has_input = false;
@@ -88,7 +88,7 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: no elements found" << std::endl;
     return 3;
   }
-  if (min_len == std::numeric_limits<long>::max()) {
+  if (min_len == std::numeric_limits< long >::max()) {
     min_len = 0;
   }
   if (arg == "size") {
