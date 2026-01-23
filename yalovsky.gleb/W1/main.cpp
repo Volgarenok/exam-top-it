@@ -213,7 +213,6 @@ int main(int argc, char* argv[])
   if (!yalovsky::IsTraitSupported(trait))
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
-    std::cerr << "Unsupported trait" << std::endl;
     std::exit(5);
   }
 
