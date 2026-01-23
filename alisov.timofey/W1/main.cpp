@@ -149,6 +149,25 @@ static long long traitSize(const Store &st)
   return static_cast< long long >(st.totalElements);
 }
 
+static long long traitNegative(const Store &st)
+{
+  long long cnt = 0;
+  for (std::size_t i = 0; i < st.count; ++i)
+    for (std::size_t j = 0; j < st.seqs[i].size; ++j)
+      if (st.seqs[i].data[j] < 0)
+        ++cnt;
+  return cnt;
+}
+
+static long long traitMaxLen(const Store &st)
+{
+  std::size_t mx = 0;
+  for (std::size_t i = 0; i < st.count; ++i)
+    if (st.seqs[i].size > mx)
+      mx = st.seqs[i].size;
+  return static_cast< long long >(mx);
+}
+
 int main(int argc, char **argv)
 {
   if (argc != 2)
@@ -178,6 +197,19 @@ int main(int argc, char **argv)
   {
     std::cout << traitSize(st) << "\n";
   }
+  else if (trait == "negative")
+  {
+    std::cout << traitNegative(st) << "\n";
+  }
+  else if (trait == "maxln")
+  {
+    std::cout << traitMaxLen(st) << "\n";
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>\n";
+  }
+
   freeStore(st);
   return 0;
 }
