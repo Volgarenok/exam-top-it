@@ -29,7 +29,7 @@ int main(int argc, char ** argv)
   const char * trait = argv[1];
   if (!is_supported(trait))
   {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
   int * temp_arr = nullptr;
@@ -51,6 +51,10 @@ int main(int argc, char ** argv)
     if (!(std::cin))
     {
       std::cerr << "empty input\n";
+      delete[] all_nums;
+      delete[] temp_arr;
+      delete[] max_seq;
+      delete[] min_seq;
       return 6;
     }
     if (cur_count == 0)
@@ -64,6 +68,10 @@ int main(int argc, char ** argv)
     nums = new int[cur_count + 1];
     } catch (...)
     {
+      delete[] all_nums;
+      delete[] temp_arr;
+      delete[] max_seq;
+      delete[] min_seq;
       return 1;
     }
     nums[0] = cur_count;
@@ -71,6 +79,10 @@ int main(int argc, char ** argv)
       temp_arr = new int[all_numbers_count];
     } catch (...)
     {
+      delete[] all_nums;
+      delete[] temp_arr;
+      delete[] max_seq;
+      delete[] min_seq;
       return 1;
     }
     for (size_t i = 0; i < all_numbers_count; ++i)
@@ -94,7 +106,7 @@ int main(int argc, char ** argv)
       }
       if (std::cin.fail())
       {
-        std::cout << "incorrect input\n";
+        std::cerr << "incorrect input\n";
         return 2;
       }
       if (current < 0)
@@ -183,4 +195,8 @@ int main(int argc, char ** argv)
   {
     std::cout << sum_of_all / all_numbers_count << "\n";
   }
+  delete all_nums;
+  delete[] temp_arr;
+  delete[] max_seq;
+  delete[] min_seq;
 }
