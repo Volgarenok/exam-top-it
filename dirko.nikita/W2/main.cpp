@@ -38,7 +38,7 @@ int main(int argc, char *argv[])
   size_t size = 0;
   size_t totalSize = 0;
   size_t len = 0;
-  for (size_t j = 0; j < argc - 2; ++j) {
+  for (size_t j = 0; j < static_cast< size_t >(argc - 2); ++j) {
     std::ifstream in(argv[j + 1]);
     if (!in.is_open()) {
       clear(sequense_vec, size);
