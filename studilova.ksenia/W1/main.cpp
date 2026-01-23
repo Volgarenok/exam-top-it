@@ -121,15 +121,30 @@ int main(int argc, char* argv[])
       }
     }
 
+    if (count >= capacity)
+    {
+      size_t newCapacity = capacity * 2;
+      int** newSequences = new int*[newCapacity];
+      size_t* newSizes = new size_t[newCapacity];
+      
+      for (size_t i = 0; i < count; ++i)
+      {
+        newSequences[i] = sequences[i];
+        newSizes[i] = sizes[i];
+      }
+
+      delete[] sequences;
+      delete[] sizes;
+      
+      sequences = newSequences;
+      sizes = newSizes;
+      capacity = newCapacity;
+    }
+
     sequences[count] = currentSequence;
     sizes[count] = size;
     count++;
     totalElements += size;
-    
-    if (count >= capacity)
-    {
-      break;
-    }
   }
 
   if (count == 0 && totalElements == 0)
