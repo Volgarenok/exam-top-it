@@ -1,9 +1,11 @@
 #include <iostream>
+#include <string>
 
-int main()
+int main(string trait)
 {
-  int res_size = 1;
-  int *res = new int[res_size];
+  int res_size = 0;
+  int num = 0;
+  int *res = new int[1];
   while (!std::cin.eof())
   {
     int n = 0;
@@ -14,9 +16,13 @@ int main()
       std::cin>>temp_m[i];
     }
     add(res, temp_m, res_size, n);
-    delete [] n;
+    delete [] temp_m;
+    num++;
   }
-  
+  if (trait == "size")
+  {
+    std::cout<<get_size(res_size,num);
+  }
   return 0;
 }
 
@@ -38,4 +44,9 @@ void add(int* a,int* b, int& na, int nb)
   *a = *newres;
   *newres = nullptr;
   na = na+nb;
+}
+
+int get_size(int s, int n)
+{
+  return s-n;
 }
