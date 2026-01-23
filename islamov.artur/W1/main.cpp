@@ -1,6 +1,72 @@
 #include <iostream>
+#include <vector>
+#include <string>
 
-int main()
-{
-
+int main(int argc, char* argv[]) {
+  if (argc != 2) {
+    std::cerr << "Error: need exactly one argument" << std::endl;
+    return 4;
+  }
+  std::string arg = argv[1];
+  if (arg != "size") {
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    return 0;
+  }
+  std::vector<std::vector<long>> seqs;
+  long total = 0;
+  while (std::cin) {
+    long n = 0;
+    if (not (std::cin >> n)) {
+      if (std::cin.eof()) {
+        break;
+      }
+      std::cerr << "Error: failed to parse number" << std::endl;
+      return 2;
+    }
+    if (n < 0) {
+      std::cerr << "Error: failed to parse number" << std::endl;
+      return 2;
+    }
+    std::vector<long> seq;
+    try {
+      seq.reserve(n);
+    } catch (...) {
+      std::cerr << "Error: memory allocation failed" << std::endl;
+      return 1;
+    }
+    for (long i = 0; i < n; ++i) {
+      long val = 0;
+      if (not (std::cin >> val)) {
+        if (std::cin.eof()) {
+          std::cerr << "Error: insufficient elements in sequence" << std::endl;
+          return 7;
+        }
+        std::cerr << "Error: failed to parse number" << std::endl;
+        return 2;
+      }
+      try {
+        seq.push_back(val);
+      } catch (...) {
+        std::cerr << "Error: memory allocation failed" << std::endl;
+        return 1;
+      }
+    }
+    total += n;
+    try {
+      seqs.push_back(seq);
+    } catch (...) {
+      std::cerr << "Error: memory allocation failed" << std::endl;
+      return 1;
+    }
+  }
+  if (seqs.empty()) {
+    std::cerr << "Error: empty input" << std::endl;
+    return 6;
+  }
+  if (total == 0) {
+    std::cerr << "Error: no elements found" << std::endl;
+    return 3;
+  }
+  std::cout << total << std::endl;
+  return 0;
 }
