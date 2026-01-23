@@ -64,6 +64,12 @@ int main(int argc, char* argv[])
     return 5;
   }
   
+  const size_t firstCapacity = 10;
+  int** sequences = new int*[firstCapacity];
+  size_t* sizes = new size_t[firstCapacity];
+  
+  size_t capacity = firstCapacity;
+  size_t count = 0;
   size_t totalElements = 0;
 
   while (std::cin)
@@ -79,28 +85,68 @@ int main(int argc, char* argv[])
     if (std::cin.fail())
     {
       std::cerr << "Failed to read number\n";
+      for (size_t i = 0; i < count; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] sizes;
       return 2;
     }
 
-    int value = 0;
+    int* currentSequence = nullptr;
+    if (size > 0)
+    {
+      currentSequence = new int[size];
+    }
+    else
+    {
+      currentSequence = new int[1];
+    }
+
     for (size_t i = 0; i < size; ++i)
     {
-      std::cin >> value;
+      std::cin >> currentSequence[i];
       if (std::cin.fail())
       {
+        delete[] currentSequence;
         std::cerr << "Failed to read number\n";
+        for (size_t j = 0; j < count; ++j)
+        {
+          delete[] sequences[j];
+        }
+        delete[] sequences;
+        delete[] sizes;
         return 2;
       }
     }
+
+    sequences[count] = currentSequence;
+    sizes[count] = size;
+    count++;
     totalElements += size;
+    
+    if (count >= capacity)
+    {
+      break;
+    }
   }
 
-  if (totalElements == 0)
+  if (count == 0 && totalElements == 0)
   {
-    std::cerr << "No elements\n";
-    return 3;
+    delete[] sequences;
+    delete[] sizes;
+    std::cerr << "Empty input\n";
+    return 6;
   }
   
   std::cout << totalElements << "\n";
+  for (size_t i = 0; i < count; ++i)
+  {
+    delete[] sequences[i];
+  }
+  delete[] sequences;
+  delete[] sizes;
+  
   return 0;
 }
