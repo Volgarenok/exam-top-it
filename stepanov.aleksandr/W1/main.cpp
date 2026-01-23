@@ -32,10 +32,12 @@ namespace stepanov {
   };
 
   void funcSize(Line* data, size_t size, std::ostream& out);
+  void funcEmpty(Line* data, size_t size, std::ostream& out);
   void funcDobsov(Line* data, size_t size, std::ostream& out);
 
   const CharacteristicFunc characteristics[] = {
       {"size", funcSize},
+      {"empty", funcEmpty},
       {"dobsov", funcDobsov},
   };
   const size_t characteristicsSize = sizeof(characteristics) / sizeof(characteristics[0]);
@@ -181,6 +183,17 @@ void stepanov::funcSize(Line* data, size_t size, std::ostream& out)
   size_t count = 0;
   for (size_t i = 0; i < size; i++) {
     count += data[i].size;
+  }
+  out << count << '\n';
+}
+
+void stepanov::funcEmpty(Line* data, size_t size, std::ostream& out)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < size; i++) {
+    if (data[i].size == 0) {
+      count++;
+    }
   }
   out << count << '\n';
 }
