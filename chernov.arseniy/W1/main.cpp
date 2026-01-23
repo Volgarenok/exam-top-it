@@ -1,14 +1,29 @@
 #include <iostream>
+#include <cstring>
 
 namespace chernov {
   void extend(int *** numbers, size_t n, int * line_numbers);
   void extend(size_t ** counts, size_t n, size_t count);
   void destroy(int *** numbers, size_t count);
+  bool is_in_params(const char * params[], size_t count, const char * param);
 }
 
-int main()
+int main(int argc, char** argv)
 {
   using namespace chernov;
+  if (argc != 2) {
+    std::cerr << "invalid command line arguments\n";
+    return 4;
+  }
+  const char * params[] = {
+    "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive",
+    "medianln", "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov", "all"
+  };
+  constexpr size_t count_params = 16;
+  if (!is_in_params(params, count_params, argv[1])) {
+    std::cerr << "the characteristic is not presented in the list of characteristics\n";
+    return 5;
+  }
   int ** numbers = nullptr;
   size_t count = 0;
   size_t * counts = nullptr;
@@ -70,7 +85,7 @@ int main()
   }
   destroy(&numbers, count);
   delete [] counts;
-  if (!result) {
+  if (result) {
     std::cerr << error << "\n";
   }
   return result;
@@ -104,4 +119,14 @@ void chernov::destroy(int *** numbers, size_t count)
     delete [] (*numbers)[i];
   }
   delete [] (*numbers);
+}
+
+bool chernov::is_in_params(const char * params[], size_t count, const char * param)
+{
+  for (size_t i = 0; i < count; ++i) {
+    if (strcmp(params[i], param) == 0) {
+      return true;
+    }
+  }
+  return false;
 }
