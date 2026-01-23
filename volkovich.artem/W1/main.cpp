@@ -1,14 +1,20 @@
 #include <iostream>
 #include <cstring>
 #include <limits>
+#include <algorithm>
 
 
 namespace volkovich {
-  double median(int* seq, size_t n);
+  double median(int* seq, size_t seq_size);
 }
 
-double volkovich::median(int* seq, size_t n) {
-
+double volkovich::median(int* seq, size_t seq_size) {
+  std::sort(seq, seq+seq_size);
+  if (seq_size % 2 == 1) {
+    return seq[seq_size / 2];
+  } else {
+    return (seq[seq_size] * 1.0 + seq[seq_size - 1] * 1.0) / 2.0;
+  }
 }
 
 int main(int argc, char* argv[]) {
@@ -111,6 +117,24 @@ int main(int argc, char* argv[]) {
     }
     std::cout << s;
   } else if (strcmp(par_type, "median")==0) {
+    size_t all_nums_len = 0;
+    int* all_nums{};
+    for (size_t i = 0;i<seq_count;i++) {
+      all_nums_len += lengths[i];
+    }
+    try {
+      all_nums = new int[all_nums_len];
+    } catch(const std::bad_alloc&) {
+      std::cerr<<"Bad alloc";
+      for (size_t i =0;i<seq_count;i++) {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 1;
+    }
+    double mediana = volkovich::median(all_nums, all_nums_len);
+    std::cout<<mediana;
 
   } else if (strcmp(par_type, "maxln")==0){
     size_t max_len = 0;
@@ -175,7 +199,13 @@ int main(int argc, char* argv[]) {
     }
     std::cout<<pos;
   } else if (strcmp(par_type, "empty") == 0) {
-
+    size_t out = 0;
+    for (size_t i =0; i < seq_count;i++) {
+      if (lengths[i] == 0) {
+        out++;
+      }
+    }
+    std::cout<<out;
   }
   else {
     std::cout<<"<NOT SUPPORT>";
