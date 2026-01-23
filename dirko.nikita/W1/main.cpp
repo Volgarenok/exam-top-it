@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
       sequense_vec = tmp_vec;
     } catch (...) {
       std::cerr << "bad alloc\n";
-      clear(tmp_vec, size + 1);
+      delete[] tmp_vec;
       clear(sequense_vec, size);
       return 1;
     }
@@ -78,6 +78,7 @@ int main(int argc, char *argv[])
   }
   if (emptySeq == 0) {
     std::cerr << "empty input";
+    clear(sequense_vec, size);
     return 6;
   }
   if (sequense_vec == nullptr) {
