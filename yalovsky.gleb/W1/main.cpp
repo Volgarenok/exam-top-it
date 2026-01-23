@@ -213,7 +213,7 @@ int main(int argc, char* argv[])
   if (!yalovsky::IsTraitSupported(trait))
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
-    std::exit(5);
+    return 0;
   }
 
   yalovsky::Sequence** sequences = nullptr;
