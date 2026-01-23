@@ -1,7 +1,8 @@
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <cstring>
-#include <cstdlib>
+#include <cmath>
 
 namespace krivoshapov
 {
@@ -22,7 +23,6 @@ namespace krivoshapov
     Sequence seq;
     seq.size = 0;
     seq.data = nullptr;
-
     int n;
     if (!(input >> n))
     {
@@ -36,19 +36,17 @@ namespace krivoshapov
       }
       return seq;
     }
-
     if (n < 0)
     {
       seq.size = -2;
       return seq;
     }
-
     if (n == 0)
     {
       seq.size = 0;
+      seq.data = nullptr;
       return seq;
     }
-
     seq.size = n;
     seq.data = new int[n];
     for (int i = 0; i < n; ++i)
@@ -68,7 +66,6 @@ namespace krivoshapov
         return seq;
       }
     }
-
     return seq;
   }
 
@@ -79,7 +76,6 @@ namespace krivoshapov
       output << 0 << '\n';
       return;
     }
-
     output << seq.size;
     for (int i = 0; i < seq.size; ++i)
     {
@@ -92,7 +88,6 @@ namespace krivoshapov
   {
     Node *newNode = new Node;
     newNode->seq.size = seq.size;
-
     if (seq.size > 0)
     {
       newNode->seq.data = new int[seq.size];
@@ -105,7 +100,6 @@ namespace krivoshapov
     {
       newNode->seq.data = nullptr;
     }
-
     newNode->next = head;
     head = newNode;
   }
@@ -145,11 +139,9 @@ namespace krivoshapov
     {
       return 0.0;
     }
-
     int *all = new int[totalSize];
     int idx = 0;
     Node *cur = head;
-
     while (cur != nullptr)
     {
       for (int i = 0; i < cur->seq.size; ++i)
@@ -158,9 +150,7 @@ namespace krivoshapov
       }
       cur = cur->next;
     }
-
     qsort(all, totalSize, sizeof(int), compareInt);
-
     double median;
     if (totalSize % 2 == 0)
     {
@@ -170,7 +160,6 @@ namespace krivoshapov
     {
       median = all[totalSize / 2];
     }
-
     delete[] all;
     return median;
   }
@@ -180,7 +169,6 @@ namespace krivoshapov
     const Sequence *maxSeq = nullptr;
     int maxSize = -1;
     Node *cur = head;
-
     while (cur != nullptr)
     {
       if (cur->seq.size > maxSize)
@@ -193,20 +181,72 @@ namespace krivoshapov
     return maxSeq;
   }
 
-  void outputMaxSequence(std::ostream &out, const Sequence *seq)
+  const Sequence *findMinSequence(Node *head)
+  {
+    const Sequence *minSeq = nullptr;
+    int minSize = -1;
+    Node *cur = head;
+    while (cur != nullptr)
+    {
+      if (cur->seq.size > 0 && (minSize == -1 || cur->seq.size < minSize))
+      {
+        minSize = cur->seq.size;
+        minSeq = &cur->seq;
+      }
+      cur = cur->next;
+    }
+    return minSeq;
+  }
+
+  void outputSequence(std::ostream &out, const Sequence *seq)
   {
     if (seq == nullptr || seq->size <= 0)
     {
       out << 0 << std::endl;
       return;
     }
-
     out << seq->size;
     for (int i = 0; i < seq->size; ++i)
     {
       out << ' ' << seq->data[i];
     }
     out << std::endl;
+  }
+
+  int countNegative(Node *head)
+  {
+    int count = 0;
+    Node *cur = head;
+    while (cur != nullptr)
+    {
+      for (int i = 0; i < cur->seq.size; ++i)
+      {
+        if (cur->seq.data[i] < 0)
+        {
+          ++count;
+        }
+      }
+      cur = cur->next;
+    }
+    return count;
+  }
+
+  int countPositive(Node *head)
+  {
+    int count = 0;
+    Node *cur = head;
+    while (cur != nullptr)
+    {
+      for (int i = 0; i < cur->seq.size; ++i)
+      {
+        if (cur->seq.data[i] > 0)
+        {
+          ++count;
+        }
+      }
+      cur = cur->next;
+    }
+    return count;
   }
 }
 
@@ -230,6 +270,7 @@ int main(int argc, char *argv[])
 
   krivoshapov::Node *sequences = nullptr;
   bool hasNonEmpty = false;
+  int sequenceCount = 0;
 
   for (int i = 3; i < argc; ++i)
   {
@@ -244,11 +285,9 @@ int main(int argc, char *argv[])
 
     bool fileHasSeq = false;
     bool first = true;
-
     while (true)
     {
       krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
-
       if (first)
       {
         first = false;
@@ -264,7 +303,6 @@ int main(int argc, char *argv[])
       {
         break;
       }
-
       if (seq.size == -2 || seq.size == -4 || seq.size == -3)
       {
         std::cerr << "Error: invalid number format" << std::endl;
@@ -275,7 +313,6 @@ int main(int argc, char *argv[])
         }
         return 2;
       }
-
       if (seq.size == -5)
       {
         std::cerr << "Error: incomplete sequence" << std::endl;
@@ -287,6 +324,7 @@ int main(int argc, char *argv[])
         return 13;
       }
 
+      ++sequenceCount;
       fileHasSeq = true;
       if (seq.size > 0)
       {
@@ -297,13 +335,12 @@ int main(int argc, char *argv[])
       krivoshapov::addSequence(sequences, seq);
       delete[] seq.data;
     }
-
     inFile.close();
   }
 
   if (!hasNonEmpty)
   {
-    std::cerr << "Error: no non-empty sequences" << std::endl;
+    std::cerr << "Error: no non‑empty sequences" << std::endl;
     krivoshapov::freeList(sequences);
     return 3;
   }
@@ -318,7 +355,26 @@ int main(int argc, char *argv[])
   }
   else if (std::strcmp(trait, "maxseq") == 0)
   {
-    krivoshapov::outputMaxSequence(std::cout, krivoshapov::findMaxSequence(sequences));
+    krivoshapov::outputSequence(std::cout, krivoshapov::findMaxSequence(sequences));
+  }
+  else if (std::strcmp(trait, "minseq") == 0)
+  {
+    krivoshapov::outputSequence(std::cout, krivoshapov::findMinSequence(sequences));
+  }
+  else if (std::strcmp(trait, "negative") == 0)
+  {
+    std::cout << krivoshapov::countNegative(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "positive") == 0)
+  {
+    std::cout << krivoshapov::countPositive(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "all") == 0)
+  {
+    std::cout << "size: " << krivoshapov::calculateSize(sequences) << std::endl;
+    std::cout << "median: " << krivoshapov::calculateMedian(sequences) << std::endl;
+    std::cout << "negative: " << krivoshapov::countNegative(sequences) << std::endl;
+    std::cout << "positive: " << krivoshapov::countPositive(sequences) << std::endl;
   }
   else
   {
