@@ -35,6 +35,10 @@ int main(int argc, char* argv[]) {
   int**tmp{};
   size_t* tmp_lengths{};
   int* seq{};
+  for (int i = 3;i< argc;i++) {
+    char* filename = argv[i];
+
+  }
   while (std::cin>> x) {
     size_t n = x;
     try {
@@ -206,6 +210,25 @@ int main(int argc, char* argv[]) {
       }
     }
     std::cout<<out;
+  } else if (strcmp(par_type, "dobsov") == 0) {
+    size_t out = 0;
+    for (size_t i =0;i<seq_count;i++) {
+      int sum = 0;
+      for (size_t j =0; j< lengths[i];j++) {
+        sum += sequences[i][j];
+      }
+      if (sum < 61) {
+        out += 1;
+      }
+    }
+    std::cout<<out;
+  } else if (strcmp(par_type, "sum-negative") == 0) {
+  //   size_t out = 0;
+  //   for (size_t i = 0;i<seq_count;i++) {
+  //     for(size_t j=0;j<lengths[i];j++) {
+  //       if
+  //     }
+  //   }
   }
   else {
     std::cout<<"<NOT SUPPORT>";
