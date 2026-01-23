@@ -21,6 +21,36 @@ namespace petrenko
     return data;
   }
 
+  bool addSequence(SequenceData* data, int* sequence, int size)
+  {
+    int** newSequences = new int*[data->totalSequences + 1];
+    int* newSizes = new int[data->totalSequences + 1];
+
+    for (int i = 0; i < data->totalSequences; i++)
+    {
+      newSequences[i] = data->sequences[i];
+      newSizes[i] = data->seqSizes[i];
+    }
+
+    newSequences[data->totalSequences] = sequence;
+    newSizes[data->totalSequences] = size;
+    if (data->sequences != nullptr)
+    {
+      delete[] data->sequences;
+    }
+    if (data->seqSizes != nullptr)
+    {
+      delete[] data->seqSizes;
+    }
+
+    data->sequences = newSequences;
+    data->seqSizes = newSizes;
+    data->totalSequences++;
+    data->totalElements += size;
+
+    return true;
+  }
+
   bool createAllElementsArray(SequenceData* data)
   {
     if (data->totalElements == 0)
@@ -30,7 +60,7 @@ namespace petrenko
     data->allElements = new int[data->totalElements];
     if (data->allElements == nullptr)
     {
-        return false;
+      return false;
     }
     int idx = 0;
     for (int i = 0; i < data->totalSequences; i++)
@@ -72,7 +102,11 @@ namespace petrenko
           return 2;
         }
       }
-      // если не доваб
+      if (!addSequence(data, newSeq, size))
+      {
+        delete[] newSeq;
+        return 1;
+      }
     }
 
     if (data->totalElements == 0 && data->totalSequences > 0)
