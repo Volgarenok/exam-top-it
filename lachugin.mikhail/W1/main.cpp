@@ -40,8 +40,14 @@ int main(int argc, char *argv[])
     return 4;
   }
 
+  if (std::strcmp(argv[1], "size") != 0) {
+    std::cout << "<NOT SUPPORT>\n";
+    return 0;
+  }
+
   Sequence *sequences = nullptr;
   std::size_t sequenceCount = 0;
+  std::size_t totalSize = 0;
 
   while (true)
   {
@@ -63,6 +69,7 @@ int main(int argc, char *argv[])
     delete[] sequences;
     sequences = newSequences;
 
+    totalSize += sequence.length;
     ++sequenceCount;
   }
 
@@ -72,4 +79,6 @@ int main(int argc, char *argv[])
   }
 
   delete[] sequences;
+
+  std::cout << totalSize << '\n';
 }
