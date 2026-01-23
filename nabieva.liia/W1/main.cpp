@@ -233,7 +233,11 @@ int main(int argc, char* argv[])
       std::cerr << "not enought elements\n";
       return 7;
     }
-    std::cerr << "error input\n";
+    if (!std::cin.fail()) {
+      std::cerr << "memory allocation failed\n";
+      return 1;
+    }
+    std::cerr << "wrong with element sequence\n";
     return 2;
   }
 
