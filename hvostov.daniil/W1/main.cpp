@@ -123,12 +123,30 @@ int main(int argc, char ** argv)
 {
   if (argc > 2) {
     std::cerr << "Too many arguments!\n";
-    return 1;
+    return 4;
   } else if (argc < 2) {
     std::cerr << "Not enough arguments!\n";
-    return 1;
+    return 4;
   }
-  
+  char * trait = argv[1];
+  bool correct_trait = strcmp(trait, "size") == 0;
+  correct_trait = correct_trait || strcmp(trait, "median") == 0;
+  correct_trait = correct_trait || strcmp(trait, "maxln") == 0;
+  correct_trait = correct_trait || strcmp(trait, "maxseq") == 0;
+  correct_trait = correct_trait || strcmp(trait, "negative") == 0;
+  correct_trait = correct_trait || strcmp(trait, "positive") == 0;
+  correct_trait = correct_trait || strcmp(trait, "medianln") == 0;
+  correct_trait = correct_trait || strcmp(trait, "empty") == 0;
+  correct_trait = correct_trait || strcmp(trait, "sum-negative") == 0;
+  correct_trait = correct_trait || strcmp(trait, "sum-positive") == 0;
+  correct_trait = correct_trait || strcmp(trait, "average") == 0;
+  correct_trait = correct_trait || strcmp(trait, "sigma") == 0;
+  correct_trait = correct_trait || strcmp(trait, "dobsov") == 0;
+  correct_trait = correct_trait || strcmp(trait, "all") == 0;
+  if (!correct_trait) {
+    std::cerr << "Unknown trait\n";
+    return 5;
+  }
   size_t n = 2;
   int ** arrays = nullptr;
   size_t index = 0;
@@ -210,15 +228,14 @@ int main(int argc, char ** argv)
     std::cerr << "Empty input\n";
     return 3;
   }
-  char * trait = argv[1];
   if (strcmp(trait, "size") == 0) {
     std::cout << hvostov::getSize(arrays, arrays_size) << "\n";
-  }
-  if (strcmp(trait, "positive") == 0) {
+  } else if (strcmp(trait, "positive") == 0) {
     std::cout << hvostov::getPositive(arrays, arrays_size) << "\n";
-  }
-  if (strcmp(trait, "negative") == 0) {
+  } else if (strcmp(trait, "negative") == 0) {
     std::cout << hvostov::getNegative(arrays, arrays_size) << "\n";
+  } else {
+    std::cout << "NOT SUPPORT\n";
   }
   hvostov::deleteArr(arrays, arrays_size);
   
