@@ -12,11 +12,11 @@ bool check_trait(const char *trait)
          || (std::strcmp(trait, "size") == 0);
 }
 
-size_t size();
+size_t size(int **seq, size_t *leng, size_t cnt);
 
-size_t negative();
+size_t negative(int **seq, size_t *leng, size_t cnt);
 
-size_t minln();
+size_t minln(int **seq, size_t *leng, size_t cnt);
 
 bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
 {
@@ -115,11 +115,20 @@ int main(int argc, char **argv)
     return 1;
   }
 
-  for (size_t i = 0; i < cnt; ++i) {
-    delete[] seq[i];
+  if (std::strcmp(argv[1], "negative") == 0) {
+    negative(seq, leng, cnt);
+  } else if (std::strcmp(argv[1], "minln") == 0) {
+    minln(seq, leng, cnt);
+  } else if (std::strcmp(argv[1], "size") == 0) {
+    size(seq, leng, cnt);
   }
-  delete[] seq;
-  delete[] leng;
+}
 
-  return 0;
+for (size_t i = 0; i < cnt; ++i) {
+  delete[] seq[i];
+}
+delete[] seq;
+delete[] leng;
+
+return 0;
 }
