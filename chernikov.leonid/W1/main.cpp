@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
-#include <forward_list>
+#include <algorithm>
+#include <iomanip>
 #include <cstring>
 int main(int argc, char **argv)
 {
@@ -10,7 +11,7 @@ int main(int argc, char **argv)
   }
 
   std::string trait = argv[1];
-  const char *traits[] = {"lengths", "average", "minimums", "maximums", "sums"};
+  const char *traits[] = {"size", "median", "maxIn"};
   bool valid = false;
   for (const char *t : traits) {
     if (strcmp(trait.c_str(), t) == 0) {
@@ -25,12 +26,14 @@ int main(int argc, char **argv)
   std::vector< std::vector< int > > sequences;
   bool hasElements = false;
   bool inputEmpty = true;
+  size_t maxSeqSize = 0;
+
   while (true) {
     int count;
     if (!(std::cin >> count)) {
       if (std::cin.eof())
         break;
-      std::cerr << "Failed to read number\n";
+      std::cerr << "Failed to read number" << std::endl;
       return 2;
     }
 
@@ -40,7 +43,7 @@ int main(int argc, char **argv)
     try {
       seq.reserve(count);
     } catch (...) {
-      std::cerr << "Memory allocation failed\n";
+      std::cerr << "Memory allocation failed" << std::endl;
       return 1;
     }
 
@@ -48,17 +51,21 @@ int main(int argc, char **argv)
       int num;
       if (!(std::cin >> num)) {
         if (std::cin.eof()) {
-          std::cerr << "Not enough elements\n";
+          std::cerr << "Not enough elements" << std::endl;
           return 7;
         }
-        std::cerr << "Failed to read number\n";
+        std::cerr << "Failed to read number" << std::endl;
         return 2;
       }
       seq.push_back(num);
+      allElements.push_back(num);
       hasElements = true;
     }
 
     sequences.push_back(seq);
+    if (seq.size() > maxSeqSize) {
+      maxSeqSize = seq.size();
+    }
   }
   if (inputEmpty) {
     std::cerr << "Empty input\n";
