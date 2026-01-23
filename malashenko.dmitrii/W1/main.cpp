@@ -36,7 +36,7 @@ namespace malashenklo {
       }
     }
   }
-  
+
   void freeArrays(int** arrays, size_t* lens, size_t count) {
     if (!arrays || !lens) return;
     for (size_t i = 0; i < count; ++i)
@@ -116,7 +116,6 @@ namespace malashenklo {
   }
   return len;
   }
-
 }
 
 int main(int argc, char* argv[])
