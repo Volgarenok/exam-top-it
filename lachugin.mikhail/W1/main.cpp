@@ -32,9 +32,7 @@ bool readSequence(Sequence &sequence)
       std::exit(6);
     }
   }
-
   return true;
-
 }
 
 int main(int argc, char *argv[])
@@ -43,6 +41,31 @@ int main(int argc, char *argv[])
   {
     std::cerr << "Invalid command line arguments\n";
     return 4;
+  }
+  Sequence *sequences = nullptr;
+  std::size_t sequenceCount = 0;
+
+  while (true)
+  {
+    Sequence sequence;
+
+    if (!readSequence(sequence)) {
+      break;
+    }
+
+    Sequence *newSequences = new Sequence[sequenceCount + 1];
+
+    for (std::size_t index = 0; index < sequenceCount; ++index)
+    {
+      newSequences[index] = sequences[index];
+    }
+
+    newSequences[sequenceCount] = sequence;
+
+    delete[] sequences;
+    sequences = newSequences;
+
+    ++sequenceCount;
   }
 }
 
