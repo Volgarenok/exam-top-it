@@ -3,186 +3,191 @@
 
 namespace gordejchik
 {
-  struct Sequence
-  {
-    int* data;
-    int size;
-  };
 
-  struct SequenceList
-  {
-    Sequence* sequences;
-    int count;
-    int capacity;
-  };
+struct Sequence
+{
+  int* data;
+  int size;
+};
 
-  void freeSequenceList(SequenceList& list)
-  {
-    if (!list.sequences) {
-      return;
+struct SequenceList
+{
+  Sequence* sequences;
+  int count;
+  int capacity;
+};
+
+void freeSequenceList(SequenceList& list)
+{
+  if (!list.sequences) {
+    return;
+  }
+
+  for (int i = 0; i < list.count; ++i) {
+    delete[] list.sequences[i].data;
+  }
+
+  delete[] list.sequences;
+  list.sequences = nullptr;
+  list.count = 0;
+  list.capacity = 0;
+}
+
+bool addSequence(SequenceList& list, int* data, int size)
+{
+  if (list.count >= list.capacity) {
+    const int newCapacity = list.capacity * 2;
+    Sequence* newSequences = new (std::nothrow) Sequence[newCapacity]();
+
+    if (!newSequences) {
+      return false;
     }
 
     for (int i = 0; i < list.count; ++i) {
-      delete[] list.sequences[i].data;
+      newSequences[i] = list.sequences[i];
     }
 
     delete[] list.sequences;
-    list.sequences = nullptr;
-    list.count = 0;
-    list.capacity = 0;
+    list.sequences = newSequences;
+    list.capacity = newCapacity;
   }
 
-  bool addSequence(SequenceList& list, int* data, int size)
-  {
-    if (list.count >= list.capacity) {
-      int newCapacity = list.capacity * 2;
-      Sequence* newSequences = new (std::nothrow) Sequence[newCapacity]();
+  list.sequences[list.count].data = data;
+  list.sequences[list.count].size = size;
+  ++list.count;
+  return true;
+}
 
-      if (!newSequences) {
-        return false;
-      }
+int getTotalSize(const SequenceList& list)
+{
+  int total = 0;
+  for (int i = 0; i < list.count; ++i) {
+    total += list.sequences[i].size;
+  }
+  return total;
+}
 
-      for (int i = 0; i < list.count; ++i) {
-        newSequences[i] = list.sequences[i];
-      }
-
-      delete[] list.sequences;
-      list.sequences = newSequences;
-      list.capacity = newCapacity;
+int getMaxLength(const SequenceList& list)
+{
+  int maxLen = 0;
+  for (int i = 0; i < list.count; ++i) {
+    if (list.sequences[i].size > maxLen) {
+      maxLen = list.sequences[i].size;
     }
+  }
+  return maxLen;
+}
 
-    list.sequences[list.count].data = data;
-    list.sequences[list.count].size = size;
-    ++list.count;
-    return true;
+int getMinLength(const SequenceList& list)
+{
+  if (list.count == 0) {
+    return 0;
   }
 
-  int getTotalSize(const SequenceList& list)
-  {
-    int total = 0;
-    for (int i = 0; i < list.count; ++i) {
-      total += list.sequences[i].size;
+  int minLen = list.sequences[0].size;
+  for (int i = 1; i < list.count; ++i) {
+    if (list.sequences[i].size < minLen) {
+      minLen = list.sequences[i].size;
     }
-    return total;
+  }
+  return minLen;
+}
+
+void printMaxSequence(const SequenceList& list)
+{
+  if (list.count == 0) {
+    return;
   }
 
-  int getMaxLength(const SequenceList& list)
-  {
-    int maxLen = 0;
-    for (int i = 0; i < list.count; ++i) {
-      if (list.sequences[i].size > maxLen) {
-        maxLen = list.sequences[i].size;
-      }
+  int maxIndex = 0;
+  for (int i = 1; i < list.count; ++i) {
+    if (list.sequences[i].size > list.sequences[maxIndex].size) {
+      maxIndex = i;
     }
-    return maxLen;
   }
 
-  int getMinLength(const SequenceList& list)
-  {
-    if (list.count == 0) {
-      return 0;
-    }
+  std::cout << list.sequences[maxIndex].size;
+  for (int i = 0; i < list.sequences[maxIndex].size; ++i) {
+    std::cout << " " << list.sequences[maxIndex].data[i];
+  }
+  std::cout << "\n";
+}
 
-    int minLen = list.sequences[0].size;
-    for (int i = 1; i < list.count; ++i) {
-      if (list.sequences[i].size < minLen) {
-        minLen = list.sequences[i].size;
-      }
-    }
-    return minLen;
+void printMinSequence(const SequenceList& list)
+{
+  if (list.count == 0) {
+    return;
   }
 
-  void printMaxSequence(const SequenceList& list)
-  {
-    if (list.count == 0) {
-      return;
+  int minIndex = 0;
+  for (int i = 1; i < list.count; ++i) {
+    if (list.sequences[i].size < list.sequences[minIndex].size) {
+      minIndex = i;
     }
-
-    int maxIdx = 0;
-    for (int i = 1; i < list.count; ++i) {
-      if (list.sequences[i].size > list.sequences[maxIdx].size) {
-        maxIdx = i;
-      }
-    }
-
-    std::cout << list.sequences[maxIdx].size;
-    for (int i = 0; i < list.sequences[maxIdx].size; ++i) {
-      std::cout << " " << list.sequences[maxIdx].data[i];
-    }
-    std::cout << "\n";
   }
 
-  void printMinSequence(const SequenceList& list)
-  {
-    if (list.count == 0) {
-      return;
-    }
+  std::cout << list.sequences[minIndex].size;
+  for (int i = 0; i < list.sequences[minIndex].size; ++i) {
+    std::cout << " " << list.sequences[minIndex].data[i];
+  }
+  std::cout << "\n";
+}
 
-    int minIdx = 0;
-    for (int i = 1; i < list.count; ++i) {
-      if (list.sequences[i].size < list.sequences[minIdx].size) {
-        minIdx = i;
+int countNegative(const SequenceList& list)
+{
+  int result = 0;
+
+  for (int i = 0; i < list.count; ++i) {
+    for (int j = 0; j < list.sequences[i].size; ++j) {
+      if (list.sequences[i].data[j] < 0) {
+        ++result;
       }
     }
-
-    std::cout << list.sequences[minIdx].size;
-    for (int i = 0; i < list.sequences[minIdx].size; ++i) {
-      std::cout << " " << list.sequences[minIdx].data[i];
-    }
-    std::cout << "\n";
   }
 
-  int countNegative(const SequenceList& list)
-  {
-    int count = 0;
-    for (int i = 0; i < list.count; ++i) {
-      for (int j = 0; j < list.sequences[i].size; ++j) {
-        if (list.sequences[i].data[j] < 0) {
-          ++count;
-        }
-      }
-    }
-    return count;
-  }
+  return result;
+}
 
-  void processCharacteristic(const char* trait, const SequenceList& list)
-  {
-    if (std::strcmp(trait, "size") == 0) {
-      std::cout << getTotalSize(list) << "\n";
+void processCharacteristic(const char* trait, const SequenceList& list)
+{
+  if (std::strcmp(trait, "size") == 0) {
+    std::cout << getTotalSize(list) << "\n";
 
-    } else if (std::strcmp(trait, "maxln") == 0) {
-      std::cout << getMaxLength(list) << "\n";
+  } else if (std::strcmp(trait, "maxln") == 0) {
+    std::cout << getMaxLength(list) << "\n";
 
-    } else if (std::strcmp(trait, "minln") == 0) {
-      std::cout << getMinLength(list) << "\n";
+  } else if (std::strcmp(trait, "minln") == 0) {
+    std::cout << getMinLength(list) << "\n";
 
-    } else if (std::strcmp(trait, "maxseq") == 0) {
-      printMaxSequence(list);
+  } else if (std::strcmp(trait, "maxseq") == 0) {
+    printMaxSequence(list);
 
-    } else if (std::strcmp(trait, "minseq") == 0) {
-      printMinSequence(list);
+  } else if (std::strcmp(trait, "minseq") == 0) {
+    printMinSequence(list);
 
-    } else if (std::strcmp(trait, "negative") == 0) {
-      std::cout << countNegative(list) << "\n";
+  } else if (std::strcmp(trait, "negative") == 0) {
+    std::cout << countNegative(list) << "\n";
 
-    } else {
-      std::cout << "<NOT SUPPORT>\n";
-    }
+  } else {
+    std::cout << "<NOT SUPPORT>\n";
   }
 }
+
+} // namespace gordejchik
 
 int main(int argc, char* argv[])
 {
   if (argc != 2) {
-    std::cerr << "Error - incorrect number of arguments\n";
+    std::cerr << "Incorrect number of arguments\n";
     return 4;
   }
 
   gordejchik::SequenceList list{};
   list.capacity = 4;
   list.sequences = new (std::nothrow) gordejchik::Sequence[list.capacity]();
+
   if (!list.sequences) {
-    std::cerr << "Error: memory allocation failed\n";
+    std::cerr << "Memory allocation failed\n";
     return 1;
   }
 
@@ -191,11 +196,12 @@ int main(int argc, char* argv[])
 
   while (true) {
     int size = 0;
+
     if (!(std::cin >> size)) {
       if (std::cin.eof()) {
         break;
       }
-      gordejchik::freeSequenceList(list);
+    gordejchik::freeSequenceList(list);
       return 2;
     }
 
