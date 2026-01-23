@@ -234,5 +234,81 @@ public:
 };
 int main(int argc, char* argv[])
 {
+  if (argc < 4)
+  {
+    std::cerr << "Usage: " << argv[0] << " trait output input1 input2 ..." << std::endl;
+    return 4;
+  }
 
+  std::string trait = argv[1];
+  std::string outputFile = argv[2];
+
+  std::vector<std::string> inputFiles;
+  for (int i = 3; i < argc; ++i)
+  {
+    inputFiles.push_back(argv[i]);
+  }
+
+  SequenceProcessor processor;
+
+  try
+  {
+    int processResult = processor.processInputFiles(inputFiles);
+    if (processResult != 0)
+    {
+      int writeResult = processor.writeOutputFile(outputFile);
+      if (writeResult != 0 && writeResult != 11)
+      {
+        std::cerr << "Failed to write output file" << std::endl;
+        return writeResult;
+      }
+
+      if (processResult == 11)
+      {
+        std::cerr << "Failed to open input file" << std::endl;
+      }
+      else if (processResult == 12)
+      {
+        std::cerr << "Empty file found" << std::endl;
+      }
+      else if (processResult == 13)
+      {
+        std::cerr << "Incomplete sequence found" << std::endl;
+      }
+      else if (processResult == 3)
+      {
+        std::cerr << "No elements found in any file" << std::endl;
+      }
+
+      return processResult;
+    }
+
+    int writeResult = processor.writeOutputFile(outputFile);
+    if (writeResult != 0)
+    {
+      std::cerr << "Failed to write output file" << std::endl;
+      return writeResult;
+    }
+
+    if (trait == "size")
+    {
+      processor.printSize();
+    }
+    else if (trait == "median")
+    {
+      processor.printMedian();
+    }
+
+    else
+    {
+      std::cout << "<NOT SUPPORT>" << std::endl;
+      return 5;
+    }
+
+  }
+  catch (...)
+  {
+    std::cerr << "error";
+  }
+  return 0;
 }
