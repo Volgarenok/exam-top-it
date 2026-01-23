@@ -2,21 +2,48 @@
 
 namespace studilova {
   bool isEqual(const char* a, const char* b);
+  int totalSize(size_t totalElements);
+  int minLength(size_t* sizes, size_t count);
 }
 
 bool studilova::isEqual(const char* a, const char* b)
+{
+  int i = 0;
+  while (a[i] != '\0' && b[i] != '\0')
   {
-    int i = 0;
-    while (a[i] != '\0' && b[i] != '\0')
+    if (a[i] != b[i])
     {
-      if (a[i] != b[i])
-      {
-        return false;
-      }
-      i++;
+      return false;
     }
-    return (a[i] == '\0' && b[i] == '\0');
+    i++;
   }
+  return (a[i] == '\0' && b[i] == '\0');
+}
+
+int studilova::totalSize(size_t totalElements)
+{
+  return totalElements;
+}
+
+int studilova::minLength(size_t* sizes, size_t count)
+{
+  if (count == 0)
+  {
+    return 0;
+  }
+  
+  size_t minLength = sizes[0];
+  
+  for (size_t i = 1; i < count; ++i)
+  {
+    if (sizes[i] < minLength)
+    {
+      minLength = sizes[i];
+    }
+  }
+  
+  return minLength;
+}
 
 int main(int argc, char* argv[])
 {
@@ -27,8 +54,11 @@ int main(int argc, char* argv[])
   }
 
   const char* trait = argv[1];
+
+  bool isSize = studilova::isEqual(trait, "size");
+  bool isMinln = studilova::isEqual(trait, "minln");
   
-  if (!studilova::isEqual(trait, "size"))
+  if (!isSize && !isMinln)
   {
     std::cout << "<NOT SUPPORT>\n";
     return 5;
