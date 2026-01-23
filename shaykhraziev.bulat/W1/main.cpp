@@ -1,0 +1,188 @@
+#include <iostream>
+#include <new>
+#include <cmath>
+#include <cstring>
+#include <iomanip>
+#include <cstdint>
+
+namespace shaykhraziev
+{
+
+  struct Sequence
+  {
+    int* data;
+    size_t len;
+    long long sum;
+  };
+
+  struct SeqList
+  {
+    Sequence* a;
+    size_t n;
+    size_t cap;
+
+    SeqList();
+    bool reserve(size_t new_cap);
+    bool push(const Sequence& s);
+    ~SeqList();
+  };
+
+  struct IntList
+  {
+    int* a;
+    size_t n;
+    size_t cap;
+
+    IntList();
+    bool reserve(size_t new_cap);
+    bool push(int x);
+    ~IntList();
+  };
+
+  struct Stats
+  {
+    size_t total_elems = 0;
+    size_t neg_cnt = 0;
+    size_t pos_cnt = 0;
+    size_t empty_cnt = 0;
+    size_t max_len = 0;
+    size_t min_len = 0;
+    bool has_len = false;
+
+    long long sum_neg = 0;
+    long long sum_pos = 0;
+    long long sum_all = 0;
+
+    double mean = 0.0;
+    double sigma = 0.0;
+    size_t dobsov = 0;
+
+    const Sequence* max_seq = nullptr;
+    const Sequence* min_seq = nullptr;
+  };
+
+}
+
+shaykhraziev::SeqList::SeqList():
+  a(nullptr),
+  n(0),
+  cap(0)
+{
+}
+
+bool shaykhraziev::SeqList::reserve(size_t new_cap)
+{
+  if (new_cap <= cap) {
+    return true;
+  }
+
+  Sequence* b = nullptr;
+  try {
+    b = new Sequence[new_cap];
+  } catch (const std::bad_alloc&) {
+    return false;
+  }
+
+  for (size_t i = 0; i < n; ++i) {
+    b[i] = a[i];
+  }
+
+  delete[] a;
+  a = b;
+  cap = new_cap;
+  return true;
+}
+
+bool shaykhraziev::SeqList::push(const Sequence& s)
+{
+  if (n == cap) {
+    size_t nc = 0;
+    if (cap == 0) {
+      nc = 8u;
+    } else {
+      nc = cap * 2u;
+    }
+
+    if (!reserve(nc)) {
+      return false;
+    }
+  }
+
+  a[n] = s;
+  ++n;
+  return true;
+}
+
+shaykhraziev::SeqList::~SeqList()
+{
+  for (size_t i = 0; i < n; ++i) {
+    delete[] a[i].data;
+  }
+  delete[] a;
+}
+
+shaykhraziev::IntList::IntList():
+  a(nullptr),
+  n(0),
+  cap(0)
+{
+}
+
+bool shaykhraziev::IntList::reserve(size_t new_cap)
+{
+  if (new_cap <= cap) {
+    return true;
+  }
+
+  int* b = nullptr;
+  try {
+    b = new int[new_cap];
+  } catch (const std::bad_alloc&) {
+    return false;
+  }
+
+  for (size_t i = 0; i < n; ++i) {
+    b[i] = a[i];
+  }
+
+  delete[] a;
+  a = b;
+  cap = new_cap;
+  return true;
+}
+
+bool shaykhraziev::IntList::push(int x)
+{
+  if (n == cap) {
+    size_t nc = 0;
+    if (cap == 0) {
+      nc = 16u;
+    } else {
+      nc = cap * 2u;
+    }
+
+    if (!reserve(nc)) {
+      return false;
+    }
+  }
+
+  a[n] = x;
+  ++n;
+  return true;
+}
+
+shaykhraziev::IntList::~IntList()
+{
+  delete[] a;
+}
+
+
+
+int main(int argc, char** argv)
+{
+  if (argc != 2) {
+    std::cerr << "bad args\n";
+    return 4;
+  }
+
+}
