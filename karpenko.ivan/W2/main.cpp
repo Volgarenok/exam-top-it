@@ -58,33 +58,6 @@ namespace karpenko
     return false;
   }
 
-  void validateCommandLineArguments(int argc, char* argv[])
-  {
-    if (argc < 4)
-    {
-      printErrorAndExit("Usage: ./lab trait output input1 input2 ...", 1);
-    }
-
-    const char* trait = argv[1];
-    int traitLength = 0;
-    while (trait[traitLength] != '\0' && traitLength < MAX_TRAIT_LENGTH)
-    {
-      ++traitLength;
-    }
-
-    if (traitLength >= MAX_TRAIT_LENGTH)
-    {
-      std::cerr << "Trait name too long" << std::endl;
-      std::exit(5);
-    }
-
-    if (!isSupportedTrait(trait))
-    {
-      std::cerr << "Trait not supported" << std::endl;
-      std::exit(5);
-    }
-  }
-
   FileData openInputFiles(int argc, char* argv[])
   {
     FileData fileData;
@@ -332,12 +305,35 @@ namespace karpenko
 
 int main(int argc, char* argv[])
 {
+  if (argc < 4)
+  {
+    karpenko::printErrorAndExit("Incorrect command line arguments", 4);
+  }
+
+  const char* trait = argv[1];
+  int traitLength = 0;
+  while (trait[traitLength] != '\0' && traitLength < karpenko::MAX_TRAIT_LENGTH)
+  {
+    ++traitLength;
+  }
+
+  if (traitLength >= karpenko::MAX_TRAIT_LENGTH)
+  {
+    std::cerr << "Trait not supported" << std::endl;
+    return 5;
+  }
+
+  if (!karpenko::isSupportedTrait(trait))
+  {
+    std::cerr << "Trait not supported" << std::endl;
+    return 5;
+  }
+
   karpenko::FileData inputFiles = {nullptr, 0};
   karpenko::SequencesData sequencesData = {nullptr, 0, 0};
 
   try
   {
-    karpenko::validateCommandLineArguments(argc, argv);
     inputFiles = karpenko::openInputFiles(argc, argv);
     sequencesData = karpenko::readSequencesFromFiles(inputFiles);
     karpenko::writeSequencesToFile(argv[2], sequencesData);
