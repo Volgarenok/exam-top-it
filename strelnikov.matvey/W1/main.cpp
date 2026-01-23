@@ -100,43 +100,44 @@ int **input_arrays(size_t &count, size_t **leng)
     if (n < 0) {
       throw std::logic_error("negative leng");
     }
-  }
-  if (cnt == size) {
-    if (!resize_seq(&seq, leng, cnt, size)) {
-      for (size_t i = 0; i < cnt; ++i) {
-        delete[] seq[i];
-      }
-      delete[] seq;
-      delete[] *leng;
-      return nullptr;
-    }
-  }
 
-  int *current_seq = nullptr;
-  if (n > 0) {
-    try {
-      current_seq = new int[n];
-    } catch (const std::bad_alloc &) {
-      for (size_t i = 0; i < cnt; ++i) {
-        delete[] seq[i];
-      }
-      delete[] seq;
-      delete[] *leng;
-      return nullptr;
-    }
-
-    for (size_t i = 0; i < n; ++i) {
-      if (!(std::cin >> current_seq[i])) {
-        delete[] current_seq;
+    if (cnt == size) {
+      if (!resize_seq(&seq, leng, cnt, size)) {
         for (size_t i = 0; i < cnt; ++i) {
           delete[] seq[i];
         }
         delete[] seq;
         delete[] *leng;
-        if (std::cin.eof()) {
-          throw std::logic_error("not enough elem");
-        } else {
-          throw std::logic_error("invalid num");
+        return nullptr;
+      }
+    }
+
+    int *current_seq = nullptr;
+    if (n > 0) {
+      try {
+        current_seq = new int[n];
+      } catch (const std::bad_alloc &) {
+        for (size_t i = 0; i < cnt; ++i) {
+          delete[] seq[i];
+        }
+        delete[] seq;
+        delete[] *leng;
+        return nullptr;
+      }
+
+      for (size_t i = 0; i < n; ++i) {
+        if (!(std::cin >> current_seq[i])) {
+          delete[] current_seq;
+          for (size_t i = 0; i < cnt; ++i) {
+            delete[] seq[i];
+          }
+          delete[] seq;
+          delete[] *leng;
+          if (std::cin.eof()) {
+            throw std::logic_error("not enough elem");
+          } else {
+            throw std::logic_error("invalid num");
+          }
         }
       }
     }
@@ -144,6 +145,7 @@ int **input_arrays(size_t &count, size_t **leng)
     (*leng)[cnt] = n;
     ++cnt;
   }
+
   count = cnt;
   return seq;
 }
