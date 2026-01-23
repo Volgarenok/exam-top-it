@@ -115,5 +115,35 @@ int main(int argc, char *argv[])
 
     sequences_count++;
   }
+  if (input_empty) {
+    std::cerr << "Empty input" << std::endl;
+    return 6;
+  }
+
+  if (!has_elements) {
+    std::cerr << "No elements" << std::endl;
+    return 3;
+  }
+
+  if (trait == "size") {
+    std::cout << all_elements_count << std::endl;
+  } else if (trait == "median") {
+    std::sort(all_elements, all_elements + all_elements_count);
+    if (all_elements_count % 2 == 1) {
+      std::cout << all_elements[all_elements_count / 2] << std::endl;
+    } else {
+      double median = (all_elements[all_elements_count / 2 - 1] + all_elements[all_elements_count / 2]) / 2.0;
+      std::cout << std::fixed << std::setprecision(1) << median << std::endl;
+    }
+  } else if (trait == "maxIn") {
+    std::cout << max_seq_size << std::endl;
+  }
+
+  for (int i = 0; i < sequences_count; i++) {
+    free(sequences[i].elements);
+  }
+  free(sequences);
+  free(all_elements);
+
   return 0;
 }
