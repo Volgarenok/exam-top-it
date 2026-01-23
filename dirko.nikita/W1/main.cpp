@@ -18,18 +18,22 @@ int main(int argc, char *argv[])
       delete[] sequense_vec;
       sequense_vec = tmp;
     } catch (...) {
-      std::cerr << "bad alloc";
+      std::cerr << "bad alloc\n";
       return 1;
     }
     try {
       int *tmp = new int[len];
       sequense_vec[size - 1] = tmp;
     } catch (...) {
-      std::cerr << "bad alloc";
+      std::cerr << "bad alloc\n";
       return 1;
     }
     for (size_t i = 0; i < len; ++i) {
       std::cin >> sequense_vec[size - 1][i];
+      if (std::cin.eof()) {
+        std::cerr << "not enought arguments\n";
+        return 7;
+      }
     }
   }
 }
