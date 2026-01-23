@@ -16,7 +16,7 @@ namespace chernov {
   constexpr size_t count_params = 16;
 }
 
-int main(int argc, char** argv)
+int main(int argc, char ** argv)
 {
   using namespace chernov;
   if (argc != 2) {
