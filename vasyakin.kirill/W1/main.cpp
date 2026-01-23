@@ -71,7 +71,10 @@ int main(int argc, char ** argv)
     return 4;
   }
   const char * trait = argv[1];
-  if (!vasyakin::strEqual(trait, "size") && !vasyakin::strEqual(trait, "negative") && !vasyakin::strEqual(trait, "positive"))
+  const bool is_size = vasyakin::strEqual(trait, "size");
+  const bool is_negative = vasyakin::strEqual(trait, "negative");
+  const bool is_positive = vasyakin::strEqual(trait, "positive");
+  if (!is_size && !is_negative && !is_positive)
   {
     std::cerr << "NOT SUPPORT\n";
     return 5;
@@ -98,7 +101,7 @@ int main(int argc, char ** argv)
     if (seqCount >= capacity) 
     {
       int newCapacity = (capacity == 0) ? 4 : capacity * 2;
-      int** newSequences = new int*[newCapacity];
+      int ** newSequences = new int * [newCapacity];
       for (int i = 0; i < seqCount; ++i)
       {
         newSequences[i] = sequences[i];
@@ -109,7 +112,7 @@ int main(int argc, char ** argv)
       }
       sequences = newSequences;
       
-      int* newSeqSizes = new int[newCapacity];
+      int * newSeqSizes = new int[newCapacity];
       for (int i = 0; i < seqCount; ++i)
       {
         newSeqSizes[i] = seqSizes[i];
