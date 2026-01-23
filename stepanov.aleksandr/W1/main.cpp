@@ -92,6 +92,7 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
   const size_t step = 10;
   size_t capacity = 10;
   stepanov::Line* mem = new stepanov::Line[capacity];
+  bool hasNonEmptyLine = false;
 
   stepanov::Line line = stepanov::Line {nullptr, 0};
   try {
@@ -118,6 +119,9 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
       delete[] mem;
       mem = new_mem;
     }
+    if (line.size > 0) {
+      hasNonEmptyLine = true;
+    }
     mem[lines] = line;
     lines++;
     try {
@@ -128,10 +132,10 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
     }
   }
 
-  if (lines == 0) {
+  if (lines > 0 && !hasNonEmptyLine) {
     delete[] line.data;
     delete[] mem;
-    throw stepanov::ExitCodeException("input empty", 6);
+    throw stepanov::ExitCodeException("all lines empty", 3);
   }
 
   delete[] line.data;
@@ -142,6 +146,9 @@ stepanov::Line stepanov::readLine(std::istream& in)
 {
   size_t size = 0;
   in >> size;
+  if (in.eof()) {
+    throw stepanov::ExitCodeException("input empty", 6);
+  }
   if (in.bad()) {
     throw stepanov::ExitCodeException("bad number", 2);
   }
