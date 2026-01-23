@@ -120,7 +120,7 @@ int main(int argc, char** argv)
   }
   char* trait = argv[1];
 
-  const char * h[] =
+  const char* h[] =
   {
     "size",
     "median",
@@ -191,8 +191,11 @@ int main(int argc, char** argv)
     int* arr = nullptr;
     if (n > 0)
     {
-      arr = new int[n];
-      if (!arr)
+      try
+      {
+        arr = new int[n];
+      }
+      catch(...)
       {
         std::cerr << "bad memory\n";
         return 1;
