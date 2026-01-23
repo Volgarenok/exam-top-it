@@ -29,8 +29,9 @@ int main(int argc, char ** argv)
   return 0;
 }
 
-void permyakov::inArrs(std::istream & in, int ** arr, size_t & size)
+int ** permyakov::inArrs(std::istream & in, size_t & size)
 {
+  int ** arr = new int * [size];
   int s = 0;
   int * tarr = nullptr;
   for(size_t i = 0; !std::cin.fail(); ++i){
@@ -49,17 +50,26 @@ void permyakov::inArrs(std::istream & in, int ** arr, size_t & size)
       throw;
     }
   }
-  return;
+  return arr;
 }
 
 int * permyakov::inArr(std::istream & in, const size_t size)
 {
-  return 0;
+  int * arr = new int[size + 1];
+  arr[0] = int(size);
+  for(size_t i = 1; i < size + 1; ++i) {
+    in >> arr[i];
+    if(in.fail()) {
+      delete arr;
+      throw std::logic_error("err7");
+    }
+  }
+  return arr;
 }
 
 int ** permyakov::addArr(int ** arrs, size_t & size, int * arr)
 {
-  int ** narrs = new narrs * (size + 1);
+  int ** narrs = new int * [size + 1];
   for(size_t i = 0; i < size; ++i) {
     narrs[i] = arrs[i];
   }
@@ -72,8 +82,8 @@ int ** permyakov::addArr(int ** arrs, size_t & size, int * arr)
 void rmArrs (int ** arrs, const size_t size)
 {
   for(size_t i = 0; i < size; ++i) {
-    delete arr[i];
+    delete arrs[i];
   }
-  delete[] arr;
+  delete[] arrs;
 }
 
