@@ -120,17 +120,23 @@ namespace yalovsky
   }
 
 	void FreeSequences(Sequence** sequences, int total_sequences)
-  {
-    for (int i = 0; i < total_sequences; ++i)
-    {
-      if (sequences[i]->elements != nullptr)
-      {
-        delete[] sequences[i]->elements;
-      }
-      delete sequences[i];
-    }
-    delete[] sequences;
-  }
+	{
+		if (sequences != nullptr)
+		{
+			for (int i = 0; i < total_sequences; ++i)
+			{
+				if (sequences[i] != nullptr)
+				{
+					if (sequences[i]->elements != nullptr)
+					{
+						delete[] sequences[i]->elements;
+					}
+					delete sequences[i];
+				}
+			}
+			delete[] sequences;
+		}
+	}
 
 	bool IsTraitSupported(const char* trait)
 	{
