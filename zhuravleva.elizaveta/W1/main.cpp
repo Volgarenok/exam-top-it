@@ -178,6 +178,7 @@ int main(int argc, char* argv[])
   else
   {
     std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "Unsupported trait\n";
     zhuravleva::freeData(data);
     return 5;
   }
