@@ -3,7 +3,6 @@
 #include <cstdio>
 #include <cmath>
 #include <algorithm>
-
 struct Sequence
 {
   int* data = nullptr;
@@ -15,13 +14,11 @@ struct Sequence
     data = nullptr;
   }
 };
-
 struct Collection
 {
   Sequence* items = nullptr;
   size_t count = 0;
   long long totalElements = 0;
-
   ~Collection()
   {
     if (items)
@@ -30,15 +27,14 @@ struct Collection
       delete[] items;
     }
   }
-
-  void add(int* d, size_t s)
+  int add(int* d, size_t s)
   {
     Sequence* next = new(std::nothrow) Sequence[count + 1];
     if (!next)
     {
       delete[] d;
       std::cerr << "Memory allocation failed" << std::endl;
-      exit(1);
+      return 1;
     }
     for (size_t i = 0; i < count; ++i)
     {
@@ -50,6 +46,7 @@ struct Collection
     items[count].size = s;
     count++;
     totalElements += s;
+    return 0;
   }
 };
 int cmpInt(const void* a, const void* b)
@@ -66,8 +63,7 @@ int cmpInt(const void* a, const void* b)
   }
   return 0;
 }
-
-void readInput(Collection& col)
+int readInput(Collection& col)
 {
   int nInt;
   bool anyInput = false;
@@ -78,38 +74,39 @@ void readInput(Collection& col)
     if (nInt < 0)
     {
       std::cerr << "Invalid sequence size" << std::endl;
-      exit(2);
+      return 2;
     }
     size_t n = static_cast<size_t>(nInt);
-
     int* buf = (n > 0) ? new(std::nothrow) int : nullptr;
     if (n > 0 && !buf)
     {
-      exit(1);
+      return 1;
     }
-
     for (size_t i = 0; i < n; ++i)
     {
       if (!(std::cin >> buf[i]))
       {
         delete[] buf;
-        exit(std::cin.eof() ? 7 : 2);
+        std::cerr << "Unexpected input error" << std::endl;
+        return std::cin.eof() ? 7 : 2;
       }
     }
-    col.add(buf, n);
+    int addStatus = col.add(buf, n);
+    if (addStatus != 0) return addStatus;
   }
-
   if (!anyInput)
   {
-    exit(6);
+    std::cerr << "Input is empty" << std::endl;
+    return 6;
   }
   if (col.totalElements == 0)
   {
-    exit(3);
+    std::cerr << "No elements provided" << std::endl;
+    return 3;
   }
+  return 0;
 }
-
-void calculate(const Collection& col, const std::string& trait)
+int calculate(const Collection& col, const std::string& trait)
 {
   if (trait == "size")
   {
@@ -195,9 +192,7 @@ void calculate(const Collection& col, const std::string& trait)
       std::cout << " " << col.items[b].data[j];
     }
     std::cout << std::endl;
-  }
-  else if (trait == "negative")
-  {
+  } else if (trait == "negative") {
     long long c = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -210,9 +205,7 @@ void calculate(const Collection& col, const std::string& trait)
       }
     }
     std::cout << c << std::endl;
-  }
-  else if (trait == "positive")
-  {
+  } else if (trait == "positive") {
     long long c = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -225,9 +218,7 @@ void calculate(const Collection& col, const std::string& trait)
       }
     }
     std::cout << c << std::endl;
-  }
-  else if (trait == "medianln")
-  {
+  } else if (trait == "medianln") {
     int* lens = new int[col.count];
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -244,9 +235,7 @@ void calculate(const Collection& col, const std::string& trait)
       std::printf("%.1f\n", medianLnValue);
     }
     delete[] lens;
-  }
-  else if (trait == "empty")
-  {
+  } else if (trait == "empty") {
     size_t c = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -256,9 +245,7 @@ void calculate(const Collection& col, const std::string& trait)
       }
     }
     std::cout << c << std::endl;
-  }
-  else if (trait == "sum-negative")
-  {
+  } else if (trait == "sum-negative") {
     long long s = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -271,9 +258,7 @@ void calculate(const Collection& col, const std::string& trait)
       }
     }
     std::cout << s << std::endl;
-  }
-  else if (trait == "sum-positive")
-  {
+  } else if (trait == "sum-positive") {
     long long s = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -286,9 +271,7 @@ void calculate(const Collection& col, const std::string& trait)
       }
     }
     std::cout << s << std::endl;
-  }
-  else if (trait == "average")
-  {
+  } else if (trait == "average") {
     long long s = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -299,9 +282,7 @@ void calculate(const Collection& col, const std::string& trait)
     }
     double averageValue = (double)s / col.totalElements;
     std::printf("%.2f\n", averageValue);
-  }
-  else if (trait == "sigma")
-  {
+  } else if (trait == "sigma") {
     double s1 = 0, s2 = 0;
     for (size_t i = 0; i < col.count; ++i)
     {
@@ -343,20 +324,29 @@ void calculate(const Collection& col, const std::string& trait)
   }
   else
   {
-    exit(5);
+    std::cerr << "Unknown trait" << std::endl;
+    return 5;
   }
+  return 0;
 }
 
 int main(int argc, char* argv[])
 {
   if (argc != 2)
   {
+    std::cerr << "Usage: ./lab trait" << std::endl;
     return 4;
   }
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(NULL);
   Collection col;
-  readInput(col);
-  calculate(col, argv);
+  int readStatus = readInput(col);
+  if (readStatus != 0) {
+    return readStatus;
+  }
+  int calcStatus = calculate(col, argv[1]);
+  if (calcStatus != 0) {
+    return calcStatus;
+  }
   return 0;
 }
