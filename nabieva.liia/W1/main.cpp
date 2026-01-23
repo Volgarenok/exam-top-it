@@ -244,7 +244,7 @@ int main(int argc, char* argv[])
   }
 
   if (!processTrait(seqs, trait)) {
-    std::cout << "not support trait\n";
+    std::cout << "<NOT SUPPORT>\n";
     freeSequences(seqs);
     return 5;
   }
