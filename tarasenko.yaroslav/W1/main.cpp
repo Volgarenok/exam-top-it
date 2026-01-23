@@ -25,21 +25,40 @@ int main(int argc, char ** argv)
     std::cerr << "incorrect arguments\n";
     return 4;
   }
-  size_t count = 0;
-  while (std::cin >> count)
+  size_t cur_count = 0;
+  size_t all_numbers_count = 0;
+  size_t sum_of_all = 0;
+  size_t max_len = 0;
+  int * max_seq = nullptr;
+  while (std::cin >> cur_count)
   {
-    if (!(std::cin >> count))
+    if (!(std::cin))
     {
       std::cerr << "empty input\n";
       return 6;
     }
-    int * nums = new int[count];
-    for (size_t i = 0; i < count; ++i)
+    max_len = std::max(max_len, cur_count);
+    int * nums = new int[cur_count + 1];
+    nums[0] = cur_count;
+    for (size_t i = 0; i < cur_count; ++i)
     {
-      if(!(std::cin >> nums[i]))
+      int current = 0;
+      if(!(std::cin >> current))
       {
         std::cerr << "incorrect input\n";
         return 2;
+      }
+      nums[i+1] = current;
+      all_numbers_count++;
+      sum_of_all += current;
+    }
+    if (cur_count > max_len)
+    {
+      delete[] max_seq;
+      max_seq = new int[cur_count + 1];
+      for (size_t i = 0; i < cur_count + 1; ++i)
+      {
+        max_seq[i] = nums[i];
       }
     }
   }
