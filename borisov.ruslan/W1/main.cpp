@@ -43,7 +43,7 @@ void initSequenceList(SequenceList* list)
 void clearSequenceList(SequenceList* list)
 {
   Sequence* current = list->head;
-  
+
   while (current != nullptr)
   {
     Sequence* next = current->next;
@@ -51,7 +51,7 @@ void clearSequenceList(SequenceList* list)
     delete current;
     current = next;
   }
-  
+
   list->head = nullptr;
   list->tail = nullptr;
   list->totalSequences = 0;
@@ -61,24 +61,24 @@ void clearSequenceList(SequenceList* list)
 Sequence* createSequence(SequenceList* list, int size)
 {
   Sequence* seq = new (std::nothrow) Sequence;
-  
+
   if (!seq)
   {
     return nullptr;
   }
-  
+
   seq->data = new (std::nothrow) int[size];
-  
+
   if (!seq->data)
   {
     delete seq;
     return nullptr;
   }
-  
+
   seq->size = size;
   seq->next = nullptr;
   list->totalElements += size;
-  
+
   if (!list->head)
   {
     list->head = seq;
@@ -89,7 +89,7 @@ Sequence* createSequence(SequenceList* list, int size)
     list->tail->next = seq;
     list->tail = seq;
   }
-  
+
   list->totalSequences++;
   return seq;
 }
@@ -134,23 +134,23 @@ ErrorCode readSequences(SequenceList* sequences)
 {
   bool emptyInput = true;
   int seqSize;
-  
+
   while (std::cin >> seqSize)
   {
     emptyInput = false;
-    
+
     if (seqSize < 0)
     {
       return PARSE_ERROR;
     }
-    
+
     Sequence* seq = createSequence(sequences, seqSize);
-    
+
     if (!seq)
     {
       return MEMORY_ERROR;
     }
-    
+
     for (int i = 0; i < seqSize; i++)
     {
       if (!(std::cin >> seq->data[i]))
@@ -163,22 +163,22 @@ ErrorCode readSequences(SequenceList* sequences)
       }
     }
   }
-  
+
   if (std::cin.bad())
   {
     return PARSE_ERROR;
   }
-  
+
   if (emptyInput)
   {
     return EMPTY_INPUT;
   }
-  
+
   if (!hasElements(sequences))
   {
     return NO_ELEMENTS;
   }
-  
+
   return SUCCESS;
 }
 
@@ -191,7 +191,7 @@ int calculateNegative(const SequenceList* sequences)
 {
   int count = 0;
   Sequence* current = getHead(sequences);
-  
+
   while (current != nullptr)
   {
     for (int i = 0; i < current->size; i++)
@@ -203,7 +203,7 @@ int calculateNegative(const SequenceList* sequences)
     }
     current = current->next;
   }
-  
+
   return count;
 }
 
@@ -211,7 +211,7 @@ int calculatePositive(const SequenceList* sequences)
 {
   int count = 0;
   Sequence* current = getHead(sequences);
-  
+
   while (current != nullptr)
   {
     for (int i = 0; i < current->size; i++)
@@ -223,7 +223,7 @@ int calculatePositive(const SequenceList* sequences)
     }
     current = current->next;
   }
-  
+
   return count;
 }
 
@@ -252,14 +252,14 @@ void printTraitResult(const char* trait, const SequenceList* sequences)
 int main(int argc, char* argv[])
 {
   using namespace borisov;
-  
+
   const char* trait = validateArguments(argc, argv);
-  
+
   SequenceList sequences;
   initSequenceList(&sequences);
-  
+
   ErrorCode error = readSequences(&sequences);
-  
+
   if (error != SUCCESS)
   {
     const char* messages[] = {
@@ -275,10 +275,10 @@ int main(int argc, char* argv[])
     clearSequenceList(&sequences);
     printError(messages[error], error);
   }
-  
+
   printTraitResult(trait, &sequences);
-  
+
   clearSequenceList(&sequences);
-  
+
   return SUCCESS;
 }
