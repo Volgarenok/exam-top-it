@@ -228,4 +228,76 @@ namespace smirnova
     result = static_cast<int>(val);
     return true;
   }
+
+  int readInput(
+    SequenceCollection* col)
+  {
+    char buffer[256];
+    int seqSize;
+    bool hasElements = false;
+    bool inputEmpty = true;
+
+    while (std::cin >> buffer)
+    {
+      inputEmpty = false;
+
+      if (!safeStrtol(buffer, seqSize))
+      {
+        std::cerr << "Invalid number format" << std::endl;
+        return 2;
+      }
+
+      if (seqSize < 0)
+      {
+        std::cerr << "Sequence size cannot be negative" << std::endl;
+        return 2;
+      }
+
+      Sequence seq;
+
+      for (int i = 0; i < seqSize; ++i)
+      {
+        if (!(std::cin >> buffer))
+        {
+          std::cerr << "Unexpected end of input" << std::endl;
+          return 7;
+        }
+
+        int value;
+        if (!safeStrtol(buffer, value))
+        {
+          std::cerr << "Invalid number format" << std::endl;
+          return 2;
+        }
+
+        if (!addToSequence(&seq, value))
+        {
+          std::cerr << "Memory allocation failed" << std::endl;
+          return 1;
+        }
+        hasElements = true;
+      }
+
+      if (!addSequenceToCollection(col, &seq))
+      {
+        std::cerr << "Memory allocation failed" << std::endl;
+        return 1;
+      }
+    }
+
+    if (inputEmpty)
+    {
+      std::cerr << "Empty input" << std::endl;
+      return 6;
+    }
+
+    if (!hasElements)
+    {
+      std::cerr << "No elements found" << std::endl;
+      return 3;
+    }
+
+    return 0;
+  }
+
 }
