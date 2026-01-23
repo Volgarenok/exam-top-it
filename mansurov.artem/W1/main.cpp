@@ -15,11 +15,11 @@ int main(int argc, char* argv[])
   }
 
   std::string trait = argv[1];
-  
+
   bool isSize = (trait == "size");
   bool isNegative = (trait == "negative");
   bool isPositive = (trait == "positive");
-  
+
   if (!isSize && !isNegative && !isPositive)
   {
     std::cout << "<NOT SUPPORT>\n";
@@ -30,7 +30,6 @@ int main(int argc, char* argv[])
   {
     if (isSize)
     {
-      // Сохраняем позицию в потоке
       std::cin.clear();
       std::cin.seekg(0);
       
@@ -48,24 +47,23 @@ int main(int argc, char* argv[])
     }
     else
     {
-      // Для negative/positive считаем оба значения
       size_t negativeCount = 0;
       size_t positiveCount = 0;
       bool hasAnyElement = false;
-      
+
       calculateNegativePositive(negativeCount, positiveCount, hasAnyElement);
-      
+
       if (std::cin.fail())
       {
         return 2;
       }
-      
+
       if (!hasAnyElement)
       {
         std::cerr << "No elements found\n";
         return 6;
       }
-      
+
       if (isNegative)
       {
         std::cout << negativeCount << "\n";
@@ -86,6 +84,5 @@ int main(int argc, char* argv[])
     std::cerr << "Unknown error\n";
     return 2;
   }
-
   return 0;
 }
