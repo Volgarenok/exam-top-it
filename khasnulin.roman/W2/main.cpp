@@ -71,13 +71,11 @@ int main(int argc, char **argv)
       if (code != 0)
       {
         printSeqs(output, seqs, seqsSize);
-        printSeqs(std::cout, seqs, seqsSize);
         clearSeqs(seqs, seqsSize);
         return code;
       }
     }
     printSeqs(output, seqs, seqsSize);
-    printSeqs(std::cout, seqs, seqsSize);
 
     if (cmd_i == -1)
     {
