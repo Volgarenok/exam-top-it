@@ -193,6 +193,11 @@ namespace yalovsky
     std::cout << count << std::endl;
   }
 
+	void ProcessUnsupported()
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
+  }
+
 }
 
 int main()
