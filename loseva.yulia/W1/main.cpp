@@ -1,5 +1,13 @@
 #include <iostream>
-int main()
+
+struct Sequence
 {
-  return 0;
-}
+    int* data = nullptr;
+    int size = 0;
+
+    void clear()
+    {
+        delete[] data;
+        data = nullptr;
+    }
+};
