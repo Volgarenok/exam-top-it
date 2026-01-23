@@ -10,7 +10,17 @@ namespace petrenko
     int* allElements;
   };
 
-  SequenceData* createSequenceData();
+  SequenceData* createSequenceData()
+  {
+    SequenceData* data = new SequenceData;
+    data->sequences = nullptr;
+    data->seqSizes = nullptr;
+    data->totalSequences = 0;
+    data->totalElements = 0;
+    data->allElements = nullptr;
+    return data;
+  }
+
   int processInputAndCalculate(const char* trait, SequenceData* data);
   void deleteSequenceData(SequenceData* data);
 }
@@ -30,13 +40,13 @@ int main(int argc, char* argv[]) {
     }
 
 
-    SequenceData* data = createSequenceData();
+    petrenko::SequenceData* data = petrenko::createSequenceData();
     if (data == nullptr) {
         std::cerr << "Ошибка выделения памяти" << '\n';
         return 1;
     }
 
-    int result = processInputAndCalculate(trait, data);
+    int result = petrenko::processInputAndCalculate(trait, data);
 
     if (result != 0) {
         if (result == 1)
@@ -59,9 +69,9 @@ int main(int argc, char* argv[]) {
         {
           std::cerr << "Ввод пуст" << '\n';
         }
-        deleteSequenceData(data);
+        petrenko::deleteSequenceData(data);
         return result;
     }
-    deleteSequenceData(data);
+    petrenko::deleteSequenceData(data);
     return 0;
 }
