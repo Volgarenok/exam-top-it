@@ -23,7 +23,7 @@ int main(int argc, char **argv)
   size_t capacity 10;
 
   sequences = new size_t * [capacity];
-  sizes = new int[capacity];
+  sizes = new size_t[capacity];
 
   size_t total_items = 0;
 
@@ -34,7 +34,7 @@ int main(int argc, char **argv)
         std::cerr << "Ввод пуст" << std::endl;
         break;
       }
-      for (int i = 0; i < seq_count; i++){
+      for (size_t i = 0; i < seq_count; i++){
         delete[] sequences[i];
       }
       delete[] sequences;
@@ -43,10 +43,10 @@ int main(int argc, char **argv)
     }
     size_t * seq = new size_t [count];
 
-    for (int i = 0; i < size; i++) {
+    for (size_t i = 0; i < size; i++) {
       if (!(std::cin >> seq[i])) {
         delete[] seq;
-        for (int j = 0; j < seq_count; j++) delete[] sequences[j];
+        for (size_t j = 0; j < seq_count; j++) delete[] sequences[j];
         delete[] sequences;
         delete[] sizes;
         return 7;
@@ -61,20 +61,35 @@ int main(int argc, char **argv)
     std::cout << total_elements << std::endl;
   } else if (trait == "negative") {
     int count = 0;
-    for (int i = 0; i < seq_count; i++) {
-      for (int j = 0; j < sizes[i]; j++) {
+    for (size_t i = 0; i < seq_count; i++) {
+      for (size_t j = 0; j < sizes[i]; j++) {
         if (sequences[i][j] < 0) count++;
       }
     }
     std::cout << count << std::endl;
   } else if (trait == "average") {
     double sum = 0;
-    for (int i = 0; i < seq_count; i++) {
-      for (int j = 0; j < sizes[i]; j++) {
+    for (size_t i = 0; i < seq_count; i++) {
+      for (size_t j = 0; j < sizes[i]; j++) {
         sum += sequences[i][j];
       }
     }
     std::cout << (sum / total_elements) << std::endl;
+  } else if (trait == "maxln") {
+    size_t max_len = 0;
+    for (size_t i = 0; i < seq_count; i++) {
+      if (sizes[i] > max_len) max_len = sizes[i];
+    }
+    std::cout << max_len << std::endl;
+  }
+
+  else if (trait == "minln") {
+    size_t min_len = 1000000;
+    for (size_t i = 0; i < seq_count; i++) {
+      if (sizes[i] < min_len && sizes[i] > 0) min_len = sizes[i];
+    }
+    if (min_len == 1000000) min_len = 0;
+    std::cout << min_len << std::endl;
   }
 
   return 0;
