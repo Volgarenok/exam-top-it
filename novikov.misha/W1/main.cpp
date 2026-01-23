@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include <algorithm>
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
@@ -15,6 +16,13 @@ int main(int argc, char* argv[]) {
     }
     if (trait == "size") {
         std::cout << size << std::endl;
+    } else if (trait == "median") {
+        std::sort(arr, arr + size);
+        if (size % 2 == 0) {
+            std::cout << (arr[size/2 - 1] + arr[size/2]) / 2.0 << std::endl;
+        } else {
+            std::cout << arr[size/2] << std::endl;
+        }
     } else {
         std::cout << "NOT SUPPORTED" << std::endl;
     }
