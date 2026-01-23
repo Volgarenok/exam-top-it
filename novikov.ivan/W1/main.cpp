@@ -36,8 +36,10 @@ int main(int argc, char ** argv)
   size_t n = 0;
   size_t size = 0;
   size_t capacity = 1;
+  bool isPresent = false;
 
   while (std::cin >> n) {
+    isPresent = true;
     if (std::cin.fail()) {
       std::cerr << "Reading failed\n";
       rm(sequences, size);
@@ -77,5 +79,20 @@ int main(int argc, char ** argv)
     }
     sequences[size] = seq;
     ++size;
+  }
+
+  if (!isPresent) {
+    std::cerr << "Input is empty\n";
+    return 6;
+  }
+
+  size_t total = 0;
+  for (size_t i = 0; i < size; ++i) {
+    total += sequences[i][0];
+  }
+  if (total == 0) {
+    std::cerr << "Sequences are empty\n";
+    rm(sequences, size);
+    return 3;
   }
 }
