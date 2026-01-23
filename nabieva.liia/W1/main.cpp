@@ -27,7 +27,6 @@ namespace nabieva
     seqs.totalElements = 0;
     return seqs;
   }
-
   bool addSequence(Sequences& seqs, const Sequence& seq) {
     Sequence* newSequences = new Sequence[seqs.count + 1];
     for (size_t  i = 0; i < seqs.count; i++) {
@@ -82,6 +81,18 @@ namespace nabieva
     return true;
   }
 
+  bool processTrait(const Sequences& seqs, const std::string& trait) {
+    if (trait == "size") {
+      std::cout << calculateSize(seqs) << std::endl;
+      return true;
+    }
+    return false;
+  }
+
+  size_t calculateSize(const Sequences& seqs) {
+    return seqs.totalElements;
+  }
+
 }
 
 
@@ -113,6 +124,13 @@ int main(int argc, char* argv[])
     return 2;
   }
 
+  if (seqs.count == 0 || seqs.totalElements == 0) {
+    freeSequences(seqs);
+    std::cerr << "no elements" << std::endl;
+    return 3;
+  }
 
+  
+  freeSequences(seqs);
   return 0;
 }
