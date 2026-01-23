@@ -9,8 +9,7 @@ int main(int argc, char* argv[]) {
   }
   std::string arg = argv[1];
   if (arg != "size") {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    std::cerr << "Error: unknown trait" << std::endl;
+    std::cerr << "<NOT SUPPORTED>" << std::endl;
     return 5;
   }
   std::vector<std::vector<long>> seqs;
