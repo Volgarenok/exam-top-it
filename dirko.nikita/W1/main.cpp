@@ -1,8 +1,18 @@
+#include <algorithm>
 #include <iostream>
 #include <cstddef>
 
 int main(int argc, char *argv[])
 {
+  const char *cmds[]{"size", "maxln", "empty"};
+  if (argc != 2) {
+    std::cerr << "not enought args";
+    return 4;
+  }
+  if (std::find(cmds, cmds + 3, argv[1]) == cmds + 3) {
+    std::cerr << "<NOT SUPPORT>\n";
+    return 4;
+  }
   int **sequense_vec = nullptr;
   size_t size = 0;
   size_t len = 0;
