@@ -13,12 +13,69 @@ constexpr int kExitParseError = 2;
 constexpr int kExitNoElements = 3;
 constexpr int kExitBadArgs = 4;
 constexpr int kExitUnknownTrait = 5;
-constexpr int kExitEmptyInput = 6;
 constexpr int kExitFileOpenFailed = 11;
 constexpr int kExitFileEmpty = 12;
 constexpr int kExitFilePrematureEof = 13;
 
 }
+
+namespace
+{
+
+std::size_t computeForSequence(
+    const alekseev::Sequence& sequence,
+    alekseev::Trait trait)
+{
+  if (trait == alekseev::Trait::kSize)
+  {
+    return sequence.items.size();
+  }
+
+  if (trait == alekseev::Trait::kPositive)
+  {
+    std::size_t count = 0;
+    for (const int value : sequence.items)
+    {
+      if (value > 0)
+      {
+        ++count;
+      }
+    }
+    return count;
+  }
+
+  if (trait == alekseev::Trait::kNegative)
+  {
+    std::size_t count = 0;
+    for (const int value : sequence.items)
+    {
+      if (value < 0)
+      {
+        ++count;
+      }
+    }
+    return count;
+  }
+
+  if (trait == alekseev::Trait::kDobsov)
+  {
+    long long sum = 0;
+    for (const int value : sequence.items)
+    {
+      sum += value;
+    }
+
+    if (sum < 61)
+    {
+      return 1;
+    }
+    return 0;
+  }
+
+  return 0;
+}
+
+}  // namespace
 
 int main(int argc, char* argv[])
 {
@@ -48,11 +105,13 @@ int main(int argc, char* argv[])
       return alekseev::kExitFileOpenFailed;
     }
 
-    std::size_t total = 0;
-    bool has_any_elements = false;
     bool saw_any_token = false;
-    bool has_empty_file = false;
+    bool saw_any_element = false;
     bool all_files_only_empty_sequences = true;
+
+    bool has_empty_file = false;
+
+    std::size_t total = 0;
 
     for (int arg_index = 3; arg_index < argc; ++arg_index)
     {
@@ -66,7 +125,7 @@ int main(int argc, char* argv[])
       }
 
       bool file_saw_any_token = false;
-      bool file_has_non_empty_sequence = false;
+      bool file_only_empty_sequences = true;
 
       while (true)
       {
@@ -87,55 +146,24 @@ int main(int argc, char* argv[])
 
         if (status == alekseev::ReadStatus::kPrematureEof)
         {
-          std::cerr << "At least one input file ends before sequence is complete" << std::endl;
+          std::cerr << "At least one input file ends before sequence is complete";
+          std::cerr << std::endl;
           return alekseev::kExitFilePrematureEof;
         }
 
         output << alekseev::formatSequenceLine(sequence) << '\n';
 
+        saw_any_token = true;
+
         if (!sequence.items.empty())
         {
-          has_any_elements = true;
-          file_has_non_empty_sequence = true;
+          saw_any_element = true;
+          file_only_empty_sequences = false;
         }
 
-        if (trait == alekseev::Trait::kSize)
+        if (trait != alekseev::Trait::kNotSupported)
         {
-          total += sequence.items.size();
-        }
-        else if (trait == alekseev::Trait::kPositive)
-        {
-          for (const int value : sequence.items)
-          {
-            if (value > 0)
-            {
-              ++total;
-            }
-          }
-        }
-        else if (trait == alekseev::Trait::kNegative)
-        {
-          for (const int value : sequence.items)
-          {
-            if (value < 0)
-            {
-              ++total;
-            }
-          }
-        }
-        else if (trait == alekseev::Trait::kDobsov)
-        {
-          long long sum = 0;
-
-          for (const int value : sequence.items)
-          {
-            sum += value;
-          }
-
-          if (sum < 61)
-          {
-            ++total;
-          }
+          total += computeForSequence(sequence, trait);
         }
       }
 
@@ -143,12 +171,8 @@ int main(int argc, char* argv[])
       {
         has_empty_file = true;
       }
-      else
-      {
-        saw_any_token = true;
-      }
 
-      if (file_has_non_empty_sequence)
+      if (!file_only_empty_sequences)
       {
         all_files_only_empty_sequences = false;
       }
@@ -160,13 +184,7 @@ int main(int argc, char* argv[])
       return alekseev::kExitFileEmpty;
     }
 
-    if (!saw_any_token)
-    {
-      std::cerr << "Input is empty" << std::endl;
-      return alekseev::kExitEmptyInput;
-    }
-
-    if (!has_any_elements)
+    if (!saw_any_element)
     {
       if (all_files_only_empty_sequences)
       {
