@@ -15,6 +15,8 @@ namespace khasnulin
   void addSeq(seq ***seqs, size_t oldSize, seq *newSeq);
 
   int findCmd(const char **cmds, size_t size, char *curr_cmd);
+
+  void printSeqs(seq **seqs, size_t size);
 }
 
 int main(int argc, char **argv)
@@ -54,6 +56,7 @@ int main(int argc, char **argv)
         {
           if (!std::cin.eof() && std::cin >> curr_num)
           {
+            seqs[seqsSize - 1]->nums[i] = curr_num;
           }
           else if (!std::cin.eof())
           {
@@ -95,6 +98,7 @@ int main(int argc, char **argv)
     clearSeqs(seqs, seqsSize);
     return 6;
   }
+  printSeqs(seqs, seqsSize);
   clearSeqs(seqs, seqsSize);
 }
 
@@ -151,4 +155,16 @@ void khasnulin::addSeq(seq ***seqs, size_t oldSize, seq *newSeq)
   newSeqs[oldSize] = newSeq;
   delete[] *seqs;
   *seqs = newSeqs;
+}
+
+void khasnulin::printSeqs(seq **seqs, size_t size)
+{
+  for (size_t i = 0; i < size; i++)
+  {
+    for (size_t j = 0; j < seqs[i]->size; j++)
+    {
+      std::cout << seqs[i]->nums[j] << " ";
+    }
+    std::cout << "\n";
+  }
 }
