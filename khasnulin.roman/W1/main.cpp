@@ -27,9 +27,10 @@ int main(int argc, char **argv)
 
   int curr_num;
   int i;
-  while (!std::cin.eof() && std::cin >> n)
+  while (!std::cin.eof())
   {
-    if (n > 0)
+    if (std::cin >> n && n > 0)
+    {
       for (i = 0; i < n; i++)
       {
         if (!std::cin.eof() && std::cin >> curr_num)
@@ -46,11 +47,22 @@ int main(int argc, char **argv)
           return 7;
         }
       }
-    else
+    }
+    else if (!std::cin.fail())
     {
       std::cerr << "count of numbers must be a positive number\n";
       return 2;
     }
+    else if (!std::cin.eof())
+    {
+      std::cerr << "cant read count of numbers\n";
+      return 2;
+    }
+  }
+  if (!n)
+  {
+    std::cerr << "empty input\n";
+    return 6;
   }
 }
 
