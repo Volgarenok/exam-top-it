@@ -122,5 +122,23 @@ int main(int argc, char ** argv)
     seqSizes = newSeqSizes;
     capacity = newCapacity;
   }
+  sequences[seqCount] = new int[count];
+  seqSizes[seqCount] = count;
+  if (count > 0)
+  {
+    hasElements = true;
+  }
+  bool seqError = false;
+  for (int i = 0; i < count; ++i)
+  {
+    if (!(std::cin >> sequences[seqCount][i]))
+    {
+      std::cerr << "Failed to read element\n";
+      hasError = true;
+      seqError = true;
+      returnCode = 2;
+      break;
+    }
+  }
 }
 
