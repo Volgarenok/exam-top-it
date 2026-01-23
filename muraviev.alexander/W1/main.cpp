@@ -12,30 +12,27 @@ int main(int argc, char* argv[]) {
   bool support = (
     strcmp(arg, "size") == 0 ||
     strcmp(arg, "negative") == 0 ||
-    strcmp(arg, "positive") == 0
-    );
+    strcmp(arg, "positive") == 0);
 
   if (!support) {
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
 
-  long long totalSize = 0;
-  long long negativeCount = 0;
-  long long positiveCount = 0;
+  size_t totalSize = 0;
+  size_t negativeCount = 0;
+  size_t positiveCount = 0;
 
   bool anyInput = false;
 
   while (true) {
-    int n;
-    bool is_first = true;
+    size_t n;
 
-    if (!(std::cin >> n) && is_first) {
+    if (!(std::cin >> n)) {
       if (!anyInput) {
         std::cerr << "Empty input\n";
         return 6;
       }
-      is_first = false;
       break;
     }
 
