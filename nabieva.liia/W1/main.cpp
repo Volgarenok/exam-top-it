@@ -60,7 +60,7 @@ namespace nabieva
 
   bool readSequences(Sequences& seqs)
   {
-    int seqSize;
+    int seqSize = 0;
     while (std::cin >> seqSize) {
       if (seqSize < 0) {
         return false;
