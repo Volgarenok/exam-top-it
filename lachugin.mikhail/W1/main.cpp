@@ -36,9 +36,15 @@ bool readSequence(Sequence &sequence)
 void updateCounters(const Sequence &sequence,
                     std::size_t &totalSize,
                     std::size_t &positiveCount,
-                    std::size_t &negativeCount)
+                    std::size_t &negativeCount,
+                    std::size_t &emptyCount)
 {
   totalSize += sequence.length;
+
+  if (sequence.length == 0) {
+    ++emptyCount;
+    return;
+  }
 
   for (std::size_t index = 0; index < sequence.length; ++index)
   {
@@ -63,8 +69,9 @@ int main(int argc, char *argv[])
   const bool isSize = std::strcmp(trait, "size") == 0;
   const bool isPositive = std::strcmp(trait, "positive") == 0;
   const bool isNegative = std::strcmp(trait, "negative") == 0;
+  const bool isEmpty = std::strcmp(trait, "empty") == 0;
 
-  if (!isSize && !isPositive && !isNegative) {
+  if (!isSize && !isPositive && !isNegative && !isEmpty) {
     std::cout << "<NOT SUPPORT>\n";
     return 0;
   }
@@ -75,6 +82,7 @@ int main(int argc, char *argv[])
   std::size_t totalSize = 0;
   std::size_t positiveCount = 0;
   std::size_t negativeCount = 0;
+  std::size_t emptyCount = 0;
 
   while (true)
   {
@@ -96,7 +104,11 @@ int main(int argc, char *argv[])
     delete[] sequences;
     sequences = newSequences;
 
-    updateCounters(sequence, totalSize, positiveCount, negativeCount);
+    updateCounters(sequence,
+                   totalSize,
+                   positiveCount,
+                   negativeCount,
+                   emptyCount);
 
     ++sequenceCount;
   }
@@ -113,11 +125,14 @@ int main(int argc, char *argv[])
     std::cout << negativeCount << '\n';
   }
 
+  if (isEmpty) {
+    std::cout << emptyCount << '\n';
+  }
+
   for (std::size_t index = 0; index < sequenceCount; ++index)
   {
     delete[] sequences[index].data;
   }
 
   delete[] sequences;
-
 }
