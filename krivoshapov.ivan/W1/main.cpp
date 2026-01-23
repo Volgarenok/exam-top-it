@@ -204,14 +204,16 @@ int main(int argc, char *argv[])
 {
   if (argc != 2)
   {
-    krivoshapov::printError("Invalid number of arguments", 4);
+    std::cerr << "Invalid number of arguments" << std::endl;
+    return 4;
   }
 
   const char *trait = argv[1];
+
   if (!krivoshapov::isValidTrait(trait))
   {
-    std::cout << "NOT SUPPORT" << std::endl;
-    return 0;
+    std::cerr << "NOT SUPPORT" << std::endl;
+    return 5;
   }
 
   size_t seqCount = 0;
@@ -223,19 +225,22 @@ int main(int argc, char *argv[])
   if (hasError)
   {
     krivoshapov::freeSequences(sequences, seqCount);
-    krivoshapov::printError("Error reading input", 2);
+    std::cerr << "Error reading input" << std::endl;
+    return 2;
   }
 
   if (seqCount == 0 && !hasEmpty)
   {
     krivoshapov::freeSequences(sequences, seqCount);
-    krivoshapov::printError("No input data", 6);
+    std::cerr << "No input data" << std::endl;
+    return 6;
   }
 
   if (seqCount == 0 && hasEmpty)
   {
     krivoshapov::freeSequences(sequences, seqCount);
-    krivoshapov::printError("No elements in sequences", 3);
+    std::cerr << "No elements in sequences" << std::endl;
+    return 3;
   }
 
   if (std::strcmp(trait, "size") == 0)
@@ -252,10 +257,6 @@ int main(int argc, char *argv[])
   {
     const size_t positiveCount = krivoshapov::countPositive(sequences, seqCount);
     std::cout << positiveCount << std::endl;
-  }
-  else
-  {
-    std::cout << "NOT SUPPORT" << std::endl;
   }
 
   krivoshapov::freeSequences(sequences, seqCount);
