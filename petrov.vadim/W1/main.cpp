@@ -216,5 +216,23 @@ int main(int argc, char** argv)
     return 3;
   }
 
+  if(trait == "size")
+  {
+    size_t sizeAnswer = petrov::size(lens, scount);
+    std::cout << sizeAnswer << "\n";
+  }
+  else if(trait == "maxseq")
+  {
+    petrov::maxseq(seqs, lens, scount);
+  }
+  else if(trait == "minseq")
+  {
+    petrov::minseq(seqs, lens, scount);
+  }
+  else
+  {
+    std::cerr << "<NOT SUPPORT>\n";
+  }
+
   return 0;
 }
