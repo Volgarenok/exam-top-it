@@ -8,24 +8,41 @@ namespace hvostov {
   void resizeArr(int *** arr, size_t & size, size_t new_size);
   void printArrays(int ** arrays, size_t size);
   size_t getSize(int ** arrays, size_t size);
+  size_t getNegative(int ** arrays, size_t arrays_size);
+  size_t getPositive(int ** arrays, size_t arrays_size);
 }
 
-void hvostov::printArrays(int ** arrays, size_t size)
+size_t hvostov::getNegative(int ** arrays, size_t arrays_size)
 {
-  std::cout << "\n";
-  for (size_t i = 0; i < size; i++) {
-    for (size_t j = 0; j < (size_t)arrays[i][0]; j++) {
-      std::cout << arrays[i][j] << " ";
+  size_t answer = 0;
+  for (size_t i = 0; i < arrays_size; i++) {
+    for (size_t j = 1; j < arrays[i][0]; j++) {
+      if (arrays[i][j] < 0) {
+        answer++;
+      }
     }
-    std::cout << "\n";
   }
+  return answer;
+}
+
+size_t hvostov::getPositive(int ** arrays, size_t arrays_size)
+{
+  size_t answer = 0;
+  for (size_t i = 0; i < arrays_size; i++) {
+    for (size_t j = 1; j < arrays[i][0]; j++) {
+      if (arrays[i][j] > 0) {
+        answer++;
+      }
+    }
+  }
+  return answer;
 }
 
 size_t hvostov::getSize(int ** arrays, size_t size)
 {
   size_t answer = 0;
   for (size_t i = 0; i < size; i++) {
-    answer += arrays[i][0];
+    answer += arrays[i][0] - 1;
   }
   return answer;
 }
@@ -146,7 +163,7 @@ int main(int argc, char ** argv)
       hvostov::deleteArr(arrays, arrays_size);
       return 1;
     }
-    arr[0] = size - 1;
+    arr[0] = size;
     for (size_t i = 1; i < size; i++) {
       std::cin >> arr[i];
       if (std::cin.eof() && i != size - 1) {
@@ -194,11 +211,15 @@ int main(int argc, char ** argv)
     return 3;
   }
   char * trait = argv[1];
-  hvostov::printArrays(arrays, arrays_size);
   if (strcmp(trait, "size") == 0) {
     std::cout << hvostov::getSize(arrays, arrays_size) << "\n";
   }
-   
+  if (strcmp(trait, "positive") == 0) {
+    std::cout << hvostov::getPositive(arrays, arrays_size) << "\n";
+  }
+  if (strcmp(trait, "negative") == 0) {
+    std::cout << hvostov::getNegative(arrays, arrays_size) << "\n";
+  }
   hvostov::deleteArr(arrays, arrays_size);
   
   return 0;
