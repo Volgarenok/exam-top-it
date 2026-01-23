@@ -129,6 +129,58 @@ const char* validateArguments(int argc, char* argv[])
   }
   return argv[1];
 }
+
+ErrorCode readSequences(SequenceList* sequences)
+{
+  bool emptyInput = true;
+  int seqSize;
+  
+  while (std::cin >> seqSize)
+  {
+    emptyInput = false;
+    
+    if (seqSize < 0)
+    {
+      return PARSE_ERROR;
+    }
+    
+    Sequence* seq = createSequence(sequences, seqSize);
+    
+    if (!seq)
+    {
+      return MEMORY_ERROR;
+    }
+    
+    for (int i = 0; i < seqSize; i++)
+    {
+      if (!(std::cin >> seq->data[i]))
+      {
+        if (std::cin.eof())
+        {
+          return INSUFFICIENT_DATA;
+        }
+        return PARSE_ERROR;
+      }
+    }
+  }
+  
+  if (std::cin.bad())
+  {
+    return PARSE_ERROR;
+  }
+  
+  if (emptyInput)
+  {
+    return EMPTY_INPUT;
+  }
+  
+  if (!hasElements(sequences))
+  {
+    return NO_ELEMENTS;
+  }
+  
+  return SUCCESS;
+}
 }
 
 int main(int argc, char* argv[])
