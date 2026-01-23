@@ -20,11 +20,13 @@ bool is_supported(const char * trait)
 
 int main(int argc, char ** argv)
 {
+  const char * trait = argv[1];
   if (argc != 2)
   {
     std::cerr << "incorrect arguments\n";
     return 4;
   }
+  int * temp_arr = nullptr;
   int * all_nums = nullptr;
   size_t count_of_empty = 0;
   size_t count_of_seq = 0;
@@ -55,12 +57,23 @@ int main(int argc, char ** argv)
     }
     max_len = std::max(max_len, cur_count);
     min_len = std::min(min_len, cur_count);
-    int * nums = new int[cur_count + 1];
+    int * nums = nullptr;
+    try{
+    nums = new int[cur_count + 1];
+    } catch (...)
+    {
+      return 1;
+    }
     nums[0] = cur_count;
-    int * temp_arr = new int[all_numbers_count];
+    try{
+      temp_arr = new int[all_numbers_count];
+    } catch (...)
+    {
+      return 1;
+    }
     for (size_t i = 0; i < all_numbers_count; ++i)
     {
-      temp_arr[i] = all_nums[i];
+      all_nums[i] = temp_arr[i];
     }
     delete[] all_nums;
     all_nums = new int[cur_count + all_numbers_count];
@@ -68,7 +81,7 @@ int main(int argc, char ** argv)
     {
       temp_arr[i] = all_nums[i];
     }
-    delete temp_arr;
+    delete[] temp_arr;
     for (size_t i = 0; i < cur_count; ++i)
     {
       int current = 0;
@@ -94,7 +107,12 @@ int main(int argc, char ** argv)
     if (cur_count > max_len)
     {
       delete[] max_seq;
+      try{
       max_seq = new int[cur_count + 1];
+      } catch (...)
+      {
+        return 1;
+      }
       for (size_t i = 0; i < cur_count + 1; ++i)
       {
         max_seq[i] = nums[i];
@@ -103,11 +121,41 @@ int main(int argc, char ** argv)
     if (cur_count < min_len)
     {
       delete[] min_seq;
+      try {
       min_seq = new int[cur_count + 1];
+      } catch (...)
+      {
+        return 1;
+      }
       for (size_t i = 0; i < cur_count + 1; ++i)
       {
         min_seq[i] = nums[i];
       }
     }
+    delete[] nums;
+  }
+  if (std::strcmp(trait, "size") == 0)
+  {
+    std::cout << all_numbers_count << "\n";
+  } else if (std::strcmp(trait, "maxln") == 0)
+  {
+    std::cout << max_len << "\n";
+  } else if (std::strcmp(trait, "minln") == 0)
+  {
+    std::cout << min_len << "\n";
+  } else if (std::strcmp(trait, "maxseq") == 0)
+  {
+    for (size_t i = 0; i < max_len; ++i)
+    {
+      std::cout << max_seq[i] << " ";
+    }
+    std::cout << "\n";
+  } else if (std::strcmp(trait, "minseq") == 0)
+  {
+    for (size_t i = 0; i < min_len; ++i)
+    {
+      std::cout << min_seq[i] << " ";
+    }
+    std::cout << "\n";
   }
 }
