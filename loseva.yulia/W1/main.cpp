@@ -86,3 +86,127 @@ void read_input(Collection& col)
        exit(3);
     }
 }
+
+void calculate(const Collection& col, const std::string& trait)
+{
+    if (trait == "size")
+    {
+        std::cout << col.total_elements << std::endl;
+    }
+    else if (trait == "median")
+    {
+        int* all = new int[col.total_elements];
+        int idx = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) all[idx++] = col.items[i].data[j];
+        std::qsort(all, col.total_elements, sizeof(int), cmp_int);
+        if (col.total_elements % 2 == 1) std::cout << all[col.total_elements / 2] << std::endl;
+        else std::cout << std::fixed << std::setprecision(1) << (all[col.total_elements / 2 - 1] + all[col.total_elements / 2]) / 2.0 << std::endl;
+        delete[] all;
+    }
+    else if (trait == "maxln")
+    {
+        int res = 0;
+        for (int i = 0; i < col.count; ++i) if (col.items[i].size > res) res = col.items[i].size;
+        std::cout << res << std::endl;
+    }
+    else if (trait == "maxseq")
+    {
+        int b = 0;
+        for (int i = 1; i < col.count; ++i) if (col.items[i].size > col.items[b].size) b = i;
+        std::cout << col.items[b].size;
+        for (int j = 0; j < col.items[b].size; ++j) std::cout << " " << col.items[b].data[j];
+        std::cout << std::endl;
+    }
+    else if (trait == "minln")
+    {
+        int res = col.items[0].size;
+        for (int i = 1; i < col.count; ++i) if (col.items[i].size < res) res = col.items[i].size;
+        std::cout << res << std::endl;
+    }
+    else if (trait == "minseq")
+    {
+        int b = 0;
+        for (int i = 1; i < col.count; ++i) if (col.items[i].size < col.items[b].size) b = i;
+        std::cout << col.items[b].size;
+        for (int j = 0; j < col.items[b].size; ++j) std::cout << " " << col.items[b].data[j];
+        std::cout << std::endl;
+    }
+    else if (trait == "negative")
+    {
+        long long c = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) if (col.items[i].data[j] < 0) c++;
+        std::cout << c << std::endl;
+    }
+    else if (trait == "positive")
+    {
+        long long c = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) if (col.items[i].data[j] > 0) c++;
+        std::cout << c << std::endl;
+    }
+    else if (trait == "medianln")
+    {
+        int* lens = new int[col.count];
+        for (int i = 0; i < col.count; ++i) lens[i] = col.items[i].size;
+        std::qsort(lens, col.count, sizeof(int), cmp_int);
+        if (col.count % 2 == 1) std::cout << lens[col.count / 2] << std::endl;
+        else std::cout << (lens[col.count / 2 - 1] + lens[col.count / 2]) / 2.0 << std::endl;
+        delete[] lens;
+    }
+    else if (trait == "empty")
+    {
+        int c = 0;
+        for (int i = 0; i < col.count; ++i) if (col.items[i].size == 0) c++;
+        std::cout << c << std::endl;
+    }
+    else if (trait == "sum-negative")
+    {
+        long long s = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) if (col.items[i].data[j] < 0) s += col.items[i].data[j];
+        std::cout << s << std::endl;
+    }
+    else if (trait == "sum-positive")
+    {
+        long long s = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) if (col.items[i].data[j] > 0) s += col.items[i].data[j];
+        std::cout << s << std::endl;
+    }
+    else if (trait == "average")
+    {
+        long long s = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) s += col.items[i].data[j];
+        std::cout << std::fixed << std::setprecision(2) << (double)s / col.total_elements << std::endl;
+    }
+    else if (trait == "sigma")
+    {
+        double s1 = 0, s2 = 0;
+        for (int i = 0; i < col.count; ++i)
+            for (int j = 0; j < col.items[i].size; ++j) {
+                s1 += col.items[i].data[j];
+                s2 += (double)col.items[i].data[j] * col.items[i].data[j];
+            }
+        double avg = s1 / col.total_elements;
+        std::cout << std::fixed << std::setprecision(2) << std::sqrt(s2 / col.total_elements - avg * avg) << std::endl;
+    }
+    else if (trait == "dobsov")
+    {
+        int c = 0;
+        for (int i = 0; i < col.count; ++i) {
+            long long s = 0;
+            for (int j = 0; j < col.items[i].size; ++j) s += col.items[i].data[j];
+            if (s < 61) c++;
+        }
+        std::cout << c << std::endl;
+    }
+    else if (trait == "all")
+    {
+        const char* l[] = {"size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive", "medianln", "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov"};
+        for (int i = 0; i < 15; ++i) { std::cout << l[i] << ": "; calculate(col, l[i]); }
+    }
+    else exit(5);
+}
