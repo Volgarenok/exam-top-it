@@ -178,7 +178,6 @@ namespace kondrat
   }
 }
 
-
 int main(int argc, char ** argv)
 {
   if (argc != 2)
@@ -225,7 +224,6 @@ int main(int argc, char ** argv)
   if (code != 0)
   {
     std::cerr << "Input error\n";
-    delete[] data;
     return code;
   }
 
