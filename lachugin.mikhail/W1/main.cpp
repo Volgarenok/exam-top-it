@@ -1,5 +1,11 @@
 #include <iostream>
 
+struct Sequence
+{
+  int *data;
+  std::size_t length;
+};
+
 int main(int argc, char *argv[])
 {
   if (argc != 2) {
