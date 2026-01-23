@@ -9,9 +9,10 @@ namespace petrov
   size_t size(size_t* lens, size_t k);
   void maxseq(int** seq, size_t* lens, size_t k);
   void minseq(int** seq, size_t* lens, size_t k);
+  bool compare(const char* a, const char* b);
 }
 
-bool compare(const char* a, const char* b)
+bool petrov::compare(const char* a, const char* b)
 {
   while (*a != '\0' && *b != '\0')
   {
@@ -25,7 +26,6 @@ bool compare(const char* a, const char* b)
 
   return (*a == '\0' && *b == '\0');
 }
-
 
 size_t petrov::size(size_t* lens, size_t k)
 {
@@ -164,7 +164,7 @@ int main(int argc, char** argv)
   bool f = false;
   for (size_t i = 0; i < 16; ++i)
   {
-    if (trait == h[i])
+    if (petrov::compare(trait, h[i]))
     {
       f = true;
       break;
