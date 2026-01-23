@@ -2,7 +2,8 @@
 
 int main(int argc, char ** argv)
 {
-  if (argc != 1) {
+  if (argc != 2) {
+    std::cerr << "Not enought args\n";
     return 4;
   }
   size_t len = 0;
@@ -11,8 +12,9 @@ int main(int argc, char ** argv)
     std::cerr << "Empty enter\n";
     return 6;
   }
-  if (std::cin.bad()) {
+  if (std::cin.fail()) {
     std::cerr << "Bad enter\n";
+    return 2;
   }
   if (len == 0) {
     std::cerr << "Empty array\n";
@@ -33,13 +35,14 @@ int main(int argc, char ** argv)
       std::cerr << "Not enought nums\n";
       delete[] array;
       return 7;
-    } else if (std::cin.bad()) {
+    } else if (std::cin.fail()) {
       std::cerr << "Bad enter\n";
       delete[] array;
       return 2;
     }
-
-    
   }
-  
+  for (size_t i = 0; i < len; ++i) {
+    std::cout << array[i] << "\n";
+  }
+  delete[] array;
 }
