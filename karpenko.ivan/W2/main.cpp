@@ -142,6 +142,15 @@ namespace karpenko
     bool emptyFileFound = false;
     bool incompleteSequenceFound = false;
 
+    try
+    {
+      sequencesData.sequences = new Sequence[fileData.count];
+    }
+    catch (const std::bad_alloc&)
+    {
+      printErrorAndExit("Memory allocation failed", 1);
+    }
+
     for (int fileIndex = 0; fileIndex < fileData.count; ++fileIndex)
     {
       long long sequenceSize = 0;
@@ -154,12 +163,14 @@ namespace karpenko
         }
         else
         {
+          freeSequences(sequencesData);
           printErrorAndExit("Failed to read sequence size", 2);
         }
       }
 
       if (sequenceSize < 0)
       {
+        freeSequences(sequencesData);
         printErrorAndExit("Invalid sequence size", 2);
       }
 
@@ -176,6 +187,7 @@ namespace karpenko
         }
         catch (const std::bad_alloc&)
         {
+          freeSequences(sequencesData);
           printErrorAndExit("Memory allocation failed", 1);
         }
 
@@ -195,22 +207,6 @@ namespace karpenko
         }
       }
 
-      if (sequencesData.sequences == nullptr)
-      {
-        try
-        {
-          sequencesData.sequences = new Sequence[fileData.count];
-        }
-        catch (const std::bad_alloc&)
-        {
-          if (newSequence.elements != nullptr)
-          {
-            delete[] newSequence.elements;
-          }
-          printErrorAndExit("Memory allocation failed", 1);
-        }
-      }
-
       sequencesData.sequences[sequencesData.count] = newSequence;
       sequencesData.totalElements += sequenceSize;
       sequencesData.count++;
@@ -218,20 +214,51 @@ namespace karpenko
 
     if (emptyFileFound)
     {
+      freeSequences(sequencesData);
       printErrorAndExit("Empty file found", 12);
     }
 
     if (incompleteSequenceFound)
     {
+      freeSequences(sequencesData);
       printErrorAndExit("Incomplete sequence in file", 13);
     }
 
     if (!hasAnyElements && sequencesData.count > 0)
     {
+      freeSequences(sequencesData);
       printErrorAndExit("All sequences are empty", 3);
     }
 
     return sequencesData;
+  }
+
+  void writeSequencesToFile(const char* outputFilename, const SequencesData& sequencesData)
+  {
+    std::ofstream outputFile(outputFilename);
+    if (!outputFile.is_open())
+    {
+      printErrorAndExit("Cannot open output file", 11);
+    }
+
+    for (long long i = 0; i < sequencesData.count; ++i)
+    {
+      const Sequence& seq = sequencesData.sequences[i];
+      for (long long j = 0; j < seq.size; ++j)
+      {
+        outputFile << seq.elements[j];
+        if (j < seq.size - 1)
+        {
+          outputFile << " ";
+        }
+      }
+      if (i < sequencesData.count - 1)
+      {
+        outputFile << "\n";
+      }
+    }
+
+    outputFile.close();
   }
 
   void freeSequences(SequencesData& sequencesData)
@@ -243,6 +270,7 @@ namespace karpenko
         if (sequencesData.sequences[i].elements != nullptr)
         {
           delete[] sequencesData.sequences[i].elements;
+          sequencesData.sequences[i].elements = nullptr;
         }
       }
       delete[] sequencesData.sequences;
@@ -260,8 +288,8 @@ int main(int argc, char* argv[])
   karpenko::FileData inputFiles = karpenko::openInputFiles(argc, argv);
   karpenko::SequencesData sequencesData = karpenko::readSequencesFromFiles(inputFiles);
   
-  std::cout << "Successfully read " << sequencesData.count << " sequences" << std::endl;
-  std::cout << "Total elements: " << sequencesData.totalElements << std::endl;
+  karpenko::writeSequencesToFile(argv[2], sequencesData);
+  std::cout << "Sequences written to: " << argv[2] << std::endl;
   
   karpenko::freeSequences(sequencesData);
   karpenko::closeInputFiles(inputFiles);
