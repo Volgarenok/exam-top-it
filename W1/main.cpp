@@ -6,9 +6,10 @@ int main(string trait)
   int res_size = 0;
   int num = 0;
   int *res = new int[1];
+  int *sizes = new int[1];
   while (!std::cin.eof())
   {
-    int n = 0;
+    size_t n = 0;
     std::cin>>n;
     int *temp_m = new int[n];
     for (size_t i = 0; i<n; i++)
@@ -17,13 +18,31 @@ int main(string trait)
     }
     add(res, temp_m, res_size, n);
     delete [] temp_m;
-    num++;
+    append(sizes,n,num);
   }
   if (trait == "size")
   {
-    std::cout<<get_size(res_size,num);
+    std::cout<<get_size(res_size);
+  }
+  if (trait=="median")
+  {
+    return 1;
   }
   return 0;
+}
+
+void append(int* a, int b, size_t& size)
+{
+  int* newres = new int[size+1];
+  for (size_t i=0; i<size;i++)
+  {
+    newres[i] = a[i];
+  }
+  newres[size] = b;
+  delete[] a;
+  *a = *newres;
+  *newres = nullptr;
+  size++;
 }
 
 void add(int* a,int* b, int& na, int nb)
@@ -46,7 +65,7 @@ void add(int* a,int* b, int& na, int nb)
   na = na+nb;
 }
 
-int get_size(int s, int n)
+int get_size(int s)
 {
-  return s-n;
+  return s;
 }
