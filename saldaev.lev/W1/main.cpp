@@ -43,21 +43,21 @@ int main(int argc, char **argv)
     mode = 13;
   } else if (mode_name == "all") {
     mode = 14;
-  } else
-	{
-		std::cerr << "wrong argument\n";
-		return 4;
-	}
+  } else {
+    std::cerr << "wrong argument\n";
+    return 4;
+  }
 
-	if (mode > 0)
-	{
-		std::cout << "<NOT SUPPORT>\n";
-		return 8;
-	}
+  if (mode > 0) {
+    std::cout << "<NOT SUPPORT>\n";
+    return 8;
+  }
 
   long long **subsequences = nullptr;
+  size_t *lengths = nullptr;
   try {
     subsequences = new long long *[saldaev::Step];
+    lengths = new size_t[saldaev::Step];
   } catch (...) {
     std::cerr << "memory error\n";
     return 1;
@@ -75,20 +75,25 @@ int main(int argc, char **argv)
     }
 
     if (size == capacity) {
-      long long **tmp = nullptr;
+      long long **tmp_s = nullptr;
+      size_t *tmp_l = nullptr;
       try {
-        tmp = new long long *[capacity + saldaev::Step];
+        tmp_l = new size_t[saldaev::Step];
+        tmp_s = new long long *[capacity + saldaev::Step];
       } catch (...) {
         std::cerr << "memory error\n";
         return 1;
       }
 
       for (size_t i = 0; i < size; i++) {
-        tmp[i] = subsequences[i];
+        tmp_s[i] = subsequences[i];
+        tmp_l[i] = lengths[i];
       }
       capacity += saldaev::Step;
       delete[] subsequences;
-      subsequences = tmp;
+      delete[] lengths;
+      subsequences = tmp_s;
+      lengths = tmp_l;
     }
 
     long long *t = nullptr;
@@ -113,6 +118,7 @@ int main(int argc, char **argv)
     }
 
     subsequences[size] = t;
+    lengths[size] = length;
     size++;
   }
 
