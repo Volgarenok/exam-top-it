@@ -39,6 +39,8 @@ namespace shaykhraziev
     ~IntList();
   };
 
+  void write_err(const char* msg);
+
   struct Stats
   {
     size_t total_elems = 0;
@@ -176,7 +178,10 @@ shaykhraziev::IntList::~IntList()
   delete[] a;
 }
 
-
+void shaykhraziev::write_err(const char* msg)
+{
+  std::cerr << msg << "\n";
+}
 
 int main(int argc, char** argv)
 {
