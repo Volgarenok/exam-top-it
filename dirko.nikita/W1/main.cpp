@@ -12,6 +12,14 @@ const char *const *find(const char *const *start, const char *const *end, const 
   return end;
 }
 
+void clear(int **sequense_vec, size_t size)
+{
+  for (size_t i = 0; i < size; ++i) {
+    delete[] sequense_vec[i];
+  }
+  delete[] sequense_vec;
+}
+
 int main(int argc, char *argv[])
 {
   size_t emptySeq = 0;
@@ -24,7 +32,7 @@ int main(int argc, char *argv[])
   }
   if (find(cmds, cmds + cmdsSize, argv[1]) == cmds + cmdsSize) {
     std::cerr << "<NOT SUPPORT>\n";
-    return 4;
+    return 5;
   }
   int **sequense_vec = nullptr;
   size_t size = 0;
@@ -36,7 +44,7 @@ int main(int argc, char *argv[])
       continue;
     }
     try {
-      int **tmp = new int *[++size];
+      int **tmp = new int *[++size]();
       for (size_t i = 0; i < size - 1; ++i) {
         tmp[i] = sequense_vec[i];
       }
@@ -45,27 +53,41 @@ int main(int argc, char *argv[])
     } catch (...) {
       std::cerr << "bad alloc\n";
       return 1;
+      clear(sequense_vec, size);
     }
     try {
-      int *tmp = new int[len];
+      int *tmp = new int[len]();
       sequense_vec[size - 1] = tmp;
     } catch (...) {
       std::cerr << "bad alloc\n";
       return 1;
+      clear(sequense_vec, size);
     }
     for (size_t i = 0; i < len; ++i) {
       std::cin >> sequense_vec[size - 1][i];
       if (std::cin.eof()) {
         std::cerr << "not enought arguments\n";
         return 7;
+        clear(sequense_vec, size);
       }
       if (std::cin.fail()) {
         std::cerr << "not a number\n";
         return 2;
+        clear(sequense_vec, size);
       }
     }
     totalSize += len;
     maxLen = std::max(maxLen, len);
+  }
+  if (emptySeq == 0) {
+    std::cerr << "empty input";
+    return 6;
+    clear(sequense_vec, size);
+  }
+  if (sequense_vec == nullptr) {
+    std::cerr << "only zero sequences\n";
+    return 3;
+    clear(sequense_vec, size);
   }
   if (std::strcmp(argv[1], cmds[0]) == 0) {
     std::cout << totalSize << '\n';
@@ -74,8 +96,5 @@ int main(int argc, char *argv[])
   } else if (std::strcmp(argv[1], cmds[2]) == 0) {
     std::cout << emptySeq << '\n';
   }
-  for (size_t i = 0; i < size; ++i) {
-    delete[] sequense_vec[i];
-  }
-  delete[] sequense_vec;
+  clear(sequense_vec, size);
 }
