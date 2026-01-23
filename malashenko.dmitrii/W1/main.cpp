@@ -143,7 +143,7 @@ int main(int argc, char* argv[])
     size_t trait_idx = mal::getIndexOfFunc(allTraits, cmd_count, trait);
     if (trait_idx == cmd_count)
     {
-      std::cout << "<NOT SUPPORT>\n";
+      std::cerr << "<NOT SUPPORT>\n";
       return 5;
     }
 
