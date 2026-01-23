@@ -261,6 +261,56 @@ namespace karpenko
     outputFile.close();
   }
 
+  void calculateAndPrintTrait(const char* trait, const SequencesData& sequencesData)
+  {
+    if (stringsEqual(trait, "size"))
+    {
+      std::cout << sequencesData.totalElements << std::endl;
+    }
+    else if (stringsEqual(trait, "negative"))
+    {
+      long long negativeCount = 0;
+      for (long long i = 0; i < sequencesData.count; ++i)
+      {
+        const Sequence& seq = sequencesData.sequences[i];
+        for (long long j = 0; j < seq.size; ++j)
+        {
+          if (seq.elements[j] < 0)
+          {
+            if (negativeCount == LLONG_MAX)
+            {
+              std::cout << LLONG_MAX << std::endl;
+              return;
+            }
+            ++negativeCount;
+          }
+        }
+      }
+      std::cout << negativeCount << std::endl;
+    }
+    else if (stringsEqual(trait, "positive"))
+    {
+      long long positiveCount = 0;
+      for (long long i = 0; i < sequencesData.count; ++i)
+      {
+        const Sequence& seq = sequencesData.sequences[i];
+        for (long long j = 0; j < seq.size; ++j)
+        {
+          if (seq.elements[j] > 0)
+          {
+            if (positiveCount == LLONG_MAX)
+            {
+              std::cout << LLONG_MAX << std::endl;
+              return;
+            }
+            ++positiveCount;
+          }
+        }
+      }
+      std::cout << positiveCount << std::endl;
+    }
+  }
+
   void freeSequences(SequencesData& sequencesData)
   {
     if (sequencesData.sequences != nullptr)
@@ -289,7 +339,7 @@ int main(int argc, char* argv[])
   karpenko::SequencesData sequencesData = karpenko::readSequencesFromFiles(inputFiles);
   
   karpenko::writeSequencesToFile(argv[2], sequencesData);
-  std::cout << "Sequences written to: " << argv[2] << std::endl;
+  karpenko::calculateAndPrintTrait(argv[1], sequencesData);
   
   karpenko::freeSequences(sequencesData);
   karpenko::closeInputFiles(inputFiles);
