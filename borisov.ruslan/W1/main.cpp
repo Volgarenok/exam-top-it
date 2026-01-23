@@ -23,6 +23,11 @@ struct Sequence
   int size;
 };
 
+void printError(const char* message, ErrorCode code)
+{
+  std::cerr << "Error: " << message << std::endl;
+  std::exit(code);
+}
 }
 
 int main()
