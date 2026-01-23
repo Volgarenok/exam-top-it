@@ -22,11 +22,11 @@ int main(string trait)
   }
   if (trait == "size")
   {
-    std::cout<<get_size(res_size);
+    std::cout<<res_size;
   }
-  if (trait=="median")
+  if (trait=="maxln")
   {
-    return 1;
+    std::cout<<get_maxln(sizes, num);
   }
   return 0;
 }
@@ -65,7 +65,15 @@ void add(int* a,int* b, int& na, int nb)
   na = na+nb;
 }
 
-int get_size(int s)
+int get_maxln(int *a, size_t size)
 {
-  return s;
+  int mx = 0;
+  for (size_t i = 0; i<size; i++)
+  {
+    if (a[i]>mx)
+    {
+      mx = a[i];
+    }
+  }
+  return mx;
 }
