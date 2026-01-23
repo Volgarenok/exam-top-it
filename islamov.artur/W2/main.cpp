@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string tr = argv[1];
-  if (tr != "size" && tr != "maxln" && tr != "minln" && tr != "positive" && tr != "negative") {
+  if (tr != "size" && tr != "maxln" && tr != "minln" && tr != "positive" && tr != "negative" && tr != "average") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     std::ofstream out(argv[2]);
     if (out) out.close();
@@ -26,6 +26,7 @@ int main(int argc, char* argv[]) {
   long min_len = std::numeric_limits< long >::max();
   long pos_cnt = 0;
   long neg_cnt = 0;
+  long long sum_all = 0;
   bool has_el = false;
   bool file_err = false;
   bool empty_file = false;
@@ -75,6 +76,7 @@ int main(int argc, char* argv[]) {
           break;
         }
         seq.push_back(val);
+        sum_all += val;
         if (val > 0) {
           ++pos_cnt;
         } else if (val < 0) {
@@ -119,6 +121,9 @@ int main(int argc, char* argv[]) {
     std::cout << pos_cnt << std::endl;
   } else if (tr == "negative") {
     std::cout << neg_cnt << std::endl;
+  } else if (tr == "average") {
+    double avg = static_cast< double >(sum_all) / tot;
+    std::cout << avg << std::endl;
   }
   return 0;
 }
