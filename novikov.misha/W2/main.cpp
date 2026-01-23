@@ -16,9 +16,22 @@ int main(int argc, char* argv[]) {
         input_files.push_back(argv[i]);
     }
 
-    std::cout << "Trait: " << trait << std::endl;
-    std::cout << "Output: " << output_file << std::endl;
-    std::cout << "Input files: " << input_files.size() << std::endl;
+    std::ofstream out(output_file);
+    if (!out.is_open()) {
+        std::cerr << "Cannot open output file" << std::endl;
+        return 11;
+    }
+
+    for (const auto& file_name : input_files) {
+        std::ifstream in(file_name);
+        if (!in.is_open()) {
+            std::cerr << "Cannot open input file: " << file_name << std::endl;
+            return 11;
+        }
+        in.close();
+    }
+
+    std::cout << "Files opened successfully" << std::endl;
 
     return 0;
 }
