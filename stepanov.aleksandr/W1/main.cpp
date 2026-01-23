@@ -53,8 +53,6 @@ int main(int argc, char* argv[])
 
   try {
     inputs = stepanov::readInputs(std::cin, lines);
-
-    stepanov::cleanup(inputs, lines);
   } catch (const std::bad_alloc& e) {
     std::cerr << "bad alloc\n";
     return 1;
@@ -63,20 +61,28 @@ int main(int argc, char* argv[])
     return e.getExitCode();
   }
 
+  int exitCode = 0;
   if (strcmp(argv[1], "all") == 0) {
     for (size_t i = 0; i < stepanov::characteristicsSize; i++) {
       stepanov::characteristics[i].func(inputs, lines, std::cout);
     }
-    return 0;
-  }
-  for (size_t i = 0; i < stepanov::characteristicsSize; i++) {
-    if (strcmp(argv[1], stepanov::characteristics[i].name) == 0) {
-      stepanov::characteristics[i].func(inputs, lines, std::cout);
-      return 0;
+  } else {
+    bool found = false;
+    for (size_t i = 0; i < stepanov::characteristicsSize; i++) {
+      if (strcmp(argv[1], stepanov::characteristics[i].name) == 0) {
+        stepanov::characteristics[i].func(inputs, lines, std::cout);
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      std::cout << "<NOT SUPPORT>\n";
+      exitCode = 5;
     }
   }
-  std::cout << "<NOT SUPPORT>\n";
-  return 5;
+  
+  stepanov::cleanup(inputs, lines);
+  return exitCode;
 }
 
 stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
@@ -94,12 +100,13 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
   }
 
   while (!in.eof()) {
-    if (lines + 1 >= capacity) {
+    if (lines >= capacity) {
       stepanov::Line* new_mem = nullptr;
       try {
         new_mem = new stepanov::Line[capacity + step];
       } catch (const std::bad_alloc& e) {
         stepanov::cleanup(mem, lines);
+        delete[] line.data;
         throw;
       }
       capacity += step;
@@ -110,16 +117,17 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
       mem = new_mem;
     }
     mem[lines] = line;
+    lines++;
     try {
       line = stepanov::readLine(in);
     } catch (const std::bad_alloc& e) {
       stepanov::cleanup(mem, lines);
       throw;
     }
-    lines++;
   }
 
   if (lines == 0) {
+    delete[] line.data;
     delete[] mem;
     throw stepanov::ExitCodeException("input empty", 6);
   }
@@ -148,7 +156,7 @@ stepanov::Line stepanov::readLine(std::istream& in)
       delete[] line.data;
       throw stepanov::ExitCodeException("unexpected end of input", 7);
     }
-    if (in.bad()) {
+    if (in.fail()) {
       delete[] line.data;
       throw stepanov::ExitCodeException("bad number", 2);
     }
