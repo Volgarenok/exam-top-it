@@ -155,3 +155,18 @@ int process_trait(const char* trait)
     }
     return 0;
 }
+
+int main(int argc, char* argv[])
+{
+    if (argc != 2)
+    {
+        std::cerr << "invalid number of arguments\n";
+        return 4;
+    }
+    
+    if (std::cin.peek() == EOF)
+    {
+        std::cerr << "empty input\n";
+        return 6;
+    }
+}
