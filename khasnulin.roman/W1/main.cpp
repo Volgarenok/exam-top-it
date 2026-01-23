@@ -103,7 +103,6 @@ int main(int argc, char **argv)
       clearSeqs(seqs, seqsSize);
       return 6;
     }
-    std::cout << "[" << cmds[cmd_i] << "]: ";
     if (cmd_i != all_cmds_i)
     {
       commands_funcs[cmd_i](std::cout, seqs, seqsSize);
@@ -111,10 +110,8 @@ int main(int argc, char **argv)
     }
     else
     {
-      std::cout << "\n";
       for (size_t i = 0; i < all_cmds_i; i++)
       {
-        std::cout << "  " << "[" << cmds[i] << "]: ";
         commands_funcs[i](std::cout, seqs, seqsSize);
         std::cout << "\n";
       }
