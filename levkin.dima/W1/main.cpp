@@ -1,6 +1,15 @@
 #include <iostream>
 #include <iostream>
 
+size_t** expand_double_ptr(size_t** in, size_t old_sz, size_t new_sz) {
+    size_t** out = new size_t*[new_sz];
+    for (size_t i = 0; i < old_sz; i++) {
+        out[i] = in[i];
+    }
+    delete[] in;
+    return out;
+}
+
 size_t* expand_size_t(size_t* in, size_t old_sz, size_t new_sz) {
     size_t* out = new size_t[new_sz];
     for (size_t i = 0; i < old_sz; i++) {
@@ -34,7 +43,7 @@ int main(int argc, char* argv[]) {
         for (int i = 0; i < n; ++i) {
             std::cout << arr[i] << " ";
         }
-        std::cout << std::endl;
+        std::cout << "\n";
 
         delete[] arr;
     }
