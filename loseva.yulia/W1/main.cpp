@@ -58,13 +58,6 @@ namespace loseva
     }
   };
 
-  int cmpInt(const void* a, const void* b)
-  {
-    int arg1 = *(const int*)a;
-    int arg2 = *(const int*)b;
-    return (arg1 > arg2) - (arg1 < arg2);
-  }
-
   int readInput(Collection& col)
   {
     int nInt;
@@ -76,7 +69,7 @@ namespace loseva
       {
         return 2;
       }
-      size_t n = static_cast<size_t>(nInt);
+      size_t n = nInt;
       int* buf = nullptr;
       if (n > 0)
       {
@@ -134,15 +127,16 @@ namespace loseva
     }
     else if (trait == "average")
     {
-      long long s = 0;
+      long long sum = 0;
       for (size_t i = 0; i < col.count; ++i)
       {
         for (size_t j = 0; j < col.items[i].size; ++j)
         {
-          s += col.items[i].data[j];
+          sum += col.items[i].data[j];
         }
       }
-      std::printf("%.2f\n", (double)s / col.totalElements);
+      double avg = 1.0 * sum / col.totalElements;
+      std::printf("%.2f\n", avg);
     }
     else
     {
@@ -165,5 +159,6 @@ int main(int argc, char* argv[])
   {
     return status;
   }
-  return loseva::calculate(col, argv[1]);
+  std::string traitArg = argv[1];
+  return loseva::calculate(col, traitArg);
 }
