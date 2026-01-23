@@ -151,47 +151,47 @@ namespace yalovsky
 		return is_size || is_positive || is_negative;
 	}
 
-	void ProcessSize(const Sequence** sequences, int total_sequences)
-  {
-    int total = 0;
-    for (int i = 0; i < total_sequences; ++i)
-    {
-      total += sequences[i]->size;
-    }
-    std::cout << total << std::endl;
-  }
+	void ProcessSize(Sequence** sequences, int total_sequences)
+	{
+		int total = 0;
+		for (int i = 0; i < total_sequences; ++i)
+		{
+			total += sequences[i]->size;
+		}
+		std::cout << total << std::endl;
+	}
 
-	void ProcessPositive(const Sequence** sequences, int total_sequences)
-  {
-    int count = 0;
-    for (int i = 0; i < total_sequences; ++i)
-    {
-      for (int j = 0; j < sequences[i]->size; ++j)
-      {
-        if (sequences[i]->elements[j] > 0)
-        {
-          ++count;
-        }
-      }
-    }
-    std::cout << count << std::endl;
-  }
+	void ProcessPositive(Sequence** sequences, int total_sequences)
+	{
+		int count = 0;
+		for (int i = 0; i < total_sequences; ++i)
+		{
+			for (int j = 0; j < sequences[i]->size; ++j)
+			{
+				if (sequences[i]->elements[j] > 0)
+				{
+					++count;
+				}
+			}
+		}
+		std::cout << count << std::endl;
+	}
 
-  void ProcessNegative(const Sequence** sequences, int total_sequences)
-  {
-    int count = 0;
-    for (int i = 0; i < total_sequences; ++i)
-    {
-      for (int j = 0; j < sequences[i]->size; ++j)
-      {
-        if (sequences[i]->elements[j] < 0)
-        {
-          ++count;
-        }
-      }
-    }
-    std::cout << count << std::endl;
-  }
+	void ProcessNegative(Sequence** sequences, int total_sequences)
+	{
+		int count = 0;
+		for (int i = 0; i < total_sequences; ++i)
+		{
+			for (int j = 0; j < sequences[i]->size; ++j)
+			{
+				if (sequences[i]->elements[j] < 0)
+				{
+					++count;
+				}
+			}
+		}
+		std::cout << count << std::endl;
+	}
 
 	void ProcessUnsupported()
   {
@@ -200,7 +200,62 @@ namespace yalovsky
 
 }
 
-int main()
+int main(int argc, char* argv[])
 {
-	return 0;
+  if (argc != 2)
+  {
+    std::cerr << "Usage: " << argv[0] << " <trait>" << std::endl;
+    std::exit(4);
+  }
+
+  const char* trait = argv[1];
+  if (!yalovsky::IsTraitSupported(trait))
+  {
+    yalovsky::ProcessUnsupported();
+    std::exit(5);
+  }
+
+  yalovsky::Sequence** sequences = nullptr;
+  int total_sequences = 0;
+  yalovsky::ReadSequences(sequences, total_sequences);
+
+  if (total_sequences == 0)
+  {
+    std::cerr << "No data provided" << std::endl;
+    std::exit(6);
+  }
+
+  bool has_any_element = false;
+  for (int i = 0; i < total_sequences; ++i)
+  {
+    if (sequences[i]->size > 0)
+    {
+      has_any_element = true;
+      break;
+    }
+  }
+
+  if (!has_any_element)
+  {
+    std::cerr << "No data provided" << std::endl;
+    std::exit(3);
+  }
+
+  if (trait[0] == 's' && trait[1] == 'i' && trait[2] == 'z' && trait[3] == 'e')
+  {
+    yalovsky::ProcessSize(sequences, total_sequences);
+  }
+  else if (trait[0] == 'p' && trait[1] == 'o' && trait[2] == 's' && trait[3] == 'i' &&
+           trait[4] == 't' && trait[5] == 'i' && trait[6] == 'v' && trait[7] == 'e')
+  {
+    yalovsky::ProcessPositive(sequences, total_sequences);
+  }
+  else if (trait[0] == 'n' && trait[1] == 'e' && trait[2] == 'g' && trait[3] == 'a' &&
+           trait[4] == 't' && trait[5] == 'i' && trait[6] == 'v' && trait[7] == 'e')
+  {
+    yalovsky::ProcessNegative(sequences, total_sequences);
+  }
+
+  yalovsky::FreeSequences(sequences, total_sequences);
+  return 0;
 }
