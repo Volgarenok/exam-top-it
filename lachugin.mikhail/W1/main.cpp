@@ -81,15 +81,15 @@ int main(int argc, char *argv[])
 
   const char *trait = argv[1];
 
-  const bool isSize = std::strcmp(trait, "size") == 0;
-  const bool isPositive = std::strcmp(trait, "positive") == 0;
-  const bool isNegative = std::strcmp(trait, "negative") == 0;
-  const bool isEmpty = std::strcmp(trait, "empty") == 0;
+  const bool isSize = ::strcmp(trait, "size") == 0;
+  const bool isPositive = ::strcmp(trait, "positive") == 0;
+  const bool isNegative = ::strcmp(trait, "negative") == 0;
+  const bool isEmpty = ::strcmp(trait, "empty") == 0;
 
   if (!isSize && !isPositive && !isNegative && !isEmpty)
   {
-    std::cout << "<NOT SUPPORT>\n";
-    return 0;
+    std::cerr << "Unsupported trait\n";
+    return 5;
   }
 
   Sequence *sequences = nullptr;
@@ -171,4 +171,3 @@ int main(int argc, char *argv[])
 
   delete[] sequences;
 }
-
