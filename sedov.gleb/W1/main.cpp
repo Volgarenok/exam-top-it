@@ -87,6 +87,19 @@ int main(int argc, char ** argv)
     }
     seqCount++;
   }
+
+  if (!hasError && !std::cin.eof())
+  {
+    std::cerr << "Input error\n";
+    hasError = true;
+    returnCode = 2;
+  }
+  if (!hasError && !hasElements)
+  {
+    std::cerr << "No elements in input\n";
+    returnCode = 3;
+    hasError = true;
+  }
 }
 
 bool sedov::strEqual(const char * a, const char * b)
