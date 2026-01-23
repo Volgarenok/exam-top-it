@@ -12,8 +12,9 @@ int main(int argc, char **argv)
                         "negative", "positive", "medianln", "empty",  "sum-negative", "sum-positive ",
                         "average",  "sigma",    "dobsov",   "all"};
   const size_t all_cmds_i = 15;
-  const func commands_funcs[] = {size, median, maxseq, maxln, minln, minseq, size, size,
-                                 size, size,   size,   size,  size,  size,   size, size};
+  const func commands_funcs[] = {size,     median,   maxseq,   maxln, minln,        minseq,
+                                 negative, positive, medianln, empty, sum_negative, sum_positive,
+                                 average,  dobsov,   size,     size};
   if (argc < 4)
   {
     std::cerr << "incorrect args number, must be more than 2 arguments\n";
