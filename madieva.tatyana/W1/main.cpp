@@ -1,4 +1,5 @@
 #include <iostream>
+#include <climits>
 int main(int argc, char ** argv)
 {
   if (argc != 2) {
@@ -17,13 +18,17 @@ int main(int argc, char ** argv)
   size_t positiveCount = 0;
   size_t emptySequences = 0;
   size_t maxLength = 0;
-  size_t minLength = 9999;
+  size_t minLength = ULLONG_MAX;
   int sum_negative = 0;
   int sum_positive = 0;
+  bool notEmpty = false;
   size_t size = 0;
   while (std::cin >> size) {
     if (size == 0) {
       emptySequences++;
+    }
+    if (size != 0) {
+      notEmpty = true;
     }
     int * array = nullptr;
     try {
@@ -55,11 +60,13 @@ int main(int argc, char ** argv)
         minLength = size;
     }
     totalSize += size;
+    delete[] array;
   }
-   if (std::cin.eof()) {
-    
-      return 0;
-    } else {
+   if (!(std::cin.eof())) {
+    std::cerr << "bad input";
     return 2;
-   }
+  }
+  if (!notEmpty) {
+    std::cerr << "No elements in sequences\n";
+  }
 }
