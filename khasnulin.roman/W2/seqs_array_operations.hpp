@@ -2,8 +2,8 @@
 #ifndef SEQS_ARRAY_OPERATIONS_HPP
 #define SEQS_ARRAY_OPERATIONS_HPP
 
+#include "seq.hpp"
 #include <iosfwd>
-#include <seq.hpp>
 
 namespace khasnulin
 {

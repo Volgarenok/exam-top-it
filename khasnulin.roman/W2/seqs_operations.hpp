@@ -1,8 +1,8 @@
 #ifndef FUNCS_HPP
 #define FUNCS_HPP
 
+#include "seq.hpp"
 #include <iosfwd>
-#include <seq.hpp>
 
 namespace khasnulin
 {
