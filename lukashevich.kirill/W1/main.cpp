@@ -217,4 +217,21 @@ int main(int argc, char* argv[])
     delete[] sequenceSizes;
     return 3;
   }
+
+  if (trait == "size")
+  {
+    std::cout << totalElements << "\n";
+  }
+  else if (trait == "maxln")
+  {
+    int maxLen = 0;
+    for (int i = 0; i < sequencesCount; ++i)
+    {
+      if (sequenceSizes[i] > maxLen)
+      {
+        maxLen = sequenceSizes[i];
+      }
+    }
+    std::cout << maxLen << "\n";
+  }
 }
