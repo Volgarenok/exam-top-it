@@ -16,7 +16,6 @@ int main (int argc, char **argv)
   bool isSize = true;
   bool isMedian = true;
   bool isMaxlen = true;
-
   const char* sizeStr = "size";
   const char* medianStr = "median";
   const char* maxlenStr = "maxlen";
@@ -77,5 +76,19 @@ int main (int argc, char **argv)
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
+  const size_t initialCapacity = 10;
+  int** seqData = nullptr;
+  size_t* seqSizes = nullptr;
+  size_t seqCount = 0;
+  size_t capacity = initialCapacity;
+  seqData = new int*[initialCapacity];
+  seqSizes = new size_t[initialCapacity];
+  if (seqData == nullptr || seqSizes == nullptr) {
+    std::cerr << "Failed to allocate memory\n";
+    if (seqData != nullptr) delete[] seqData;
+    if (seqSizes != nullptr) delete[] seqSizes;
+    return 1;
+  }
+  std::cout << "Memory allocated for " << initialCapacity << " sequences\n";
   return 0;
 }
