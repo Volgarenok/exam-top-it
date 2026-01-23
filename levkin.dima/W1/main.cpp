@@ -6,31 +6,30 @@
 
 namespace levkin
 {
-long long **expand_double_ptr(long long **in, size_t old_sz, size_t new_sz);
-size_t *expand_size_t(size_t *in, size_t old_sz, size_t new_sz);
+  long long **expand_double_ptr(long long **in, size_t old_sz, size_t new_sz);
+  size_t *expand_size_t(size_t *in, size_t old_sz, size_t new_sz);
 
-size_t get_total_size(long long **arrofarr, size_t *lengths, size_t count);
-double median(long long **arrofarr, size_t *lengths, size_t count);
-size_t maxln(size_t *lengths, size_t count);
-void maxseq(long long **arrofarr, size_t *lengths, size_t count);
-size_t minln(size_t *lengths, size_t count);
-void minseq(long long **arrofarr, size_t *lengths, size_t count);
-size_t negative(long long **arrofarr, size_t *lengths, size_t count);
-size_t positive(long long **arrofarr, size_t *lengths, size_t count);
-double medianln(size_t *lengths, size_t count);
-size_t empty(size_t *lengths, size_t count);
-long long sum_negative(long long **arrofarr, size_t *lengths, size_t count);
-long long sum_positive(long long **arrofarr, size_t *lengths, size_t count);
-double average(long long **arrofarr, size_t *lengths, size_t count);
-double sigma(long long **arrofarr, size_t *lengths, size_t count);
-size_t dobsov(long long **arrofarr, size_t *lengths, size_t count);
-void all(long long **arrofarr, size_t *lengths, size_t count);
+  size_t get_size(long long **arrofarr, size_t *lengths, size_t count);
+  double get_median(long long **arrofarr, size_t *lengths, size_t count);
+  size_t get_maxln(size_t *lengths, size_t count);
+  void print_maxseq(long long **arrofarr, size_t *lengths, size_t count);
+  size_t get_minln(size_t *lengths, size_t count);
+  void print_minseq(long long **arrofarr, size_t *lengths, size_t count);
+  size_t count_negative(long long **arrofarr, size_t *lengths, size_t count);
+  size_t count_positive(long long **arrofarr, size_t *lengths, size_t count);
+  double get_medianln(size_t *lengths, size_t count);
+  size_t count_empty(size_t *lengths, size_t count);
+  long long get_sum_negative(long long **arrofarr, size_t *lengths, size_t count);
+  long long get_sum_positive(long long **arrofarr, size_t *lengths, size_t count);
+  double get_average(long long **arrofarr, size_t *lengths, size_t count);
+  double get_sigma(long long **arrofarr, size_t *lengths, size_t count);
+  size_t count_dobsov(long long **arrofarr, size_t *lengths, size_t count);
+  void print_all(long long **arrofarr, size_t *lengths, size_t count);
 
-int execute_trait(const std::string &trait, long long **arrofarr,
-                  size_t *lengths, size_t count);
+  int execute_trait(const std::string &trait, long long **arrofarr, size_t *lengths, size_t count);
 } // namespace levkin
 
-int main(int argc, char *argv[])
+    int main(int argc, char *argv[])
 {
   if (argc != 2)
   {
