@@ -4,6 +4,7 @@ namespace studilova {
   bool isEqual(const char* a, const char* b);
   int totalSize(size_t totalElements);
   int minLength(size_t* sizes, size_t count);
+  int maxLength(size_t* sizes, size_t count);
 }
 
 bool studilova::isEqual(const char* a, const char* b)
@@ -43,6 +44,26 @@ int studilova::minLength(size_t* sizes, size_t count)
   }
 
   return minLength;
+}
+
+int studilova::maxLength(size_t* sizes, size_t count)
+{
+  if (count == 0)
+  {
+    return 0;
+  }
+  
+  size_t maxLength = sizes[0];
+  
+  for (size_t i = 1; i < count; ++i)
+  {
+    if (sizes[i] > maxLength)
+    {
+      maxLength = sizes[i];
+    }
+  }
+  
+  return maxLength;
 }
 
 int main(int argc, char* argv[])
