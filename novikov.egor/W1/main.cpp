@@ -216,20 +216,31 @@ int main(int argc, char *argv[])
   if (strcmp(trait, "size") == 0 && sizeSupported) {
     std::cout << totalElements << std::endl;
   } else if (strcmp(trait, "maxln") == 0 && maxlnSupported) {
-    std::cout << maxSequenceSize << std::endl;
+    if (sequencesCount == 0) {
+      std::cout << 0 << std::endl;
+    } else {
+      std::cout << maxSequenceSize << std::endl;
+    }
   } else if (strcmp(trait, "minln") == 0 && minlnSupported) {
-    if (minSequenceSize == std::numeric_limits< int >::max()) {
+    if (sequencesCount == 0) {
+      std::cout << 0 << std::endl;
+    } else if (minSequenceSize == std::numeric_limits< int >::max()) {
       std::cout << 0 << std::endl;
     } else {
       std::cout << minSequenceSize << std::endl;
     }
   } else if (strcmp(trait, "all") == 0) {
     std::cout << totalElements << std::endl;
-    std::cout << maxSequenceSize << std::endl;
-    if (minSequenceSize == std::numeric_limits< int >::max()) {
+    if (sequencesCount == 0) {
+      std::cout << 0 << std::endl;
       std::cout << 0 << std::endl;
     } else {
-      std::cout << minSequenceSize << std::endl;
+      std::cout << maxSequenceSize << std::endl;
+      if (minSequenceSize == std::numeric_limits< int >::max()) {
+        std::cout << 0 << std::endl;
+      } else {
+        std::cout << minSequenceSize << std::endl;
+      }
     }
   }
 
