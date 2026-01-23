@@ -167,7 +167,6 @@ namespace gordejchik
       std::cout << countNegative(list) << "\n";
 
     } else {
-      std::cerr << "<NOT SUPPORT>\n";
       return false;
     }
 
@@ -267,7 +266,7 @@ int main(int argc, char *argv[])
 
   if (!gordejchik::processCharacteristic(argv[1], list)) {
     gordejchik::freeSequenceList(list);
-    return 5;
+    return 4;
   }
 
   return 0;
