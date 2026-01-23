@@ -21,4 +21,7 @@ int main(int argc, char **argv)
     std::cerr << "Trait is not in the list\n";
     return 5;
   }
+
+  std::cout << "<NOT SUPPORT>\n";
+  return 0;
 }
