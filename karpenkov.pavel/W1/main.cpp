@@ -17,39 +17,51 @@ int main(int argc, char **argv)
     return 5;
   }
 
-  size_t ** sequences = nullptr;
-  size_t * sizes = nullptr;
-  size_t seq_count =0;
-  size_t capacity = 10;
+  int ** sequences = nullptr;
+  int * sizes = nullptr;
+  int seq_count =0;
+  int capacity = 10;
 
   try {
-    sequences = new size_t*[capacity];
-    sizes = new size_t[capacity];
+    sequences = new int*[capacity];
+    sizes = new int[capacity];
   } catch (std::bad_alloc&) {
     std::cerr << "Ошибка выделения памяти" << std::endl;
     return 1;
   }
 
-  size_t total_elements = 0;
+  int total_elements = 0;
 
   while (true) {
-    size_t count;
+    int count;
     if (!(std::cin >> count)) {
       if (std::cin.eof()) {
         std::cerr << "Ввод пуст" << std::endl;
         break;
       }
-      for (size_t i = 0; i < seq_count; i++){
+      for (int i = 0; i < seq_count; i++){
         delete[] sequences[i];
       }
       delete[] sequences;
       delete[] sizes;
       return 2;
     }
-    try{
-      size_t * seq = new size_t [count];
+    if (count < 0) {
+      for (int i = 0; i < seq_count; i++) {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] sizes;
+      std::cerr << "Ошибка: отрицательный размер последовательности" << std::endl;
+      return 2;
+    }
+    int * seq = nullptr;
+
+    if (count > 0){
+      try{
+        seq = new int [count];
     } catch (std::bad_alloc&) {
-      for (size_t i = 0; i < seq_count; i++) {
+      for (int i = 0; i < seq_count; i++) {
         delete[] sequences[i];
       }
       delete[] sequences;
@@ -58,13 +70,18 @@ int main(int argc, char **argv)
       std::cerr << "Ошибка выделения памяти" << std::endl;
       return 1;
     }
-    for (size_t i = 0; i < count; i++) {
-      if (!(std::cin >> seq[i])) {
+    }
+    for (int i = 0; i < count; i++) {
+      int value;
+      if (!(std::cin >> value)) {
         delete[] seq;
-        for (size_t j = 0; j < seq_count; j++) delete[] sequences[j];
+        for (int j = 0; j < seq_count; j++) delete[] sequences[j];
         delete[] sequences;
         delete[] sizes;
         return 7;
+      }
+      if (seq != nullptr){
+        seq[i] = value;
       }
       total_elements++;
     }
@@ -75,37 +92,42 @@ int main(int argc, char **argv)
   if (trait == "size") {
     std::cout << total_elements << std::endl;
   } else if (trait == "negative") {
-    int count = 0;
-    for (size_t i = 0; i < seq_count; i++) {
-      for (size_t j = 0; j < sizes[i]; j++) {
-        if (sequences[i][j] < 0) count++;
+    int count_neg = 0;
+    for (int i = 0; i < seq_count; i++) {
+      for (int j = 0; j < sizes[i]; j++) {
+        if (sequences[i][j] < 0) count_neg++;
       }
     }
     std::cout << count << std::endl;
   } else if (trait == "average") {
     double sum = 0;
-    for (size_t i = 0; i < seq_count; i++) {
-      for (size_t j = 0; j < sizes[i]; j++) {
+    for (int i = 0; i < seq_count; i++) {
+      for (int j = 0; j < sizes[i]; j++) {
         sum += sequences[i][j];
       }
     }
     std::cout << (sum / total_elements) << std::endl;
   } else if (trait == "maxln") {
-    size_t max_len = 0;
-    for (size_t i = 0; i < seq_count; i++) {
+    int max_len = 0;
+    for (int i = 0; i < seq_count; i++) {
       if (sizes[i] > max_len) max_len = sizes[i];
     }
     std::cout << max_len << std::endl;
-  }
-
-  else if (trait == "minln") {
-    size_t min_len = 1000000;
-    for (size_t i = 0; i < seq_count; i++) {
+  } else if (trait == "minln") {
+    int min_len = 1000000;
+    for (int i = 0; i < seq_count; i++) {
       if (sizes[i] < min_len && sizes[i] > 0) min_len = sizes[i];
     }
     if (min_len == 1000000) min_len = 0;
     std::cout << min_len << std::endl;
+  } else if (trait == "positive") {
+    int count_pos = 0;
+    for (int i = 0; i < seq_count; i++) {
+      for (int j = 0; j < sizes[i]; j++) {
+        if (sequences[i][j] > 0) count_pos++;
+      }
+    }
+    std::cout << count_pos << std::endl;
   }
-
   return 0;
 }
