@@ -18,7 +18,43 @@ int main(int argc, char *argv[])
   }
 
   int value;
+  bool inputEmpty = true;
+  bool expectingSize = true;
+  int expectedElements = 0;
+  int elementsReadInCurrent = 0;
+  
   while (std::cin >> value) {
+    inputEmpty = false;
+    
+    if (expectingSize) {
+      if (value < 0) {
+        std::cerr << "Invalid sequence size" << std::endl;
+        return 2;
+      }
+      expectedElements = value;
+      elementsReadInCurrent = 0;
+      expectingSize = false;
+    } else {
+      elementsReadInCurrent++;
+      if (elementsReadInCurrent >= expectedElements) {
+        expectingSize = true;
+      }
+    }
+  }
+
+  if (std::cin.fail() && !std::cin.eof()) {
+    std::cerr << "Failed to read number" << std::endl;
+    return 2;
+  }
+
+  if (inputEmpty) {
+    std::cerr << "Empty input" << std::endl;
+    return 6;
+  }
+
+  if (!expectingSize && elementsReadInCurrent < expectedElements) {
+    std::cerr << "Incomplete sequence" << std::endl;
+    return 7;
   }
 
   return 0;
