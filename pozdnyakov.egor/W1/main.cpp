@@ -242,6 +242,7 @@ int main(int argc, char* argv[])
   else
   {
     std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "Trait not supported\n";
     pozdnyakov::clear(store);
     return 5;
   }
