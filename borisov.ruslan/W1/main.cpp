@@ -181,6 +181,72 @@ ErrorCode readSequences(SequenceList* sequences)
   
   return SUCCESS;
 }
+
+int calculateSize(const SequenceList* sequences)
+{
+  return getTotalElements(sequences);
+}
+
+int calculateNegative(const SequenceList* sequences)
+{
+  int count = 0;
+  Sequence* current = getHead(sequences);
+  
+  while (current != nullptr)
+  {
+    for (int i = 0; i < current->size; i++)
+    {
+      if (current->data[i] < 0)
+      {
+        count++;
+      }
+    }
+    current = current->next;
+  }
+  
+  return count;
+}
+
+int calculatePositive(const SequenceList* sequences)
+{
+  int count = 0;
+  Sequence* current = getHead(sequences);
+  
+  while (current != nullptr)
+  {
+    for (int i = 0; i < current->size; i++)
+    {
+      if (current->data[i] > 0)
+      {
+        count++;
+      }
+    }
+    current = current->next;
+  }
+  
+  return count;
+}
+
+void printTraitResult(const char* trait, const SequenceList* sequences)
+{
+  if (std::strcmp(trait, "size") == 0)
+  {
+    std::cout << calculateSize(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "negative") == 0)
+  {
+    std::cout << calculateNegative(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "positive") == 0)
+  {
+    std::cout << calculatePositive(sequences) << std::endl;
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    printError("Unknown trait", UNKNOWN_TRAIT);
+  }
+}
 }
 
 int main(int argc, char* argv[])
