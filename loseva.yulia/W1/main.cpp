@@ -1,4 +1,8 @@
 #include <iostream>
+#include <string>
+#include <iomanip>
+#include <cmath>
+#include <algorithm>
 
 struct Sequence
 {
@@ -22,6 +26,15 @@ struct Collection
         {
             for (size_t i = 0; i < count; ++i) items[i].clear();
             delete[] items;
+        }
+    }
+    void add(int* d, int s)
+    {
+        Sequence* next = new(std::nothrow) Sequence[count + 1];
+        if (!next)
+        {
+            delete[] d;
+            exit(1);
         }
     }
 };
