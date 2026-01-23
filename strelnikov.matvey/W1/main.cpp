@@ -2,7 +2,8 @@
 
 bool check_trait(char *trait);
 
-void input_array(int *arr);
+void input_array(int *arr)
+{}
 
 int main(int argc, char **argv)
 {
