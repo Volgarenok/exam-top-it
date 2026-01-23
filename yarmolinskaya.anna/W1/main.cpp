@@ -44,7 +44,7 @@ int main(int argc, char* argv[]) {
 
   if (!sequences || !lengths) {
    free_all(sequences, lengths, seq_count);
-   return fail::report(1, "Memory allocation failed");
+   return yarmolinskaya::report(1, "Memory allocation failed");
 }
 
   bool any_input = false;
@@ -54,65 +54,68 @@ int main(int argc, char* argv[]) {
   if (!(std::cin >> len)) {
   if (std::cin.eof()) break;
   free_all(sequences, lengths, seq_count);
-  return fail::report(2, "Failed to read sequence length");
+  return yarmolinskaya::report(2, "Failed to read sequence length");
 }
   any_input = true;
 
   if (len < 0) {
    free_all(sequences, lengths, seq_count);
-   return fail::report(2, "Negative sequence length");
-        }
+   return yarmolinskaya::report(2, "Negative sequence length");
+  }
 
-   if (seq_count == capacity) {
-    capacity *= 2;
-    int** new_seq = new (std::nothrow) int*[capacity];
-    int* new_len  = new (std::nothrow) int[capacity];
-    if (!new_seq || !new_len) {
-     delete[] new_seq;
-     delete[] new_len;
-     free_all(sequences, lengths, seq_count);
-     return fail::report(1, "Memory allocation failed");
-    }
+  if (seq_count == capacity) {
+   capacity *= 2;
+   int** new_seq = new (std::nothrow) int*[capacity];
+   int* new_len  = new (std::nothrow) int[capacity];
+   if (!new_seq || !new_len) {
+    delete[] new_seq;
+    delete[] new_len;
+    free_all(sequences, lengths, seq_count);
+    return yarmolinskaya::report(1, "Memory allocation failed");
+   }
+   for (int i = 0; i < seq_count; ++i) {
+    new_seq[i] = sequences[i];
+    new_len[i] = lengths[i];
+   }
 
-     for (int i = 0; i < seq_count; ++i) {
-      new_seq[i] = sequences[i];
-      new_len[i] = lengths[i];
+   delete[] sequences;
+   delete[] lengths;
+   sequences = new_seq;
+   lengths = new_len;
+  }
+
+
+  lengths[seq_count] = len;
+
+  if (len > 0) {
+   sequences[seq_count] = new (std::nothrow) int[len];
+   if (!sequences[seq_count]) {
+    free_all(sequences, lengths, seq_count);
+    return yarmolinskaya::report(1, "Memory allocation failed");
+   }
+
+   for (int i = 0; i < len; ++i) {
+    if (!(std::cin >> sequences[seq_count][i])) {
+     if (std::cin.eof()) {
+      free_all(sequences, lengths, seq_count + 1);
+      return yarmolinskaya::report(7, "Not enough elements in sequence");
      }
-
-     delete[] sequences;
-     delete[] lengths;
-     sequences = new_seq;
-     lengths = new_len;
-}
-
-
-        lengths[seq_count] = len;
-
-        if (len > 0) {
-            sequences[seq_count] = new (std::nothrow) int[len];
-            if (!sequences[seq_count]) {
-                free_all(sequences, lengths, seq_count);
-                return fail::report(1, "Memory allocation failed");
-            }
-
-            for (int i = 0; i < len; ++i) {
-                if (!(std::cin >> sequences[seq_count][i])) {
-                    if (std::cin.eof()) {
-                        free_all(sequences, lengths, seq_count + 1);
-                        return fail::report(7, "Not enough elements in sequence");
-                    }
-                    free_all(sequences, lengths, seq_count + 1);
-                    return fail::report(2, "Failed to read sequence element");
-                }
+     free_all(sequences, lengths, seq_count + 1);
+     return yarmolinskaya::report(2, "Failed to read sequence element");
+    }
             }
         } else {
             sequences[seq_count] = nullptr;
         }
 
         seq_count++;
-}
+  }
 
   if (!any_input) {
    free_all(sequences, lengths, seq_count);
-   return fail::report(6, "Empty input");
-}
+   return yarmolinskaya::report(6, "Empty input");
+  }
+  if (!any_input) {
+   free_all(sequences, lengths, seq_count);
+   return yarmolinskaya::report(6, "Empty input");
+  }
