@@ -1,5 +1,5 @@
 #include <cerrno>
-#include <climits>
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <limits>
@@ -32,22 +32,18 @@ struct Sequence
 };
 
 constexpr int kExitOk = 0;
-constexpr int kExitNoMemory = 1;
-constexpr int kExitParseError = 2;
-constexpr int kExitNoElements = 3;
-constexpr int kExitBadArgs = 4;
-constexpr int kExitUnknownTrait = 5;
-constexpr int kExitEmptyInput = 6;
-constexpr int kExitPrematureEof = 7;
+constexpr int kExitBadInputOrArgs = 1;
+constexpr int kExitInternalError = 2;
 
-alekseev::Trait parseTrait(const char* trait);
 bool isKnownTrait(const char* trait);
+alekseev::Trait parseTrait(const char* trait);
+
 alekseev::ReadStatus readSequence(
     std::istream& input,
     alekseev::Sequence& sequence,
     bool& saw_any_token);
 
-}  // namespace alekseev
+}
 
 int main(int argc, char* argv[])
 {
@@ -56,18 +52,18 @@ int main(int argc, char* argv[])
     if (argc != 2)
     {
       std::cerr << "Expected exactly one command line argument: trait" << std::endl;
-      return alekseev::kExitBadArgs;
+      return alekseev::kExitBadInputOrArgs;
     }
 
-    const char* trait_str = argv[1];
+    const char* traitStr = argv[1];
 
-    if (!alekseev::isKnownTrait(trait_str))
+    if (!alekseev::isKnownTrait(traitStr))
     {
       std::cerr << "Unknown trait" << std::endl;
-      return alekseev::kExitUnknownTrait;
+      return alekseev::kExitBadInputOrArgs;
     }
 
-    const alekseev::Trait trait = alekseev::parseTrait(trait_str);
+    const alekseev::Trait trait = alekseev::parseTrait(traitStr);
 
     if (trait == alekseev::Trait::kNotSupported)
     {
@@ -75,15 +71,16 @@ int main(int argc, char* argv[])
       return alekseev::kExitOk;
     }
 
-    bool saw_any_token = false;
-    bool saw_any_element = false;
+    bool sawAnyToken = false;
+    bool sawAnyElement = false;
     std::size_t total = 0;
 
     while (true)
     {
       alekseev::Sequence sequence;
+
       const alekseev::ReadStatus status =
-          alekseev::readSequence(std::cin, sequence, saw_any_token);
+          alekseev::readSequence(std::cin, sequence, sawAnyToken);
 
       if (status == alekseev::ReadStatus::kEofBeforeSequence)
       {
@@ -93,18 +90,18 @@ int main(int argc, char* argv[])
       if (status == alekseev::ReadStatus::kParseError)
       {
         std::cerr << "Failed to parse input number" << std::endl;
-        return alekseev::kExitParseError;
+        return alekseev::kExitBadInputOrArgs;
       }
 
       if (status == alekseev::ReadStatus::kPrematureEof)
       {
         std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
-        return alekseev::kExitPrematureEof;
+        return alekseev::kExitBadInputOrArgs;
       }
 
       if (!sequence.items.empty())
       {
-        saw_any_element = true;
+        sawAnyElement = true;
       }
 
       if (trait == alekseev::Trait::kSize)
@@ -131,31 +128,32 @@ int main(int argc, char* argv[])
           }
         }
       }
-      else
+      else if (trait == alekseev::Trait::kDobsov)
       {
         long long sum = 0;
+
         for (const int value : sequence.items)
         {
           sum += value;
         }
+
         if (sum < 61)
         {
           ++total;
         }
       }
-
     }
 
-    if (!saw_any_token)
+    if (!sawAnyToken)
     {
       std::cerr << "Input is empty" << std::endl;
-      return alekseev::kExitEmptyInput;
+      return alekseev::kExitBadInputOrArgs;
     }
 
-    if (!saw_any_element)
+    if (!sawAnyElement)
     {
       std::cerr << "No elements provided" << std::endl;
-      return alekseev::kExitNoElements;
+      return alekseev::kExitBadInputOrArgs;
     }
 
     std::cout << total << std::endl;
@@ -164,102 +162,12 @@ int main(int argc, char* argv[])
   catch (const std::bad_alloc&)
   {
     std::cerr << "Failed to allocate memory" << std::endl;
-    return alekseev::kExitNoMemory;
+    return alekseev::kExitInternalError;
   }
 }
 
 namespace alekseev
 {
-
-bool isKnownTrait(const char* trait)
-{
-  if (std::strcmp(trait, "size") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "median") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "maxln") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "maxseq") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "minln") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "minseq") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "negative") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "positive") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "medianln") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "empty") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "sum-negative") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "sum-positive") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "average") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "sigma") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "dobsov") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "all") == 0)
-  {
-    return true;
-  }
-  return false;
-}
-
-alekseev::Trait parseTrait(const char* trait)
-{
-  if (std::strcmp(trait, "size") == 0)
-  {
-    return alekseev::Trait::kSize;
-  }
-  if (std::strcmp(trait, "positive") == 0)
-  {
-    return alekseev::Trait::kPositive;
-  }
-  if (std::strcmp(trait, "negative") == 0)
-  {
-    return alekseev::Trait::kNegative;
-  }
-  if (std::strcmp(trait, "dobsov") == 0)
-  {
-    return alekseev::Trait::kDobsov;
-  }
-  return alekseev::Trait::kNotSupported;
-}
 
 namespace
 {
@@ -273,6 +181,7 @@ bool readToken(std::istream& input, std::string& token)
 bool parseLongLong(const std::string& token, long long& value)
 {
   errno = 0;
+
   char* end = nullptr;
   const char* begin = token.c_str();
   const long long parsed = std::strtoll(begin, &end, 10);
@@ -298,26 +207,142 @@ bool parseLongLong(const std::string& token, long long& value)
 
 bool parseInt(const std::string& token, int& value)
 {
-  long long parsed_ll = 0;
-  if (!parseLongLong(token, parsed_ll))
+  long long parsed = 0;
+
+  if (!parseLongLong(token, parsed))
   {
     return false;
   }
 
-  if (parsed_ll < static_cast <long long>(std::numeric_limits <int>::min()))
+  const long long minValue =
+      static_cast <long long>(std::numeric_limits <int>::min());
+  const long long maxValue =
+      static_cast <long long>(std::numeric_limits <int>::max());
+
+  if (parsed < minValue)
   {
     return false;
   }
 
-  if (parsed_ll > static_cast <long long>(std::numeric_limits <int>::max()))
+  if (parsed > maxValue)
   {
     return false;
   }
 
-  value = static_cast <int>(parsed_ll);
+  value = static_cast <int>(parsed);
   return true;
 }
 
+}
+
+bool isKnownTrait(const char* trait)
+{
+  if (std::strcmp(trait, "size") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "positive") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "negative") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "dobsov") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "median") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "maxln") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "maxseq") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "minln") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "minseq") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "medianln") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "empty") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "sum-negative") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "sum-positive") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "average") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "sigma") == 0)
+  {
+    return true;
+  }
+
+  if (std::strcmp(trait, "all") == 0)
+  {
+    return true;
+  }
+
+  return false;
+}
+
+alekseev::Trait parseTrait(const char* trait)
+{
+  if (std::strcmp(trait, "size") == 0)
+  {
+    return alekseev::Trait::kSize;
+  }
+
+  if (std::strcmp(trait, "positive") == 0)
+  {
+    return alekseev::Trait::kPositive;
+  }
+
+  if (std::strcmp(trait, "negative") == 0)
+  {
+    return alekseev::Trait::kNegative;
+  }
+
+  if (std::strcmp(trait, "dobsov") == 0)
+  {
+    return alekseev::Trait::kDobsov;
+  }
+
+  return alekseev::Trait::kNotSupported;
 }
 
 alekseev::ReadStatus readSequence(
@@ -326,34 +351,40 @@ alekseev::ReadStatus readSequence(
     bool& saw_any_token)
 {
   std::string token;
+
   if (!readToken(input, token))
   {
     if (input.eof())
     {
       return alekseev::ReadStatus::kEofBeforeSequence;
     }
+
     return alekseev::ReadStatus::kParseError;
   }
 
   saw_any_token = true;
 
-  long long size_ll = 0;
-  if (!parseLongLong(token, size_ll))
+  long long sizeLl = 0;
+  if (!parseLongLong(token, sizeLl))
   {
     return alekseev::ReadStatus::kParseError;
   }
 
-  if (size_ll < 0)
+  if (sizeLl < 0)
   {
     return alekseev::ReadStatus::kParseError;
   }
 
-  if (size_ll > static_cast <long long>(std::numeric_limits <std::size_t>::max()))
+  const long long maxSize =
+      static_cast <long long>(std::numeric_limits <std::size_t>::max());
+
+  if (sizeLl > maxSize)
   {
     return alekseev::ReadStatus::kParseError;
   }
 
-  const std::size_t size = static_cast <std::size_t>(size_ll);
+  const std::size_t size = static_cast <std::size_t>(sizeLl);
+
   sequence.items.clear();
   sequence.items.reserve(size);
 
@@ -365,6 +396,7 @@ alekseev::ReadStatus readSequence(
       {
         return alekseev::ReadStatus::kPrematureEof;
       }
+
       return alekseev::ReadStatus::kParseError;
     }
 
