@@ -113,6 +113,15 @@ namespace malashenklo {
   }
   return len;
   }
+
+  void freeArrays(int** arrays, size_t* lens, size_t count) {
+    if (!arrays || !lens) return;
+    for (size_t i = 0; i < count; ++i)
+        delete[] arrays[i];
+    delete[] arrays;
+    delete[] lens;
+  }
+
 }
 
 int main(int argc, char* argv[])
@@ -135,7 +144,7 @@ int main(int argc, char* argv[])
     if (trait_idx == cmd_count)
     {
       std::cout << "<NOT SUPPORT>\n";
-      return 0;
+      return 5;
     }
 
     size_t capacity = 8;
@@ -161,6 +170,7 @@ int main(int argc, char* argv[])
       {
         if (std::cin.eof()) break;
         std::cerr << "Invalid number\n";
+        mal::freeArrays(arrays, lens, seq_count);
         return 2;
       }
       any_input = true;
@@ -181,6 +191,7 @@ int main(int argc, char* argv[])
           arrays = new_arrays;
           lens = new_lens;
         } catch (...) {
+          mal::freeArrays(arrays, lens, seq_count);
           return 1;
         }
       }
@@ -192,6 +203,7 @@ int main(int argc, char* argv[])
         if (!(std::cin >> arrays[seq_count][i]))
         {
           std::cerr << "Invalid element\n";
+          mal::freeArrays(arrays, lens, seq_count + 1);
           return 2;
         }
         any_element = true;
@@ -200,15 +212,23 @@ int main(int argc, char* argv[])
       ++seq_count;
     }
 
-    if (!any_input) return 6;
-    if (!any_element) return 3;
-
+    if (!any_input)
+    {
+      mal::freeArrays(arrays, lens, seq_count);
+      return 6;
+    }
+    if (!any_element)
+    {
+      mal::freeArrays(arrays, lens, seq_count);
+      return 3;
+    }
     try {
       mal::BigArr big(arrays, lens, seq_count);
 
       size_t result = (big.*trait_methods[trait_idx])();
       std::cout << result << "\n";
     } catch (const std::bad_alloc&) {
+      mal::freeArrays(arrays, lens, seq_count);
       return 1;
     }
 
