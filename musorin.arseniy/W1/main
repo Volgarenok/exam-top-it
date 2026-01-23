@@ -1,4 +1,71 @@
 #include <iostream>
-int main() 
+#include <vector>
+#include <string>
+using namespace std;
+int main(int argc, char* argv[]) 
 {
+  if (argc != 2) 
+  {
+    return 4;
+  }
+     
+  string trait = argv[1];
+  vector<vector<int>> sequences;
+  int count;
+  bool hasElements = false; 
+
+  while (cin >> count) 
+  {
+    if (count < 0) 
+    {
+      cerr << "enter positive number" << endl;
+      return 2;  
+    }
+      
+    vector<int> current_seq;
+    for (int i = 0; i < count; i++) 
+    {
+      int num;
+      if (!(cin >> num))
+      {
+        cerr << "Error: not enough elements in sequence" << endl;
+        return 7;  
+      }
+      current_seq.push_back(num);
+      hasElements = true;
+    }
+        
+    sequences.push_back(current_seq);
+  }
+  
+  if (!cin.eof()) 
+  {
+    cerr << "failed to read number" << endl;
+    return 2;  // код возврата 2
+  }
+  
+
+  if (sequences.empty()) 
+  {
+    cerr <<  "empty input" << endl;
+    return 6; 
+  }
+  
+  if (!hasElements)
+  {
+    cerr << "no elements in sequences" << endl;
+    return 3; 
+  }
+  
+  cout << "Read " << sequences.size() << " sequences" << endl;
+  for (size_t i = 0; i < sequences.size(); i++) 
+  {
+    cout << "Sequence " << i << " (" << sequences[i].size() << " elements): ";
+    for (int num : sequences[i]) 
+    {
+      cout << num << " ";
+    }
+    cout << endl;
+  }
+  return 0;
 }
