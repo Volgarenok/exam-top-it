@@ -9,10 +9,17 @@ int main(int argc, char* argv[]) {
     }
     std::string trait = argv[1];
     int size = 0;
-    std::cin >> size;
+    if (!(std::cin >> size)) {
+        std::cerr << "Error reading size" << std::endl;
+        return 2;
+    }
     int* arr = new int[size];
     for (int i = 0; i < size; ++i) {
-        std::cin >> arr[i];
+        if (!(std::cin >> arr[i])) {
+            std::cerr << "Error reading element" << std::endl;
+            delete[] arr;
+            return 2;
+        }
     }
     if (trait == "size") {
         std::cout << size << std::endl;
