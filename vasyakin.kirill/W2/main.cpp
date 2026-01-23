@@ -96,8 +96,8 @@ int main(int argc, char* argv[])
       std::cerr << "Failed to open output file\n";
       return 11;
     }
-      outFile.close();
-      return 5;
+    outFile.close();
+    return 5;
   }
   int inputFileCount = argc - 3;
   char** inputFileNames = argv + 3;
@@ -169,30 +169,30 @@ int main(int argc, char* argv[])
     vasyakin::freeSequences(allSequences, seqSizes, seqCount);
     return 12;
   }
-   if (incompleteSequence)
-   {
+  if (incompleteSequence)
+  {
     vasyakin::freeSequences(allSequences, seqSizes, seqCount);
     return 13;
-   }
-   if (seqCount == 0)
-   {
-     vasyakin::freeSequences(allSequences, seqSizes, seqCount);
-     return 3;
-   }
-   int result = 0;
-   if (strcmp(trait, "size") == 0)
-   {
-     result = vasyakin::calculateSize(allSequences, seqSizes, seqCount);
-    }
-    else if (strcmp(trait, "negative") == 0)
-    {
-      result = vasyakin::calculateNegative(allSequences, seqSizes, seqCount);
-    }
-    else if (strcmp(trait, "positive") == 0)
-    {
-      result = vasyakin::calculatePositive(allSequences, seqSizes, seqCount);
-    }
-    std::cout << result << '\n';
+  }
+  if (seqCount == 0)
+  {
     vasyakin::freeSequences(allSequences, seqSizes, seqCount);
-    return 0;
+    return 3;
+  }
+  int result = 0;
+  if (strcmp(trait, "size") == 0)
+  {
+    result = vasyakin::calculateSize(allSequences, seqSizes, seqCount);
+  }
+  else if (strcmp(trait, "negative") == 0)
+  {
+    result = vasyakin::calculateNegative(allSequences, seqSizes, seqCount);
+  }
+  else if (strcmp(trait, "positive") == 0)
+  {
+    result = vasyakin::calculatePositive(allSequences, seqSizes, seqCount);
+  }
+  std::cout << result << '\n';
+  vasyakin::freeSequences(allSequences, seqSizes, seqCount);
+  return 0;
 }
