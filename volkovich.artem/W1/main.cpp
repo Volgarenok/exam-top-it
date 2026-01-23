@@ -11,9 +11,10 @@ namespace volkovich {
 double volkovich::median(int* seq, size_t seq_size) {
   std::sort(seq, seq+seq_size);
   if (seq_size % 2 == 1) {
+
     return seq[seq_size / 2];
   } else {
-    return (seq[seq_size] * 1.0 + seq[seq_size - 1] * 1.0) / 2.0;
+    return (seq[seq_size] / 2.0 + seq[seq_size - 1] / 2.0) / 2.0;
   }
 }
 
@@ -29,7 +30,6 @@ int main(int argc, char* argv[]) {
   size_t seq_count = 0;
   size_t seq_capacity = 0;
   int x;
-  int n;
   int**tmp{};
   size_t* tmp_lengths;
   int* seq;
@@ -154,7 +154,7 @@ int main(int argc, char* argv[]) {
       }
     }
     std::cout << max_len<<'\n';
-    for (int i = 0; i < lengths[max_ind];i++) {
+    for (size_t i = 0; i < lengths[max_ind];i++) {
       std::cout << sequences[max_ind][i] << ' ';
     }
   } else if (strcmp(par_type, "minseq")==0) {
@@ -167,7 +167,7 @@ int main(int argc, char* argv[]) {
       }
     }
     std::cout << min_len<<'\n';
-    for (int i = 0; i < lengths[min_ind];i++) {
+    for (size_t i = 0; i < lengths[min_ind];i++) {
       std::cout << sequences[min_ind][i] << ' ';
     }
   } else if (strcmp(par_type, "minln")==0) {
