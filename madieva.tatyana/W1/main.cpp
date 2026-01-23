@@ -1,5 +1,14 @@
 #include <iostream>
 #include <climits>
+struct MaxSequence {
+  int* data;
+  size_t size;
+};
+struct MinSequence {
+  int* data;
+  size_t size;
+};
+
 int main(int argc, char ** argv)
 {
   if (argc != 2) {
