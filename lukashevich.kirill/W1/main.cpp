@@ -25,6 +25,7 @@ namespace lukashevich
 
 int main(int argc, char* argv[])
 {
+  namespace luk = lukashevich;
   if (argc != 2)
   {
     std::cerr << "invalig number arguments\n";
@@ -32,7 +33,7 @@ int main(int argc, char* argv[])
   }
 
   std::string trait = argv[1];
-  
+
   const char* allTraits[] = {
     "size", "median", "maxln", "maxseq", "minln", "minseq",
     "negative", "positive", "medianln", "empty", "sum-negative",
@@ -49,16 +50,16 @@ int main(int argc, char* argv[])
       break;
     }
   }
-  
+
   if (!found)
   {
     std::cerr << "Wrong trait\n";
     return 5;
   }
-  
+
   const char* goodTraits[] = {"size", "maxln", "minln"};
   const int goodTraitscount = 3;
-  
+
   bool isGood = false;
   for (int i = 0; i < goodTraitscount; ++i)
   {
@@ -68,10 +69,30 @@ int main(int argc, char* argv[])
       break;
     }
   }
-  
+
   if (!isGood)
   {
     std::cout << "< NOT SUPPORT >\n";
     return 0;
   }
+
+  int** sequences = nullptr;
+  int* sequenceSizes = nullptr;
+  int sequencesCount = 0;
+  int sequenceValue = 8;
+
+  try
+  {
+    sequences = new int*[sequenceValue];
+    sequenceSizes = new int[sequenceValue];
+  }
+  catch (const std::bad_alloc&)
+  {
+    std::cerr << "failed memory\n";
+    return 1;
+  }
+
+  int totalElements = 0;
+  bool hasElements = false;
+  bool hasSequency = false;
 }
