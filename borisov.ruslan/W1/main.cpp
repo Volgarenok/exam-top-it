@@ -21,7 +21,78 @@ struct Sequence
 {
   int* data;
   int size;
+  Sequence* next;
 };
+
+struct SequenceList
+{
+  Sequence* head;
+  Sequence* tail;
+  int totalSequences;
+  int totalElements;
+};
+
+void initSequenceList(SequenceList* list)
+{
+  list->head = nullptr;
+  list->tail = nullptr;
+  list->totalSequences = 0;
+  list->totalElements = 0;
+}
+
+void clearSequenceList(SequenceList* list)
+{
+  Sequence* current = list->head;
+  
+  while (current != nullptr)
+  {
+    Sequence* next = current->next;
+    delete[] current->data;
+    delete current;
+    current = next;
+  }
+  
+  list->head = nullptr;
+  list->tail = nullptr;
+  list->totalSequences = 0;
+  list->totalElements = 0;
+}
+
+Sequence* createSequence(SequenceList* list, int size)
+{
+  Sequence* seq = new (std::nothrow) Sequence;
+  
+  if (!seq)
+  {
+    return nullptr;
+  }
+  
+  seq->data = new (std::nothrow) int[size];
+  
+  if (!seq->data)
+  {
+    delete seq;
+    return nullptr;
+  }
+  
+  seq->size = size;
+  seq->next = nullptr;
+  list->totalElements += size;
+  
+  if (!list->head)
+  {
+    list->head = seq;
+    list->tail = seq;
+  }
+  else
+  {
+    list->tail->next = seq;
+    list->tail = seq;
+  }
+  
+  list->totalSequences++;
+  return seq;
+}
 
 void printError(const char* message, ErrorCode code)
 {
