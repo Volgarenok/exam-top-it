@@ -11,12 +11,37 @@ namespace petrov
 
 int* petrov::extendLen(int* old, size_t k)
 {
-  int* arr = new int[k + 5];
-  if(!arr)
+  int* arr = nullptr;
+  try
+  {
+    arr = new int[k + 5];
+  }
+  catch(...)
   {
     return nullptr;
   }
+
   for(size_t i =0; i < k; ++i)
+  {
+    arr[i] = old[i];
+  }
+  delete[] old;
+  return arr;
+}
+
+int** petrov::extendSeq(int** old, size_t k)
+{
+  int** arr = nullptr;
+  try
+  {
+    arr = new int*[k + 1];
+  }
+  catch(...)
+  {
+    return nullptr;
+  }
+
+  for(size_t i = 0; i < k; ++i)
   {
     arr[i] = old[i];
   }
