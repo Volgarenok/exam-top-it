@@ -11,9 +11,8 @@ namespace karpenko
     long long size;
   };
 
-
   const int MAX_TRAIT_LENGTH = 20;
-  
+
   void printErrorAndExit(const char* message, int exitCode)
   {
     std::cerr << message << std::endl;
@@ -46,7 +45,16 @@ namespace karpenko
   Sequence* readAllSequences(long long& sequenceCount, long long& totalElements)
   {
     const long long INITIAL_CAPACITY = 4;
-    Sequence* sequences = new Sequence[INITIAL_CAPACITY];
+    Sequence* sequences = nullptr;
+
+    try
+    {
+      sequences = new Sequence[INITIAL_CAPACITY];
+    }
+    catch (const std::bad_alloc&)
+    {
+      printErrorAndExit("Memory allocation failed", 1);
+    }
 
     long long capacity = INITIAL_CAPACITY;
     sequenceCount = 0;
@@ -120,7 +128,17 @@ namespace karpenko
       if (sequenceCount >= capacity)
       {
         long long newCapacity = capacity * 2;
-        Sequence* newSequences = new Sequence[newCapacity];
+        Sequence* newSequences = nullptr;
+
+        try
+        {
+          newSequences = new Sequence[newCapacity];
+        }
+        catch (const std::bad_alloc&)
+        {
+          delete[] sequences;
+          printErrorAndExit("Memory allocation failed", 1);
+        }
 
         for (long long i = 0; i < sequenceCount; ++i)
         {
@@ -136,7 +154,15 @@ namespace karpenko
 
       if (count > 0)
       {
-        sequences[sequenceCount].elements = new long long[count];
+        try
+        {
+          sequences[sequenceCount].elements = new long long[count];
+        }
+        catch (const std::bad_alloc&)
+        {
+          delete[] sequences;
+          printErrorAndExit("Memory allocation failed", 1);
+        }
 
         for (long long i = 0; i < count; ++i)
         {
@@ -260,16 +286,9 @@ int main(int argc, char* argv[])
     ++traitLength;
   }
 
-  if (traitLength >= karpenko::MAX_TRAIT_LENGTH)
+  if (traitLength >= karpenko::MAX_TRAIT_LENGTH || !karpenko::isSupportedTrait(trait))
   {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    return 0;
-  }
-
-  if (!karpenko::isSupportedTrait(trait))
-  {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    return 0;
+    karpenko::printErrorAndExit("Trait not supported", 5);
   }
 
   long long sequenceCount = 0;
