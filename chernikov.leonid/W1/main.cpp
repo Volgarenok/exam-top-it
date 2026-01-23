@@ -24,6 +24,7 @@ int main(int argc, char **argv)
     return 5;
   }
   std::vector< std::vector< int > > sequences;
+  std::vector< int > allElements;
   bool hasElements = false;
   bool inputEmpty = true;
   size_t maxSeqSize = 0;
@@ -33,7 +34,7 @@ int main(int argc, char **argv)
     if (!(std::cin >> count)) {
       if (std::cin.eof())
         break;
-      std::cerr << "Failed to read number" << std::endl;
+      std::cerr << "Failed to read number\n";
       return 2;
     }
 
@@ -43,7 +44,7 @@ int main(int argc, char **argv)
     try {
       seq.reserve(count);
     } catch (...) {
-      std::cerr << "Memory allocation failed" << std::endl;
+      std::cerr << "Memory allocation failed\n";
       return 1;
     }
 
@@ -51,10 +52,10 @@ int main(int argc, char **argv)
       int num;
       if (!(std::cin >> num)) {
         if (std::cin.eof()) {
-          std::cerr << "Not enough elements" << std::endl;
+          std::cerr << "Not enough elements\n";
           return 7;
         }
-        std::cerr << "Failed to read number" << std::endl;
+        std::cerr << "Failed to read number\n";
         return 2;
       }
       seq.push_back(num);
@@ -75,4 +76,19 @@ int main(int argc, char **argv)
     std::cerr << "No elements\n";
     return 3;
   }
+  if (trait == "size") {
+    std::cout << allElements.size() << "\n";
+  } else if (trait == "median") {
+    std::sort(allElements.begin(), allElements.end());
+    if (allElements.size() % 2 == 1) {
+      std::cout << allElements[allElements.size() / 2] << "\n";
+    } else {
+      double median = (allElements[allElements.size() / 2 - 1] + allElements[allElements.size() / 2]) / 2.0;
+      std::cout << std::fixed << std::setprecision(1) << median << "\n";
+    }
+  } else if (trait == "maxIn") {
+    std::cout << maxSeqSize << "\n";
+  }
+
+  return 0;
 }
