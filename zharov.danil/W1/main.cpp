@@ -14,16 +14,16 @@ namespace zharov
 int main(int argc, char ** argv)
 {
   if (argc != 2) {
-  std::cerr << "Not enough args\n";
+  std::cerr << "<Not enough args>\n";
   return 4;
   }
   size_t start_len = 10;
   if (std::cin.eof()) {
-    std::cerr << "Empty enter\n";
+    std::cerr << "<Empty enter>\n";
     return 6;
   }
   if (std::cin.fail()) {
-    std::cerr << "Bad enter\n";
+    std::cerr << "<Bad enter>\n";
     return 2;
   }
   size_t ** arrays = nullptr;
@@ -47,13 +47,13 @@ int main(int argc, char ** argv)
         if (std::cin >> n) {
           array[i] = n;
         } else if (std::cin.eof()) {
-          std::cerr << "Not enought nums\n";
+          std::cerr << "<Not enought nums>\n";
           delete[] array;
           delete[] lens_arrays;
           zharov::destroy(arrays, start_len);
           return 7;
         } else if (std::cin.fail()) {
-          std::cerr << "Bad enter\n";
+          std::cerr << "<Bad enter>\n";
           delete[] array;
           delete[] lens_arrays;
           zharov::destroy(arrays, start_len);
@@ -70,12 +70,14 @@ int main(int argc, char ** argv)
   } catch (const std::bad_alloc &e) {
     delete[] array;
     zharov::destroy(arrays, start_len);
+    delete[] lens_arrays;
     std::cerr << e.what() << "\n";
     return 1;
   }
 
   if (!std::cin.eof() && std::cin.fail()) {
-    std::cerr << "Bad enter\n";
+    std::cerr << "<Bad enter>\n";
+    zharov::destroy(arrays, start_len);
     delete[] array;
     delete[] lens_arrays;
     return 2;
@@ -83,6 +85,7 @@ int main(int argc, char ** argv)
   if (zharov::is_empty(lens_arrays, start_len)) {
     std::cerr << "<Empty arrays>\n";
     zharov::destroy(arrays, start_len);
+    delete[] lens_arrays;
     return 3;
   }
   if (std::strcmp("size", argv[1]) == 0) {
@@ -93,6 +96,8 @@ int main(int argc, char ** argv)
     std::cout << zharov::minln(lens_arrays, start_len) << "\n";
   } else {
     std::cerr << "<NOT SUPPORT>\n";
+    zharov::destroy(arrays, start_len);
+    delete[] lens_arrays;
     return 5;
   }
 
@@ -154,3 +159,4 @@ bool zharov::is_empty(size_t * lens, size_t len)
   }
   return true;
 }
+
