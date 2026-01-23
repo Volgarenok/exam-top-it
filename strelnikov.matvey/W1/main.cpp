@@ -1,8 +1,8 @@
-#include <alloca.h>
 #include <cstddef>
 #include <iostream>
 #include <new>
 #include <cstring>
+#include <stdexcept>
 
 bool check_trait(const char *trait)
 {
@@ -12,9 +12,7 @@ bool check_trait(const char *trait)
          || (std::strcmp(trait, "size") == 0);
 }
 
-size_t size(int **seq, size_t *leng, size_t cnt);
-
-size_t negative(int **seq, size_t *leng, size_t cnt)
+size_t size(int **seq, size_t *leng, size_t cnt)
 {
   size_t res = 0;
   for (size_t i = 0; i < cnt; ++i) {
@@ -22,6 +20,17 @@ size_t negative(int **seq, size_t *leng, size_t cnt)
       if (seq[i][j] < 0) {
         ++res;
       }
+    }
+  }
+  return res;
+}
+
+size_t negative(int **seq, size_t *leng, size_t cnt)
+{
+  size_t res = 0;
+  for (size_t i = 0; i < cnt; ++i) {
+    for (size_t j = 0; j < leng[i]; ++j) {
+      ++res;
     }
   }
   return res;
@@ -69,55 +78,73 @@ bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
   return true;
 }
 
-int **input_arrays(size_t &count, size_t *leng)
+int **input_arrays(size_t &count, size_t **leng)
 {
   size_t size = 0, cnt = 0;
   int **seq = nullptr;
 
   size_t n;
-  while (std::cin >> n) {
-    if (cnt == size) {
-      if (!resize_seq(&seq, &leng, cnt, size)) {
-        for (size_t i = 0; i < cnt; ++i) {
-          delete[] seq[i];
+  while (true) {
+    if (!std::cin >> n) {
+      if (std::cin.eof()) {
+        if (cnt == 0) {
+          throw std::logic_error("no input");
+        } else {
+          break;
         }
-        delete[] seq;
-        delete[] leng;
-        return nullptr;
+      } else {
+        throw std::logic_error("invalid num");
       }
     }
 
-    int *current_seq = nullptr;
-    if (n > 0) {
-      try {
-        current_seq = new int[n];
-      } catch (const std::bad_alloc &) {
-        for (size_t i = 0; i < cnt; ++i) {
-          delete[] seq[i];
-        }
-        delete[] seq;
-        delete[] leng;
-        return nullptr;
-      }
-
-      for (size_t i = 0; i < n; ++i) {
-        if (!(std::cin >> current_seq[i])) {
-          delete[] current_seq;
-          for (size_t i = 0; i < cnt; ++i) {
-            delete[] seq[i];
-          }
-          delete[] seq;
-          delete[] leng;
-          return nullptr;
-        }
-      }
+    if (n < 0) {
+      throw std::logic_error("negative leng");
     }
-
-    seq[cnt] = current_seq;
-    leng[cnt] = n;
-    ++cnt;
+  }
+  if (cnt == size) {
+    if (!resize_seq(&seq, leng, cnt, size)) {
+      for (size_t i = 0; i < cnt; ++i) {
+        delete[] seq[i];
+      }
+      delete[] seq;
+      delete[] *leng;
+      return nullptr;
+    }
   }
 
+  int *current_seq = nullptr;
+  if (n > 0) {
+    try {
+      current_seq = new int[n];
+    } catch (const std::bad_alloc &) {
+      for (size_t i = 0; i < cnt; ++i) {
+        delete[] seq[i];
+      }
+      delete[] seq;
+      delete[] *leng;
+      return nullptr;
+    }
+
+    for (size_t i = 0; i < n; ++i) {
+      if (!(std::cin >> current_seq[i])) {
+        delete[] current_seq;
+        for (size_t i = 0; i < cnt; ++i) {
+          delete[] seq[i];
+        }
+        delete[] seq;
+        delete[] *leng;
+        if (std::cin.eof()) {
+          throw std::logic_error("not enough elem");
+        } else {
+          throw std::logic_error("invalid num");
+        }
+      }
+    }
+    seq[cnt] = current_seq;
+    (*leng)[cnt] = n;
+    ++cnt;
+  }
+  count = cnt;
   return seq;
 }
 
@@ -133,18 +160,37 @@ int main(int argc, char **argv)
 
   size_t cnt = 0;
   size_t *leng = nullptr;
-  int **seq = input_arrays(cnt, leng);
+  int **seq = nullptr;
+
+  try {
+    seq = input_arrays(cnt, &leng);
+  } catch (const std::bad_alloc &e) {
+    return 1;
+  } catch (const std::logic_error &e) {
+    const char *mes = e.what();
+    if (std::strcmp(mes, "invalid num") == 0) {
+      return 2;
+    } else if (std::strcmp(mes, "no input") == 0) {
+      return 6;
+    } else if (std::strcmp(mes, "not enough elem") == 0) {
+      return 7;
+    } else if (std::strcmp(mes, "negative leng") == 0) {
+      return 4;
+    } else {
+      return 2;
+    }
+  }
 
   if (seq == nullptr) {
     return 1;
   }
 
   if (std::strcmp(argv[1], "negative") == 0) {
-    negative(seq, leng, cnt);
+    std::cout << negative(seq, leng, cnt) << '\n';
   } else if (std::strcmp(argv[1], "minln") == 0) {
-    minln(seq, leng, cnt);
+    std::cout << minln(seq, leng, cnt) << '\n';
   } else if (std::strcmp(argv[1], "size") == 0) {
-    size(seq, leng, cnt);
+    std::cout << size(seq, leng, cnt) << '\n';
   }
 
   for (size_t i = 0; i < cnt; ++i) {
