@@ -1,4 +1,118 @@
 #include <iostream>
-int main()
+
+namespace nabieva
 {
+  struct Sequence {
+    int* data;
+    size_t size;
+  };
+
+  struct Sequences {
+    Sequence* sequences;
+    size_t count;
+    size_t totalElements;
+  };
+
+  Sequence createSequence(size_t seqSize) {
+    Sequence seq;
+    seq.data = new int[seqSize];
+    seq.size = seqSize;
+    return seq;
+  }
+
+  Sequences createSequences() {
+    Sequences seqs;
+    seqs.sequences = nullptr;
+    seqs.count = 0;
+    seqs.totalElements = 0;
+    return seqs;
+  }
+
+  bool addSequence(Sequences& seqs, const Sequence& seq) {
+    Sequence* newSequences = new Sequence[seqs.count + 1];
+    for (size_t  i = 0; i < seqs.count; i++) {
+      newSequences[i] = seqs.sequences[i];
+    }
+    newSequences[seqs.count] = seq;
+    delete[] seqs.sequences;
+    seqs.sequences = newSequences;
+    seqs.totalElements += seq.size;
+    seqs.count++;
+    return true;
+  }
+  void freeSequence(Sequence& seq) {
+    delete[] seq.data;
+    seq.data = nullptr;
+    seq.size = 0;
+  }
+
+  void freeSequences(Sequences& seqs) {
+    for (size_t  i = 0; i < seqs.count; i++) {
+      freeSequence(seqs.sequences[i]);
+    }
+    delete[] seqs.sequences;
+    seqs.sequences = nullptr;
+    seqs.count = 0;
+    seqs.totalElements = 0;
+  }
+
+  bool readSequences(Sequences& seqs) {
+    int seqSize;
+    while (std::cin >> seqSize) {
+      if (seqSize < 0) {
+        return false;
+      }
+      Sequence seq;
+      seq.data = new int[seqSize];
+      seq.size = seqSize;
+      for (size_t  i = 0; i < static_cast<size_t>(seqSize); i++) {
+        if (!(std::cin >> seq.data[i])) {
+          delete[] seq.data;
+          return false;
+        }
+      }
+      if (!addSequence(seqs, seq)) {
+        delete[] seq.data;
+        return false;
+      }
+    }
+    if (std::cin.fail() && !std::cin.eof()) {
+      return false;
+    }
+    return true;
+  }
+
+}
+
+
+
+int main(int argc, char* argv[])
+{
+  using namespace nabieva;
+
+  if (argc != 2) {
+    std::cerr << "incorrect count arg" << std::endl;
+    return 4;
+  }
+
+  if (std::cin.eof()) {
+    std::cerr << "empty input" << std::endl;
+    return 6;
+  }
+
+  const std::string trait = argv[1];
+  Sequences seqs = createSequences();
+
+  if (!readSequences(seqs)) {
+    freeSequences(seqs);
+    if (std::cin.eof() && !std::cin.fail()) {
+      std::cerr << "not enought elements" << std::endl;
+      return 7;
+    }
+    std::cerr << "error input" << std::endl;
+    return 2;
+  }
+
+
+  return 0;
 }
