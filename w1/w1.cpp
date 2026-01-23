@@ -2,7 +2,6 @@
 #include <vector>
 #include <string>
 #include <algorithm>
-#include <limits>
 
 int main(int argc, char* argv[])
 {
@@ -26,9 +25,7 @@ int main(int argc, char* argv[])
     return 5;
   }
 
-  std::vector<std::string> supportedTraits = {"size", "positive", "negative"};
-
-  if (std::find(supportedTraits.begin(), supportedTraits.end(), trait) == supportedTraits.end())
+  if (trait != "size" && trait != "positive" && trait != "negative")
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
     return 0;
@@ -36,8 +33,8 @@ int main(int argc, char* argv[])
 
   std::vector<std::vector<int>> sequences;
   std::vector<int> allElements;
-  int sequenceSize;
 
+  int sequenceSize;
   while (std::cin >> sequenceSize)
   {
     if (sequenceSize < 0)
@@ -60,7 +57,7 @@ int main(int argc, char* argv[])
       int element;
       if (!(std::cin >> element))
       {
-        std::cerr << "Failed to read eleme"nt" << std::endl;
+        std::cerr << "Failed to read element" << std::endl;
         return 7;
       }
       currentSequence.push_back(element);
@@ -86,29 +83,31 @@ int main(int argc, char* argv[])
   {
     std::cout << allElements.size() << std::endl;
   }
-  else if (trait == "positive")
+  else if (trait == "positive" || trait == "negative")
   {
     int positiveCount = 0;
+    int negativeCount = 0;
+
     for (int element : allElements)
     {
       if (element > 0)
       {
         ++positiveCount;
       }
-    }
-    std::cout << positiveCount << std::endl;
-  }
-  else if (trait == "negative")
-  {
-    int negativeCount = 0;
-    for (int element : allElements)
-    {
-      if (element < 0)
+      else if (element < 0)
       {
         ++negativeCount;
       }
     }
-    std::cout << negativeCount << std::endl;
+
+    if (trait == "positive")
+    {
+      std::cout << positiveCount << std::endl;
+    }
+    else
+    {
+      std::cout << negativeCount << std::endl;
+    }
   }
 
   return 0;
