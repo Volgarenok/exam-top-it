@@ -1,4 +1,138 @@
 #include <iostream>
 
-int main()
-{}
+#include <iostream>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <vector>
+
+namespace borisov
+{
+
+enum ErrorCode
+{
+  SUCCESS = 0,
+  MEMORY_ERROR = 1,
+  PARSE_ERROR = 2,
+  NO_ELEMENTS = 3,
+  INVALID_ARGS = 4,
+  UNKNOWN_TRAIT = 2,
+  EMPTY_INPUT = 6,
+  INSUFFICIENT_DATA = 7,
+  FILE_OPEN_ERROR = 11,
+  EMPTY_FILE = 12,
+  FILE_INCOMPLETE_SEQUENCE = 13
+};
+
+struct Sequence
+{
+  int* data;
+  int size;
+  Sequence* next;
+};
+
+struct SequenceList
+{
+  Sequence* head;
+  Sequence* tail;
+  int totalSequences;
+  int totalElements;
+};
+
+void initSequenceList(SequenceList* list)
+{
+  list->head = nullptr;
+  list->tail = nullptr;
+  list->totalSequences = 0;
+  list->totalElements = 0;
+}
+
+void clearSequenceList(SequenceList* list)
+{
+  Sequence* current = list->head;
+  
+  while (current != nullptr)
+  {
+    Sequence* next = current->next;
+    delete[] current->data;
+    delete current;
+    current = next;
+  }
+  
+  list->head = nullptr;
+  list->tail = nullptr;
+  list->totalSequences = 0;
+  list->totalElements = 0;
+}
+
+Sequence* createSequence(SequenceList* list, int size)
+{
+  Sequence* seq = new (std::nothrow) Sequence;
+  
+  if (!seq)
+  {
+    return nullptr;
+  }
+  
+  seq->data = new (std::nothrow) int[size];
+  
+  if (!seq->data)
+  {
+    delete seq;
+    return nullptr;
+  }
+  
+  seq->size = size;
+  seq->next = nullptr;
+  list->totalElements += size;
+  
+  if (!list->head)
+  {
+    list->head = seq;
+    list->tail = seq;
+  }
+  else
+  {
+    list->tail->next = seq;
+    list->tail = seq;
+  }
+  
+  list->totalSequences++;
+  return seq;
+}
+
+Sequence* getHead(const SequenceList* list)
+{
+  return list->head;
+}
+
+int getTotalSequences(const SequenceList* list)
+{
+  return list->totalSequences;
+}
+
+int getTotalElements(const SequenceList* list)
+{
+  return list->totalElements;
+}
+
+bool hasElements(const SequenceList* list)
+{
+  return list->totalElements > 0;
+}
+
+void printError(const char* message, ErrorCode code)
+{
+  std::cerr << "Error: " << message << std::endl;
+  std::exit(code);
+}
+
+void validateArguments(int argc, char* argv[])
+{
+  if (argc < 4)
+  {
+    printError("Invalid number of arguments. Usage: ./lab trait output input1 input2 ...", INVALID_ARGS);
+  }
+}
+
+}
