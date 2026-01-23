@@ -199,11 +199,6 @@ namespace yalovsky
     }
     std::cout << count << std::endl;
   }
-
-  void ProcessUnsupported()
-  {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-  }
 }
 
 int main(int argc, char* argv[])
@@ -217,7 +212,8 @@ int main(int argc, char* argv[])
   const char* trait = argv[1];
   if (!yalovsky::IsTraitSupported(trait))
   {
-    yalovsky::ProcessUnsupported();
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    std::cerr << "Unsupported trait" << std::endl;
     std::exit(5);
   }
 
