@@ -17,7 +17,7 @@ int main()
   return 0;
 }
 
-int add(*a,*b)
+int add(int* a,int* b)
 {
   return 0;
 }
