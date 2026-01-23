@@ -22,14 +22,14 @@ struct SequencesData
   int count;
 };
 
-// Function declarations
 void exitWithError(int code);
 SequencesData readAllSequences();
 void freeSequences(SequencesData data);
 int getSumPositive(const SequencesData& data);
 void checkOnlyEmpty(const SequencesData& data);
+void printSequenceInfo(const SequencesData& data, bool findMax);
 
-} // namespace samarin
+}
 
 int main(int argc, char* argv[])
 {
@@ -46,8 +46,21 @@ int main(int argc, char* argv[])
   checkOnlyEmpty(data);
 
   bool is_supported = (strcmp(trait, "size") == 0 ||
+                       strcmp(trait, "median") == 0 ||
                        strcmp(trait, "maxln") == 0 ||
-                       strcmp(trait, "sum-positive") == 0);
+                       strcmp(trait, "maxseq") == 0 ||
+                       strcmp(trait, "minln") == 0 ||
+                       strcmp(trait, "minseq") == 0 ||
+                       strcmp(trait, "negative") == 0 ||
+                       strcmp(trait, "positive") == 0 ||
+                       strcmp(trait, "medianln") == 0 ||
+                       strcmp(trait, "empty") == 0 ||
+                       strcmp(trait, "sum-negative") == 0 ||
+                       strcmp(trait, "sum-positive") == 0 ||
+                       strcmp(trait, "average") == 0 ||
+                       strcmp(trait, "sigma") == 0 ||
+                       strcmp(trait, "dobsov") == 0 ||
+                       strcmp(trait, "all") == 0);
 
   if (!is_supported) {
     std::cerr << "Error: Trait not supported" << std::endl;
@@ -55,25 +68,197 @@ int main(int argc, char* argv[])
     return ERR_BAD_TRAIT;
   }
 
-  int maxLen = 0;
+
   int totalSize = 0;
-  int sumPos = getSumPositive(data);
+  int negCount = 0;
+  int posCount = 0;
+  long long sumNeg = 0;
+  long long sumPos = 0;
+  long long sumAll = 0;
+  int emptyCount = 0;
+  int dobsovCount = 0;
+  int maxLen = 0;
+  int minLen = (data.count > 0) ? data.sizes[0] : 0;
 
   for (int i = 0; i < data.count; ++i) {
     int len = data.sizes[i];
     totalSize += len;
-    if (len > maxLen) {
-      maxLen = len;
+    if (len > maxLen) maxLen = len;
+    if (data.count > 0 && len < minLen) minLen = len;
+    if (len == 0) emptyCount++;
+
+    long long seqSum = 0;
+    for (int j = 0; j < len; ++j) {
+      int val = data.data[i][j];
+      if (val < 0) {
+        negCount++;
+        sumNeg += val;
+      } else if (val > 0) {
+        posCount++;
+        sumPos += val;
+      }
+      sumAll += val;
+      seqSum += val;
+    }
+    if (seqSum < 61) dobsovCount++;
+  }
+
+  int* flatArray = nullptr;
+  bool needFlat = (strcmp(trait, "median") == 0 || strcmp(trait, "average") == 0 ||
+                   strcmp(trait, "sigma") == 0 || strcmp(trait, "all") == 0);
+
+  if (needFlat && totalSize > 0) {
+    flatArray = new (std::nothrow) int[totalSize];
+    if (!flatArray) {
+      freeSequences(data);
+      exitWithError(ERR_MEMORY);
+    }
+
+    int k = 0;
+    for (int i = 0; i < data.count; ++i) {
+      for (int j = 0; j < data.sizes[i]; ++j) {
+        flatArray[k++] = data.data[i][j];
+      }
     }
   }
 
-  if (strcmp(trait, "maxln") == 0) {
-    std::cout << maxLen << "\n";
-  } else if (strcmp(trait, "size") == 0) {
+  if (strcmp(trait, "size") == 0) {
     std::cout << totalSize << "\n";
-  } else if (strcmp(trait, "sum-positive") == 0) {
+  }
+  else if (strcmp(trait, "negative") == 0) {
+    std::cout << negCount << "\n";
+  }
+  else if (strcmp(trait, "positive") == 0) {
+    std::cout << posCount << "\n";
+  }
+  else if (strcmp(trait, "maxln") == 0) {
+    std::cout << maxLen << "\n";
+  }
+  else if (strcmp(trait, "minln") == 0) {
+    std::cout << minLen << "\n";
+  }
+  else if (strcmp(trait, "empty") == 0) {
+    std::cout << emptyCount << "\n";
+  }
+  else if (strcmp(trait, "sum-negative") == 0) {
+    std::cout << sumNeg << "\n";
+  }
+  else if (strcmp(trait, "sum-positive") == 0) {
     std::cout << sumPos << "\n";
   }
+  else if (strcmp(trait, "dobsov") == 0) {
+    std::cout << dobsovCount << "\n";
+  }
+  else if (strcmp(trait, "median") == 0) {
+    if (totalSize > 0) {
+      std::sort(flatArray, flatArray + totalSize);
+      double median = (totalSize % 2 == 1) ?
+        flatArray[totalSize / 2] :
+        (flatArray[totalSize / 2 - 1] + flatArray[totalSize / 2]) / 2.0;
+      std::cout << median << "\n";
+    } else {
+      std::cout << "0\n";
+    }
+  }
+  else if (strcmp(trait, "medianln") == 0) {
+    if (data.count > 0) {
+      int* sortedSizes = new (std::nothrow) int[data.count];
+      if (!sortedSizes) {
+        freeSequences(data);
+        delete[] flatArray;
+        exitWithError(ERR_MEMORY);
+      }
+      for (int i = 0; i < data.count; ++i) sortedSizes[i] = data.sizes[i];
+      std::sort(sortedSizes, sortedSizes + data.count);
+      double medianLn = (data.count % 2 == 1) ?
+        sortedSizes[data.count / 2] :
+        (sortedSizes[data.count / 2 - 1] + sortedSizes[data.count / 2]) / 2.0;
+      std::cout << medianLn << "\n";
+      delete[] sortedSizes;
+    } else {
+      std::cout << "0\n";
+    }
+  }
+  else if (strcmp(trait, "average") == 0) {
+    std::cout << (double)sumAll / totalSize << "\n";
+  }
+  else if (strcmp(trait, "sigma") == 0) {
+    if (totalSize > 0) {
+      double avg = (double)sumAll / totalSize;
+      double sqDiffSum = 0;
+      for (int i = 0; i < totalSize; ++i) {
+        double diff = flatArray[i] - avg;
+        sqDiffSum += diff * diff;
+      }
+      std::cout << std::sqrt(sqDiffSum / totalSize) << "\n";
+    } else {
+      std::cout << "0\n";
+    }
+  }
+  else if (strcmp(trait, "maxseq") == 0) {
+    printSequenceInfo(data, true);
+  }
+  else if (strcmp(trait, "minseq") == 0) {
+    printSequenceInfo(data, false);
+  }
+  else if (strcmp(trait, "all") == 0) {
+    std::cout << "size " << totalSize << "\n";
+    std::cout << "negative " << negCount << "\n";
+    std::cout << "positive " << posCount << "\n";
+    std::cout << "maxln " << maxLen << "\n";
+    std::cout << "minln " << minLen << "\n";
+    std::cout << "empty " << emptyCount << "\n";
+    std::cout << "sum-negative " << sumNeg << "\n";
+    std::cout << "sum-positive " << sumPos << "\n";
+    std::cout << "dobsov " << dobsovCount << "\n";
+
+    if (totalSize > 0) {
+      std::sort(flatArray, flatArray + totalSize);
+      double median = (totalSize % 2 == 1) ?
+        flatArray[totalSize / 2] :
+        (flatArray[totalSize / 2 - 1] + flatArray[totalSize / 2]) / 2.0;
+      std::cout << "median " << median << "\n";
+    } else {
+      std::cout << "median 0\n";
+    }
+
+    if (data.count > 0) {
+      int* sortedSizes = new (std::nothrow) int[data.count];
+      if (!sortedSizes) {
+        freeSequences(data);
+        delete[] flatArray;
+        exitWithError(ERR_MEMORY);
+      }
+      for (int i = 0; i < data.count; ++i) sortedSizes[i] = data.sizes[i];
+      std::sort(sortedSizes, sortedSizes + data.count);
+      double medianLn = (data.count % 2 == 1) ?
+        sortedSizes[data.count / 2] :
+        (sortedSizes[data.count / 2 - 1] + sortedSizes[data.count / 2]) / 2.0;
+      std::cout << "medianln " << medianLn << "\n";
+      delete[] sortedSizes;
+    }
+
+    std::cout << "average " << (double)sumAll / totalSize << "\n";
+
+    if (totalSize > 0) {
+      double avg = (double)sumAll / totalSize;
+      double sqDiffSum = 0;
+      for (int i = 0; i < totalSize; ++i) {
+        double diff = flatArray[i] - avg;
+        sqDiffSum += diff * diff;
+      }
+      std::cout << "sigma " << std::sqrt(sqDiffSum / totalSize) << "\n";
+    } else {
+      std::cout << "sigma 0\n";
+    }
+
+    std::cout << "maxseq ";
+    printSequenceInfo(data, true);
+    std::cout << "minseq ";
+    printSequenceInfo(data, false);
+  }
+
+  if (flatArray) delete[] flatArray;
 
   freeSequences(data);
   return 0;
@@ -241,4 +426,18 @@ void checkOnlyEmpty(const SequencesData& data)
   }
 }
 
+void printSequenceInfo(const SequencesData& data, bool findMax)
+{
+  if (data.count == 0) return;
+  int targetIdx = 0;
+  for (int i = 1; i < data.count; ++i) {
+    bool cond = findMax ? (data.sizes[i] > data.sizes[targetIdx]) : (data.sizes[i] < data.sizes[targetIdx]);
+    if (cond) targetIdx = i;
+  }
+  std::cout << data.sizes[targetIdx];
+  for (int j = 0; j < data.sizes[targetIdx]; ++j) {
+    std::cout << " " << data.data[targetIdx][j];
+  }
+  std::cout << "\n";
+}
 }
