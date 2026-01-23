@@ -112,15 +112,15 @@ namespace petrenko
   void positive();
   void medianln();
   void empty();
-  void sum-negative();
-  void sum-positive();
+  void sumnegative();
+  void sumpositive();
   void average();
   void sigma();
   void dobsov();
   void printAll(const SequenceData* data)
   {
     size(data);
-    median(data)
+    median(data);
     maxln();
     maxseq();
     minln();
@@ -129,11 +129,11 @@ namespace petrenko
     positive();
     medianln();
     empty();
-    sum-negative();
-    sum-positive();
+    sumnegative();
+    sumpositive();
     average();
     sigma();
-    dobsov()
+    dobsov();
   }
 
   int processInputAndCalculate(const char* trait, SequenceData* data)
