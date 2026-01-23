@@ -71,10 +71,10 @@ int main(int argc, char ** argv)
     return 4;
   }
   const char * trait = argv[1];
-  const bool is_size = vasyakin::strEqual(trait, "size");
-  const bool is_negative = vasyakin::strEqual(trait, "negative");
-  const bool is_positive = vasyakin::strEqual(trait, "positive");
-  if (!is_size && !is_negative && !is_positive)
+  bool r = !vasyakin::strEqual(trait, "size");
+  r = r && !vasyakin::strEqual(trait, "positive");
+  r = r && !vasyakin::strEqual(trait, "negative");
+  if (r)
   {
     std::cerr << "<NOT SUPPORT>\n";
     return 5;
@@ -96,7 +96,7 @@ int main(int argc, char ** argv)
   int count = 0;
   while (std::cin >> count)
   {
-    if (count < 0) 
+    if (count < 0)
     {
       std::cerr << "Invalid sequence size\n";
       hasError = true;
@@ -165,7 +165,7 @@ int main(int argc, char ** argv)
     seqCount++;
   }
   
-  if (!hasError && std::cin.eof() && count > 0) 
+  if (!hasError && std::cin.eof() && count > 0)
   {
     std::cerr << "Incomplete sequence at EOF\n";
     hasError = true;
@@ -204,7 +204,7 @@ int main(int argc, char ** argv)
   }
   if (sequences)
   {
-    for (int i = 0; i < seqCount; ++i) 
+    for (int i = 0; i < seqCount; ++i)
     {
       delete[] sequences[i];
     }
