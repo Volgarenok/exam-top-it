@@ -38,6 +38,26 @@ namespace pozdnyakov
     }
   }
 
+  bool isTraitSupported(const char* trait)
+  {
+    if (isEqual(trait, "size"))
+    {
+      return true;
+    }
+    else if (isEqual(trait, "sum-positive"))
+    {
+      return true;
+    }
+    else if (isEqual(trait, "minln"))
+    {
+      return true;
+    }
+    else
+    {
+      return false;
+    }
+  }
+
   void init(DataStore& store)
   {
     store.sequences = nullptr;
@@ -105,20 +125,18 @@ namespace pozdnyakov
     return true;
   }
 
-  int calculateTrait(const DataStore& store, const char* trait, long long& result)
+  long long calculateTrait(const DataStore& store, const char* trait)
   {
+    long long result = 0;
     if (isEqual(trait, "size"))
     {
-      result = 0;
       for (int i = 0; i < store.count; ++i)
       {
         result += store.sequences[i].length;
       }
-      return 0;
     }
     else if (isEqual(trait, "sum-positive"))
     {
-      result = 0;
       for (int i = 0; i < store.count; ++i)
       {
         for (int j = 0; j < store.sequences[i].length; ++j)
@@ -129,7 +147,6 @@ namespace pozdnyakov
           }
         }
       }
-      return 0;
     }
     else if (isEqual(trait, "minln"))
     {
@@ -149,12 +166,8 @@ namespace pozdnyakov
         }
         result = minLen;
       }
-      return 0;
     }
-    else
-    {
-      return 5;
-    }
+    return result;
   }
 }
 
@@ -164,6 +177,13 @@ int main(int argc, char* argv[])
   {
     std::cerr << "Invalid command line arguments\n";
     return 4;
+  }
+
+  if (!pozdnyakov::isTraitSupported(argv[1]))
+  {
+    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "Trait not supported\n";
+    return 5;
   }
 
   pozdnyakov::DataStore store;
@@ -230,20 +250,9 @@ int main(int argc, char* argv[])
     return 6;
   }
 
-  long long resultValue = 0;
-  int traitStatus = pozdnyakov::calculateTrait(store, argv[1], resultValue);
+  long long resultValue = pozdnyakov::calculateTrait(store, argv[1]);
+  std::cout << resultValue << '\n';
 
-  if (traitStatus == 0)
-  {
-    std::cout << resultValue << '\n';
-    pozdnyakov::clear(store);
-    return 0;
-  }
-  else
-  {
-    std::cout << "<NOT SUPPORT>\n";
-    std::cerr << "Trait not supported\n";
-    pozdnyakov::clear(store);
-    return 5;
-  }
+  pozdnyakov::clear(store);
+  return 0;
 }
