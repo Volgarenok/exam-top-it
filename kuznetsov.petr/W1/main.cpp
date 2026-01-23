@@ -44,50 +44,73 @@ int main(int argc, char* args[])
       };
 
   int matched = kuznetsov::match(parametrs, args[1], countCommands);
-  if (argc != 2 || matched == -1) {
+  if (argc != 2) {
     return 4;
+  }
+  if (matched == -1) {
+    return 5;
   }
 
   int** sequences = nullptr;
   size_t* lensOfSeq = nullptr;
   size_t count = 0;
-  do {
-    size_t len = 0;
-    std::cin >> len;
-    if (std::cin.fail()) {
-      return 2;
-    }
-    int* array = nullptr;
-    try {
-      array = new int[len];
-    } catch (const std::bad_alloc&) {
-      return 1;
-    }
-    size_t i = 0;
-    for (; i < len && !std::cin.eof(); i++) {
-      std::cin >> array[i];
-    }
-    if (i == len) {
-      try {
-        kuznetsov::append(&sequences, &array, count);
-        kuznetsov::append(&lensOfSeq, len, count);
-        count++;
-      } catch (const std::bad_alloc&) {
-        delete[] array;
+  try {
+    do {
+      size_t len = 0;
+      std::cin >> len;
+      if (std::cin.eof()) {
         kuznetsov::deleting(sequences, count);
         delete[] lensOfSeq;
+        return 6;
       }
-      continue;
-    }
-    if (std::cin.fail() && !std::cin.eof()) {
-      delete[] array;
-      return 2;
-    }
-    if (i < len) {
-      delete[] array;
-      return 7;
-    }
-  } while (!std::cin.eof());
+      if (std::cin.fail()) {
+        delete[] lensOfSeq;
+        kuz::deleting(sequences, count);
+        return 2;
+      }
+      int* array = nullptr;
+      array = new int[len];
+      size_t i = 0;
+      for (; i < len && !std::cin.eof(); i++) {
+        std::cin >> array[i];
+      }
+      if (i == len) {
+        try {
+          kuznetsov::append(&sequences, &array, count);
+          kuznetsov::append(&lensOfSeq, len, count);
+          count++;
+        } catch (const std::bad_alloc&) {
+          delete[] array;
+          kuznetsov::deleting(sequences, count);
+          delete[] lensOfSeq;
+          return 1;
+        }
+        continue;
+      }
+      if (std::cin.fail() && !std::cin.eof()) {
+        delete[] array;
+        delete[] lensOfSeq;
+        kuz::deleting(sequences, count);
+        return 2;
+      }
+      if (i == 0) {
+        delete[] array;
+        delete[] lensOfSeq;
+        kuz::deleting(sequences, count);
+        return 3;
+      }
+      if (i < len) {
+        delete[] array;
+        delete[] lensOfSeq;
+        kuz::deleting(sequences, count);
+        return 7;
+      }
+    } while (!std::cin.eof());
+  } catch (...) {
+    delete[] lensOfSeq;
+    kuz::deleting(sequences, count);
+    return 1;
+  }
 
   if (matched != 15) {
     funcs[matched](sequences, lensOfSeq, count);
