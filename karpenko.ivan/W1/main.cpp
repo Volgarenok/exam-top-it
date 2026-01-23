@@ -61,68 +61,31 @@ namespace karpenko
     totalElements = 0;
     bool hasAnyElements = false;
 
-    while (true)
+    while (std::cin)
     {
       long long count = 0;
       if (!(std::cin >> count))
       {
-        if (std::cin.eof())
+        if (std::cin.eof() && sequenceCount == 0)
+        {
+          delete[] sequences;
+          printErrorAndExit("Input is empty", 6);
+        }
+        else if (std::cin.eof())
         {
           break;
         }
-        delete[] sequences;
-        printErrorAndExit("Failed to parse number", 2);
+        else
+        {
+          delete[] sequences;
+          printErrorAndExit("Failed to parse number", 2);
+        }
       }
 
       if (count < 0)
       {
         delete[] sequences;
         printErrorAndExit("Failed to parse number", 2);
-      }
-
-      if (count > 0)
-      {
-        hasAnyElements = true;
-
-        bool allNumbersRead = true;
-        for (long long i = 0; i < count; ++i)
-        {
-          long long temp = 0;
-          if (!(std::cin >> temp))
-          {
-            if (std::cin.eof())
-            {
-              allNumbersRead = false;
-            }
-            break;
-          }
-        }
-
-        if (!allNumbersRead)
-        {
-          delete[] sequences;
-          printErrorAndExit("Insufficient elements in sequence", 7);
-        }
-
-        std::cin.clear();
-        for (long long i = 0; i < count + 1; ++i)
-        {
-          if (std::cin.eof())
-          {
-            break;
-          }
-          std::cin.unget();
-          if (!std::cin)
-          {
-            break;
-          }
-        }
-
-        if (!(std::cin >> count))
-        {
-          delete[] sequences;
-          printErrorAndExit("Failed to parse number", 2);
-        }
       }
 
       if (sequenceCount >= capacity)
@@ -154,6 +117,7 @@ namespace karpenko
 
       if (count > 0)
       {
+        hasAnyElements = true;
         try
         {
           sequences[sequenceCount].elements = new long long[count];
@@ -168,35 +132,25 @@ namespace karpenko
         {
           if (!(std::cin >> sequences[sequenceCount].elements[i]))
           {
-            delete[] sequences;
-            printErrorAndExit("Failed to parse number", 2);
+            if (std::cin.eof())
+            {
+              delete[] sequences;
+              printErrorAndExit("Insufficient elements in sequence", 7);
+            }
+            else
+            {
+              delete[] sequences;
+              printErrorAndExit("Failed to parse number", 2);
+            }
           }
         }
-      }
-
-      if (totalElements > LLONG_MAX - count)
-      {
-        delete[] sequences;
-        printErrorAndExit("Integer overflow detected", 2);
       }
 
       totalElements += count;
       ++sequenceCount;
     }
 
-    if (!std::cin.eof() && std::cin.fail())
-    {
-      delete[] sequences;
-      printErrorAndExit("Failed to parse number", 2);
-    }
-
-    if (sequenceCount == 0)
-    {
-      delete[] sequences;
-      printErrorAndExit("Input is empty", 6);
-    }
-
-    if (!hasAnyElements)
+    if (!hasAnyElements && sequenceCount > 0)
     {
       delete[] sequences;
       printErrorAndExit("No elements found", 3);
@@ -204,7 +158,7 @@ namespace karpenko
 
     return sequences;
   }
-
+  
   void freeSequences(Sequence* sequences, long long sequenceCount)
   {
     if (sequences != nullptr)
@@ -288,7 +242,8 @@ int main(int argc, char* argv[])
 
   if (traitLength >= karpenko::MAX_TRAIT_LENGTH || !karpenko::isSupportedTrait(trait))
   {
-    karpenko::printErrorAndExit("Trait not supported", 5);
+    std::cerr << "Trait not supported" << std::endl;
+    return 5;
   }
 
   long long sequenceCount = 0;
