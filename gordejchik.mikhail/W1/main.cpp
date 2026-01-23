@@ -165,9 +165,6 @@ namespace gordejchik
 
     } else if (std::strcmp(trait, "negative") == 0) {
       std::cout << countNegative(list) << "\n";
-
-    } else {
-      return false;
     }
 
     return true;
@@ -266,7 +263,7 @@ int main(int argc, char *argv[])
 
   if (!gordejchik::processCharacteristic(argv[1], list)) {
     gordejchik::freeSequenceList(list);
-    return 4;
+    return 0;
   }
 
   return 0;
