@@ -140,15 +140,22 @@ int main(int argc, char** argv)
     "all"
   };
 
-  for(size_t i = 0; i < 12; ++i)
+  bool f = false;
+  for (size_t i = 0; i < 16; ++i)
   {
-    if(trait == h[i])
+    if (trait == h[i])
     {
+      f = true;
       break;
     }
+  }
+
+  if (!f)
+  {
     std::cerr << "bad input\n";
     return 5;
   }
+
 
   int** seqs = nullptr;
   size_t* lens = nullptr;
