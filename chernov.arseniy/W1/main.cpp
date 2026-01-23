@@ -143,6 +143,7 @@ void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * co
     for (size_t i = 0; i < count_params; ++i) {
       if (strcmp(params[i], "all") != 0) {
         calculate_characteristic(numbers, count, counts, params[i]);
+        std::cout << "\n";
       }
     }
   } else if (strcmp(param, "size") == 0) {
@@ -154,7 +155,6 @@ void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * co
   } else {
     std::cout << "<NOT SUPPORT>";
   }
-  std::cout << "\n";
 }
 
 size_t chernov::maxln(size_t * counts, size_t count)
