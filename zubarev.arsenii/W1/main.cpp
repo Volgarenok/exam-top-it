@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
                    strcmp(trait, "maxln") == 0 || strcmp(trait, "empty") == 0;
 
   if (!supported) {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
 
