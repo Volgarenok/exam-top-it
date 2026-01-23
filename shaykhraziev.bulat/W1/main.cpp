@@ -41,6 +41,9 @@ namespace shaykhraziev
 
   void write_err(const char* msg);
   void sort_ints(int* a, size_t n);
+  void sort_size_t(size_t* a, size_t n);
+  void print_double_clean(double x);
+  void print_seq(const Sequence* s);
 
   struct Stats
   {
@@ -197,6 +200,45 @@ void shaykhraziev::sort_ints(int* a, size_t n)
 
     a[j] = key;
   }
+}
+
+void shaykhraziev::sort_size_t(size_t* a, size_t n)
+{
+  for (size_t i = 1; i < n; ++i) {
+    size_t key = a[i];
+    size_t j = i;
+
+    while (j > 0 && a[j - 1] > key) {
+      a[j] = a[j - 1];
+      --j;
+    }
+
+    a[j] = key;
+  }
+}
+
+void shaykhraziev::print_double_clean(double x)
+{
+  double rx = std::round(x);
+  if (std::fabs(x - rx) < 1e-12) {
+    std::cout << static_cast<long long>(rx) << "\n";
+  } else {
+    std::cout << std::setprecision(15) << x << "\n";
+  }
+}
+
+void shaykhraziev::print_seq(const Sequence* s)
+{
+  if (!s) {
+    std::cout << "0\n";
+    return;
+  }
+
+  std::cout << s->len;
+  for (size_t i = 0; i < s->len; ++i) {
+    std::cout << " " << s->data[i];
+  }
+  std::cout << "\n";
 }
 
 int main(int argc, char** argv)
