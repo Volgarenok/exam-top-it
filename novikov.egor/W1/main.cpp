@@ -2,7 +2,6 @@
 #include <cstring>
 #include <iostream>
 #include <limits>
-#include <cmath>
 
 bool addSequence(int ***allSequences, int **sequenceSizes, int *sequencesCount, int *sequencesCapacity,
                  int *currentSequence, int currentSize)
@@ -50,8 +49,8 @@ void freeMemory(int **sequences, int *sequenceSizes, int count)
 
 int compareInt(const void *a, const void *b)
 {
-  int int_a = *((int *)a);
-  int int_b = *((int *)b);
+  int int_a = *(static_cast< const int * >(a));
+  int int_b = *(static_cast< const int * >(b));
   if (int_a < int_b)
     return -1;
   if (int_a > int_b)
@@ -94,7 +93,6 @@ int main(int argc, char *argv[])
 
   int *currentSequence = nullptr;
   int currentSize = 0;
-  int currentCapacity = 0;
 
   int value;
   bool inputEmpty = true;
@@ -137,7 +135,6 @@ int main(int argc, char *argv[])
           currentSequence = nullptr;
         }
         currentSize = 0;
-        currentCapacity = 0;
         expectingSize = true;
       } else {
         if (currentSequence != nullptr) {
@@ -150,7 +147,6 @@ int main(int argc, char *argv[])
           return 1;
         }
         currentSize = 0;
-        currentCapacity = expectedElements;
       }
     } else {
       if (currentSequence == nullptr) {
@@ -183,7 +179,6 @@ int main(int argc, char *argv[])
         delete[] currentSequence;
         currentSequence = nullptr;
         currentSize = 0;
-        currentCapacity = 0;
         expectingSize = true;
       }
     }
