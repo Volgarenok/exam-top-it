@@ -7,6 +7,7 @@ namespace chernov {
   void destroy(int *** numbers, size_t count);
   bool is_in_params(const char * params[], size_t count, const char * param);
   void calculate_characteristic(int ** numbers, size_t count, size_t * counts, const char * param);
+  size_t size(size_t * counts, size_t count);
   size_t maxln(size_t * counts, size_t count);
   size_t minln(size_t * counts, size_t count);
   const char * params[] = {
@@ -143,11 +144,10 @@ void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * co
     for (size_t i = 0; i < count_params; ++i) {
       if (strcmp(params[i], "all") != 0) {
         calculate_characteristic(numbers, count, counts, params[i]);
-        std::cout << "\n";
       }
     }
   } else if (strcmp(param, "size") == 0) {
-    std::cout << count;
+    std::cout << size(counts, count);
   } else if (strcmp(param, "maxln") == 0) {
     std::cout << maxln(counts, count);
   } else if (strcmp(param, "minln") == 0) {
@@ -155,6 +155,16 @@ void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * co
   } else {
     std::cout << "<NOT SUPPORT>";
   }
+  std::cout << "\n";
+}
+
+size_t chernov::size(size_t * counts, size_t count)
+{
+  size_t total = 0;
+  for (size_t i = 0; i < count; ++i) {
+    total += counts[i];
+  }
+  return total;
 }
 
 size_t chernov::maxln(size_t * counts, size_t count)
