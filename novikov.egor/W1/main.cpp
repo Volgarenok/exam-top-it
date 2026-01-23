@@ -1,6 +1,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <limits>
 
 int main(int argc, char *argv[])
 {
@@ -13,14 +14,18 @@ int main(int argc, char *argv[])
 
   bool sizeSupported = false;
   bool maxlnSupported = false;
+  bool minlnSupported = false;
 
   if (strcmp(trait, "size") == 0) {
     sizeSupported = true;
   } else if (strcmp(trait, "maxln") == 0) {
     maxlnSupported = true;
+  } else if (strcmp(trait, "minln") == 0) {
+    minlnSupported = true;
   } else if (strcmp(trait, "all") == 0) {
     sizeSupported = true;
     maxlnSupported = true;
+    minlnSupported = true;
   } else {
     std::cout << "<NOT SUPPORT>" << std::endl;
     return 0;
@@ -34,6 +39,7 @@ int main(int argc, char *argv[])
   int elementsReadInCurrent = 0;
   int totalElements = 0;
   int maxSequenceSize = 0;
+  int minSequenceSize = std::numeric_limits<int>::max();
   int currentSequenceSize = 0;
   
   while (std::cin >> value) {
@@ -59,6 +65,9 @@ int main(int argc, char *argv[])
       if (elementsReadInCurrent >= expectedElements) {
         if (currentSequenceSize > maxSequenceSize) {
           maxSequenceSize = currentSequenceSize;
+        }
+        if (currentSequenceSize < minSequenceSize) {
+          minSequenceSize = currentSequenceSize;
         }
         expectingSize = true;
       }
@@ -89,9 +98,20 @@ int main(int argc, char *argv[])
     std::cout << totalElements << std::endl;
   } else if (strcmp(trait, "maxln") == 0 && maxlnSupported) {
     std::cout << maxSequenceSize << std::endl;
+  } else if (strcmp(trait, "minln") == 0 && minlnSupported) {
+    if (minSequenceSize == std::numeric_limits<int>::max()) {
+      std::cout << 0 << std::endl;
+    } else {
+      std::cout << minSequenceSize << std::endl;
+    }
   } else if (strcmp(trait, "all") == 0) {
     std::cout << totalElements << std::endl;
     std::cout << maxSequenceSize << std::endl;
+    if (minSequenceSize == std::numeric_limits<int>::max()) {
+      std::cout << 0 << std::endl;
+    } else {
+      std::cout << minSequenceSize << std::endl;
+    }
   }
 
   return 0;
