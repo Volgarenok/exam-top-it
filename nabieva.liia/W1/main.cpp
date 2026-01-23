@@ -127,6 +127,18 @@ namespace nabieva
     return count;
   }
 
+  int countPositive(const Sequences& seqs) {
+    int count = 0;
+    for (size_t i = 0; i < seqs.count; i++) {
+      for (size_t j = 0; j < seqs.sequences[i].size; j++) {
+        if (seqs.sequences[i].data[j] > 0) {
+          count++;
+        }
+      }
+    }
+    return count;
+  }
+
 }
 
 
