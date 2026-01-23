@@ -20,7 +20,7 @@ int main(int argc, char **argv)
   size_t ** sequences = nullptr;
   size_t * sizes = nullptr;
   size_t seq_count =0;
-  size_t capacity 10;
+  size_t capacity = 10;
 
   try {
     sequences = new size_t*[capacity];
@@ -30,7 +30,7 @@ int main(int argc, char **argv)
     return 1;
   }
 
-  size_t total_items = 0;
+  size_t total_elements = 0;
 
   while (true) {
     size_t count;
