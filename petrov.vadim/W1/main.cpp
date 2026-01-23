@@ -4,17 +4,16 @@
 namespace petrov
 {
   int** extendSeq(int** old, size_t k);
-  int* extendLen(int* old, size_t k);
-  size_t size();
+  size_t* extendLen(size_t* old, size_t k);
 
 }
 
-int* petrov::extendLen(int* old, size_t k)
+size_t* petrov::extendLen(size_t* old, size_t k)
 {
-  int* arr = nullptr;
+  size_t* arr = nullptr;
   try
   {
-    arr = new int[k + 5];
+    arr = new size_t[k + 5];
   }
   catch(...)
   {
@@ -90,8 +89,55 @@ int main(int argc, char** argv)
 
   int** seqs = nullptr;
   size_t* lens = nullptr;
-  size_t scounts = 0;
+  size_t scount = 0;
 
+  int n;
+  while (std::cin >> n)
+  {
+    if (n < 0)
+    {
+      std::cerr << "bad size\n";
+      return 2;
+    }
+
+    lens = petrov::extendLen(lens, scount);
+    if (!lens)
+    {
+      std::cerr << "memory failed\n";
+      return 1;
+    }
+
+    seqs = petrov::extendSeq(seqs, scount);
+    if (!seqs)
+    {
+      std::cerr << "memory failed\n";
+      return 1;
+    }
+
+    lens[scount] = n;
+
+    int* arr = nullptr;
+    if (n > 0)
+    {
+      arr = new int[n];
+      if (!arr)
+      {
+        std::cerr << "bad memory\n";
+        return 1;
+      }
+
+      for (int i = 0; i < n; ++i)
+      {
+        if (!(std::cin >> arr[i]))
+        {
+          std::cerr << "not enough elements\n";
+          return 7;
+        }
+      }
+    }
+    seqs[scount] = arr;
+    scount++;
+}
 
   return 0;
 }
