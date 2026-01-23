@@ -24,13 +24,32 @@ int main(int argc, char **argv)
     return 5;
   }
   int n = 0;
+
   int curr_num;
   int i;
-  while (!std::cin.eof())
+  while (!std::cin.eof() && std::cin >> n)
   {
-    for (i = 0; i < n; i++)
+    if (n > 0)
+      for (i = 0; i < n; i++)
+      {
+        if (!std::cin.eof() && std::cin >> curr_num)
+        {
+        }
+        else if (!std::cin.eof())
+        {
+          std::cerr << "subsequence must consists only of numbers\n";
+          return 2;
+        }
+        else
+        {
+          std::cerr << "read end of file but expected sequence elements\n";
+          return 7;
+        }
+      }
+    else
     {
-      std::cin >> curr_num;
+      std::cerr << "count of numbers must be a positive number\n";
+      return 2;
     }
   }
 }
