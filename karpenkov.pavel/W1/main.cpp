@@ -13,7 +13,18 @@ int main(int argc, char **argv)
     is_supported = true;
   }
   if (!is_supported) {
-    std::cout << "<not supported>" << std::endl;
+    std::cout << "<NOT SUPPORT>" << std::endl;
     return 5;
   }
+  size_t count;
+  if (!(std::cin >> count)) {
+    if (std::cin.eof()) {
+      std::cerr << "Ввод пуст" << std::endl;
+      return 6;
+    }
+    std::cerr << "Ошибка чтения размера" << std::endl;
+    return 2;
+  }
+
+  return 0;
 }
