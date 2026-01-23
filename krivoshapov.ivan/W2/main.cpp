@@ -4,6 +4,7 @@
 
 namespace krivoshapov
 {
+
 }
 
 int main(int argc, char *argv[])
@@ -24,7 +25,19 @@ int main(int argc, char *argv[])
     return 11;
   }
 
-  std::cout << "Output file opened successfully" << std::endl;
+  if (argc > 3)
+  {
+    const char *inFileName = argv[3];
+    std::ifstream inFile(inFileName);
+    if (!inFile.is_open())
+    {
+      std::cerr << "Error: cannot open input file" << std::endl;
+      return 11;
+    }
+    inFile.close();
+  }
+
+  outFile << "File processed" << std::endl;
   outFile.close();
   return 0;
 }
