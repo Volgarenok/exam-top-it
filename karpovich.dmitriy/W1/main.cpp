@@ -167,6 +167,60 @@ void karpovich::printPositive(int *data, int n)
   std::cout << cnt << '\n';
 }
 
+void karpovich::printMedian(int *data, int n)
+{
+  int *copy = new int[n];
+  for (int i = 0; i < n; ++i) {
+    copy[i] = data[i];
+  }
+  std::sort(copy, copy + n);
+
+  int median;
+  if (n % 2 == 0) {
+    median = (copy[n / 2 - 1] + copy[n / 2]) / 2;
+  } else {
+    median = copy[n / 2];
+  }
+
+  std::cout << median << '\n';
+  delete[] copy;
+}
+
+void karpovich::printMaxln(int *sizes, int seqs)
+{
+  int max = 0;
+  for (int i = 0; i < seqs; ++i) {
+    if (sizes[i] > max) {
+      max = sizes[i];
+    }
+  }
+  std::cout << max << '\n';
+}
+
+void karpovich::printMaxseq(int *data, int *sizes, int seqs)
+{
+  int maxIdx = 0;
+  int maxLen = 0;
+  for (int i = 0; i < seqs; ++i) {
+    if (sizes[i] > maxLen) {
+      maxLen = sizes[i];
+      maxIdx = i;
+    }
+  }
+
+  std::cout << maxLen;
+  if (maxLen > 0) {
+    int start = 0;
+    for (int i = 0; i < maxIdx; ++i) {
+      start += sizes[i];
+    }
+    for (int i = 0; i < maxLen; ++i) {
+      std::cout << " " << data[start + i];
+    }
+  }
+  std::cout << '\n';
+}
+
 int karpovich::process(const char *trait, int *data, int total, int *sizes, int seqs)
 {
   if (total == 0) {
