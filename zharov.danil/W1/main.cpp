@@ -159,4 +159,3 @@ bool zharov::is_empty(size_t * lens, size_t len)
   }
   return true;
 }
-
