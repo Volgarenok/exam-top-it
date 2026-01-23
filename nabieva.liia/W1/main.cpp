@@ -27,7 +27,8 @@ namespace nabieva
     seqs.totalElements = 0;
     return seqs;
   }
-  bool addSequence(Sequences& seqs, const Sequence& seq) {
+  bool addSequence(Sequences& seqs, const Sequence& seq)
+  {
     Sequence* newSequences = new Sequence[seqs.count + 1];
     for (size_t  i = 0; i < seqs.count; i++) {
       newSequences[i] = seqs.sequences[i];
@@ -39,13 +40,15 @@ namespace nabieva
     seqs.count++;
     return true;
   }
-  void freeSequence(Sequence& seq) {
+  void freeSequence(Sequence& seq)
+  {
     delete[] seq.data;
     seq.data = nullptr;
     seq.size = 0;
   }
 
-  void freeSequences(Sequences& seqs) {
+  void freeSequences(Sequences& seqs)
+  {
     for (size_t  i = 0; i < seqs.count; i++) {
       freeSequence(seqs.sequences[i]);
     }
@@ -55,7 +58,8 @@ namespace nabieva
     seqs.totalElements = 0;
   }
 
-  bool readSequences(Sequences& seqs) {
+  bool readSequences(Sequences& seqs)
+  {
     int seqSize;
     while (std::cin >> seqSize) {
       if (seqSize < 0) {
@@ -81,11 +85,13 @@ namespace nabieva
     return true;
   }
 
-  size_t calculateSize(const Sequences& seqs) {
+  size_t calculateSize(const Sequences& seqs)
+  {
     return seqs.totalElements;
   }
 
-  size_t calculateMaxLength(const Sequences& seqs) {
+  size_t calculateMaxLength(const Sequences& seqs)
+  {
     if (seqs.count == 0) return 0;
     size_t maxLen = seqs.sequences[0].size;
     for (size_t i = 1; i < seqs.count; i++) {
@@ -96,7 +102,8 @@ namespace nabieva
     return maxLen;
   }
 
-  size_t calculateMinLength(const Sequences& seqs) {
+  size_t calculateMinLength(const Sequences& seqs)
+  {
     if (seqs.count == 0) return 0;
     size_t minLen = seqs.sequences[0].size;
     for (size_t i = 1; i < seqs.count; i++) {
@@ -107,7 +114,8 @@ namespace nabieva
     return minLen;
   }
 
-  int countNegative(const Sequences& seqs) {
+  int countNegative(const Sequences& seqs)
+  {
     int count = 0;
     for (size_t i = 0; i < seqs.count; i++) {
       for (size_t j = 0; j < seqs.sequences[i].size; j++) {
@@ -119,7 +127,8 @@ namespace nabieva
     return count;
   }
 
-  int countPositive(const Sequences& seqs) {
+  int countPositive(const Sequences& seqs)
+  {
     int count = 0;
     for (size_t i = 0; i < seqs.count; i++) {
       for (size_t j = 0; j < seqs.sequences[i].size; j++) {
@@ -130,7 +139,8 @@ namespace nabieva
     }
     return count;
   }
-  size_t countEmptySequences(const Sequences& seqs) {
+  size_t countEmptySequences(const Sequences& seqs)
+  {
     size_t count = 0;
     for (size_t i = 0; i < seqs.count; i++) {
       if (seqs.sequences[i].size == 0) {
@@ -139,7 +149,8 @@ namespace nabieva
     }
     return count;
   }
-  double calculateAverage(const Sequences& seqs) {
+  double calculateAverage(const Sequences& seqs)
+  {
     if (seqs.totalElements == 0) return 0.0;
     long long sum = 0;
     for (size_t i = 0; i < seqs.count; i++) {
@@ -149,7 +160,8 @@ namespace nabieva
     }
     return static_cast<double>(sum) / seqs.totalElements;
   }
-  void printAllCharacteristics(const Sequences& seqs) {
+  void printAllCharacteristics(const Sequences& seqs)
+  {
     std::cout << calculateSize(seqs) << std::endl;
     std::cout << calculateMaxLength(seqs) << std::endl;
     std::cout << calculateMinLength(seqs) << std::endl;
@@ -158,7 +170,8 @@ namespace nabieva
     std::cout << countEmptySequences(seqs) << std::endl;
     std::cout << calculateAverage(seqs) << std::endl;
   }
-  bool processTrait(const Sequences& seqs, const std::string& trait) {
+  bool processTrait(const Sequences& seqs, const std::string& trait)
+  {
     if (trait == "size") {
       std::cout << calculateSize(seqs) << std::endl;
       return true;
