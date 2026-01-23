@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
+#include <cstdlib>
 
 namespace krivoshapov
 {
@@ -111,6 +112,48 @@ namespace krivoshapov
     }
     return total;
   }
+
+  int compareInt(const void *a, const void *b)
+  {
+    return *(const int *)a - *(const int *)b;
+  }
+
+  double calculateMedian(Node *head)
+  {
+    int totalSize = calculateSize(head);
+    if (totalSize == 0)
+    {
+      return 0.0;
+    }
+
+    int *all = new int[totalSize];
+    int idx = 0;
+    Node *cur = head;
+
+    while (cur != nullptr)
+    {
+      for (int i = 0; i < cur->seq.size; ++i)
+      {
+        all[idx++] = cur->seq.data[i];
+      }
+      cur = cur->next;
+    }
+
+    qsort(all, totalSize, sizeof(int), compareInt);
+
+    double median;
+    if (totalSize % 2 == 0)
+    {
+      median = (all[totalSize / 2 - 1] + all[totalSize / 2]) / 2.0;
+    }
+    else
+    {
+      median = all[totalSize / 2];
+    }
+
+    delete[] all;
+    return median;
+  }
 }
 
 int main(int argc, char *argv[])
@@ -155,6 +198,10 @@ int main(int argc, char *argv[])
   if (std::strcmp(trait, "size") == 0)
   {
     std::cout << krivoshapov::calculateSize(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "median") == 0)
+  {
+    std::cout << krivoshapov::calculateMedian(sequences) << std::endl;
   }
   else
   {
