@@ -33,6 +33,24 @@ bool readSequence(Sequence &sequence)
   return true;
 }
 
+void updateCounters(const Sequence &sequence,
+                    std::size_t &totalSize,
+                    std::size_t &positiveCount,
+                    std::size_t &negativeCount)
+{
+  totalSize += sequence.length;
+
+  for (std::size_t index = 0; index < sequence.length; ++index)
+  {
+    if (sequence.data[index] > 0) {
+      ++positiveCount;
+    }
+    else if (sequence.data[index] < 0) {
+      ++negativeCount;
+    }
+  }
+}
+
 int main(int argc, char *argv[])
 {
   if (argc != 2) {
@@ -78,17 +96,7 @@ int main(int argc, char *argv[])
     delete[] sequences;
     sequences = newSequences;
 
-    totalSize += sequence.length;
-
-    for (std::size_t index = 0; index < sequence.length; ++index)
-    {
-      if (sequence.data[index] > 0) {
-        ++positiveCount;
-      }
-      else if (sequence.data[index] < 0) {
-        ++negativeCount;
-      }
-    }
+    updateCounters(sequence, totalSize, positiveCount, negativeCount);
 
     ++sequenceCount;
   }
