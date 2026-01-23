@@ -1,8 +1,22 @@
+#include <alloca.h>
 #include <cstddef>
 #include <iostream>
 #include <new>
+#include <cstring>
 
-bool check_trait(char *trait);
+bool check_trait(const char *trait)
+{
+  if (trait == nullptr)
+    return false;
+  return (std::strcmp(trait, "negative") == 0) || (std::strcmp(trait, "minln") == 0)
+         || (std::strcmp(trait, "size") == 0);
+}
+
+size_t size();
+
+size_t negative();
+
+size_t minln();
 
 bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
 {
