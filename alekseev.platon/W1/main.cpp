@@ -11,6 +11,7 @@ enum class Trait
   kSize,
   kPositive,
   kNegative,
+  kDobsov,
   kNotSupported
 };
 
@@ -103,24 +104,36 @@ int main(int argc, char* argv[])
       {
         total += sequence.items.size();
       }
-      else
+      else if (trait == Trait::kPositive)
       {
         for (const int value : sequence.items)
         {
-          if (trait == Trait::kPositive)
+          if (value > 0)
           {
-            if (value > 0)
-            {
-              ++total;
-            }
+            ++total;
           }
-          else
+        }
+      }
+      else if (trait == Trait::kNegative)
+      {
+        for (const int value : sequence.items)
+        {
+          if (value < 0)
           {
-            if (value < 0)
-            {
-              ++total;
-            }
+            ++total;
           }
+        }
+      }
+      else
+      {
+        long long sum = 0;
+        for (const int value : sequence.items)
+        {
+          sum += value;
+        }
+        if (sum < 61)
+        {
+          ++total;
         }
       }
     }
@@ -232,6 +245,10 @@ Trait parseTrait(const std::string& trait)
   if (trait == "negative")
   {
     return Trait::kNegative;
+  }
+  if (trait == "dobsov")
+  {
+    return Trait::kDobsov;
   }
   return Trait::kNotSupported;
 }
