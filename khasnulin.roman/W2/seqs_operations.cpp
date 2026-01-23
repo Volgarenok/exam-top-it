@@ -1,4 +1,5 @@
-#include "seqs_array_operations.hpp"
+#include "seqs_operations.hpp"
+#include <iostream>
 
 void khasnulin::size(std::ostream &out, seq **seqs, size_t size)
 {
