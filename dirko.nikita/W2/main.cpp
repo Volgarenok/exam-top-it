@@ -1,4 +1,3 @@
-#include <execution>
 #include <iostream>
 #include <fstream>
 #include <cstring>
@@ -72,7 +71,7 @@ int main(int argc, char *argv[])
         if (std::cin.eof()) {
           std::cerr << "not enought arguments\n";
           clear(sequense_vec, size);
-          return 7;
+          return 13;
         }
         if (std::cin.fail()) {
           std::cerr << "not a number\n";
