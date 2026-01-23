@@ -10,6 +10,13 @@ int main(int argc, char* argv[])
   std::cin >> countLine;
   while (!std::cin.eof()) {
     std::cout << countLine;
+    int* line = nullptr;
+    try {
+      line = new int[countLine];
+    } catch (...) {
+      std::cerr << "bad allocation memory";
+      return 1;
+    }
     std::cin >> countLine;
   }
 }
