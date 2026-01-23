@@ -159,5 +159,22 @@ int main(int argc, char ** argv)
     returnCode = 3;
     hasError = true;
   }
+  int result = 0;
+  if (!hasError)
+  {
+    if (vasyakin::strEqual(trait, "size"))
+    {
+      result = vasyakin::calcSize(sequences, seqSizes, seqCount);
+    } 
+    else if (vasyakin::strEqual(trait, "negative"))
+    {
+      result = vasyakin::calcNeg(sequences, seqSizes, seqCount);
+    } 
+    else if (vasyakin::strEqual(trait, "positive"))
+    {
+      result = vasyakin::calcPos(sequences, seqSizes, seqCount);
+    }
+    std::cout << result << "\n";
+  }
 }
 
