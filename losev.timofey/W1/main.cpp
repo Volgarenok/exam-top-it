@@ -218,7 +218,7 @@ double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) 
   double median;
   if (totalElements % 2 == 0) {
     median = (static_cast< double >(allElements[totalElements / 2 - 1]) +
-              static_cast< double >(allElements[totalElements / 2])) / 2.0;
+ static_cast< double >(allElements[totalElements / 2])) / 2.0;
   } else {
     median = static_cast< double >(allElements[totalElements / 2]);
   }
