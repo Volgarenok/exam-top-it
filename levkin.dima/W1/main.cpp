@@ -29,36 +29,34 @@ int main(int argc, char* argv[]) {
     int n;
     try
     {
-        
-    while (std::cin >> n) {
-        if (n < 0) {
-            std::cerr << "Ошибка: количество элементов не может быть отрицательным\n";
+        while (std::cin >> n) { 
+            if (n < 0) {
+                std::cerr << "Ошибка: количество элементов не может быть отрицательным\n";
+                return 1;
+            } else if (n == 0) {
+                continue;
+            }
+    
+            if (count >= capacity) {
+                size_t new_capacity = capacity * 2;
+                arrofarr = expand_double_ptr(arrofarr, capacity, new_capacity);
+                lengths = expand_size_t(lengths, capacity, new_capacity);
+                capacity = new_capacity;
+            }
+    
+            size_t* current_arr = new size_t[n];
+            for (int i = 0; i < n; ++i) {
+                if (!(std::cin >> current_arr[i])) break;
+            }
+    
+            arrofarr[count] = current_arr;
+            lengths[count] = n;
+            count++;
+        }
+        if (std::cin.fail())
+        {
             return 1;
-        } else if (n == 0) {
-            continue;
         }
-
-        if (count >= capacity) {
-            size_t new_capacity = capacity * 2;
-            arrofarr = expand_double_ptr(arrofarr, capacity, new_capacity);
-            lengths = expand_size_t(lengths, capacity, new_capacity);
-            capacity = new_capacity;
-        }
-
-        size_t* current_arr = new size_t[n];
-        for (int i = 0; i < n; ++i) {
-            if (!(std::cin >> current_arr[i])) break;
-        }
-
-        arrofarr[count] = current_arr;
-        lengths[count] = n;
-        count++;
-
-        for (int i = 0; i < n; ++i) {
-            std::cout << current_arr[i] << (i == n - 1 ? "" : " ");
-        }
-        std::cout << std::endl;
-    }
     } catch (const std::bad_alloc& e) {
         for (size_t i = 0; i < count; i++) {
             delete[] arrofarr[i];
