@@ -6,6 +6,7 @@ namespace zharov
   void destroy(size_t ** arr, size_t len);
   void extend(size_t *** arr_str, size_t old_size, size_t new_size);
   size_t size(size_t * lens, size_t len);
+  size_t maxln(size_t * lens, size_t len);
 }
 
 int main(int argc, char ** argv)
@@ -80,6 +81,8 @@ int main(int argc, char ** argv)
   }
   if (std::strcmp("size", argv[1]) == 0) {
     std::cout << zharov::size(lens_arrays, start_len) << "\n";
+  } else if (std::strcmp("maxln", argv[1]) == 0) {
+    std::cout << zharov::maxln(lens_arrays, start_len) << "\n";
   } else {
     std::cerr << "<NOT SUPPORT>\n";
     return 5;
@@ -114,4 +117,13 @@ size_t zharov::size(size_t * lens, size_t len)
     count += lens[i];
   }
   return count;
+}
+
+size_t zharov::maxln(size_t * lens, size_t len)
+{
+  size_t max_len = 0;
+  for (size_t i = 0; i < len; ++i) {
+    max_len = std::max(lens[i], max_len);
+  }
+  return max_len;
 }
