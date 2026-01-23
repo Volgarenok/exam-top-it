@@ -28,9 +28,18 @@ void printError(const char* message, ErrorCode code)
   std::cerr << "Error: " << message << std::endl;
   std::exit(code);
 }
+
+const char* validateArguments(int argc, char* argv[])
+{
+  if (argc != 2)
+  {
+    printError("Invalid number of arguments. Usage: ./lab trait", INVALID_ARGS);
+  }
+  return argv[1];
+}
 }
 
 int main()
 {
-
+  
 }
