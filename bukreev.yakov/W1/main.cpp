@@ -62,6 +62,10 @@ int main(int argc, char* argv[])
     break;
   }
 
+  for (size_t i = 0; i < count; i++)
+  {
+    delete[] seqs[i];
+  }
   delete[] seqs;
   delete[] lens;
 }
