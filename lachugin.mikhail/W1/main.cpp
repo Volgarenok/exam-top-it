@@ -10,22 +10,32 @@ bool readSequence(Sequence &sequence)
 {
   std::size_t length = 0;
 
-  if (!(std::cin >> length)) {
+  if (!(std::cin >> length))
+  {
     return false;
   }
 
   sequence.length = length;
   sequence.data = nullptr;
 
-  if (length == 0) {
+  if (length == 0)
+  {
     return true;
   }
 
-  sequence.data = new int[length];
+  try
+  {
+    sequence.data = new int[length];
+  }
+  catch (...)
+  {
+    std::exit(1);
+  }
 
   for (std::size_t index = 0; index < length; ++index)
   {
-    if (!(std::cin >> sequence.data[index])) {
+    if (!(std::cin >> sequence.data[index]))
+    {
       std::exit(6);
     }
   }
@@ -41,17 +51,20 @@ void updateCounters(const Sequence &sequence,
 {
   totalSize += sequence.length;
 
-  if (sequence.length == 0) {
+  if (sequence.length == 0)
+  {
     ++emptyCount;
     return;
   }
 
   for (std::size_t index = 0; index < sequence.length; ++index)
   {
-    if (sequence.data[index] > 0) {
+    if (sequence.data[index] > 0)
+    {
       ++positiveCount;
     }
-    else if (sequence.data[index] < 0) {
+    else if (sequence.data[index] < 0)
+    {
       ++negativeCount;
     }
   }
@@ -59,7 +72,8 @@ void updateCounters(const Sequence &sequence,
 
 int main(int argc, char *argv[])
 {
-  if (argc != 2) {
+  if (argc != 2)
+  {
     std::cerr << "Invalid command line arguments\n";
     return 4;
   }
@@ -71,7 +85,8 @@ int main(int argc, char *argv[])
   const bool isNegative = std::strcmp(trait, "negative") == 0;
   const bool isEmpty = std::strcmp(trait, "empty") == 0;
 
-  if (!isSize && !isPositive && !isNegative && !isEmpty) {
+  if (!isSize && !isPositive && !isNegative && !isEmpty)
+  {
     std::cout << "<NOT SUPPORT>\n";
     return 0;
   }
@@ -88,11 +103,21 @@ int main(int argc, char *argv[])
   {
     Sequence sequence;
 
-    if (!readSequence(sequence)) {
+    if (!readSequence(sequence))
+    {
       break;
     }
 
-    Sequence *newSequences = new Sequence[sequenceCount + 1];
+    Sequence *newSequences = nullptr;
+
+    try
+    {
+      newSequences = new Sequence[sequenceCount + 1];
+    }
+    catch (...)
+    {
+      return 1;
+    }
 
     for (std::size_t index = 0; index < sequenceCount; ++index)
     {
@@ -113,19 +138,28 @@ int main(int argc, char *argv[])
     ++sequenceCount;
   }
 
-  if (isSize) {
+  if (sequenceCount == 0)
+  {
+    return 6;
+  }
+
+  if (isSize)
+  {
     std::cout << totalSize << '\n';
   }
 
-  if (isPositive) {
+  if (isPositive)
+  {
     std::cout << positiveCount << '\n';
   }
 
-  if (isNegative) {
+  if (isNegative)
+  {
     std::cout << negativeCount << '\n';
   }
 
-  if (isEmpty) {
+  if (isEmpty)
+  {
     std::cout << emptyCount << '\n';
   }
 
