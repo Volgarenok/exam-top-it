@@ -107,6 +107,18 @@ void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dat
   if (strcmp(argv, "average") == 0) {
     int sum = dataSum(data, lineSizes, dataSize);
     std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
+    return;
+  }
+  if (strcmp(argv, "all") == 0) {
+    std::cout << "size: " << totalSize(lineSizes, dataSize) << '\n';
+    size_t lineSize = 0;
+    int* line = minseq(data, lineSizes, dataSize, lineSize);
+    std::cout << "minseq: " << lineSize << " elements:";
+    for (size_t i = 0; i < lineSize; i++) {
+      std::cout << " " << line[i];
+    }
+    std::cout << '\n';
+    std::cout << "Average: " << dataSum(data, lineSizes, dataSize) / totalSize(lineSizes, dataSize) << '\n';
   }
 }
 
