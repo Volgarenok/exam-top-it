@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
    return 0;
 }
 
-  int capacity = 8;
+int capacity = 8;
   int seq_count = 0;
 
   int** sequences = new (std::nothrow) int*[capacity];
@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
    return yarmolinskaya::report(2, "Negative sequence length");
   }
 
-  if (seq_count == capacity) {
+if (seq_count == capacity) {
    capacity *= 2;
    int** new_seq = new (std::nothrow) int*[capacity];
    int* new_len  = new (std::nothrow) int[capacity];
@@ -103,9 +103,9 @@ int main(int argc, char* argv[]) {
      free_all(sequences, lengths, seq_count + 1);
      return yarmolinskaya::report(2, "Failed to read sequence element");
     }
-            }
+     }
         } else {
-            sequences[seq_count] = nullptr;
+           sequences[seq_count] = nullptr;
         }
 
         seq_count++;
@@ -119,7 +119,6 @@ int main(int argc, char* argv[]) {
    free_all(sequences, lengths, seq_count);
    return yarmolinskaya::report(6, "Empty input");
   }
-
   int total_size = 0;
   int positive = 0;
   int negative = 0;
@@ -142,3 +141,20 @@ int main(int argc, char* argv[]) {
    free_all(sequences, lengths, seq_count);
    return yarmolinskaya::report(3, "No elements in all sequences");
   }
+
+  if (is_size || is_all) {
+   std::cout << total_size << "\n";
+  }
+  if (is_positive || is_all) {
+   std::cout << positive << "\n";
+  }
+  if (is_negative || is_all) {
+   std::cout << negative << "\n";
+  }
+  if (is_empty || is_all) {
+   std::cout << empty << "\n";
+  }
+
+  free_all(sequences, lengths, seq_count);
+  return 0;
+}
