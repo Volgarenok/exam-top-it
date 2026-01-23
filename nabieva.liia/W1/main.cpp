@@ -147,6 +147,16 @@ namespace nabieva
     }
     return count;
   }
+  double calculateAverage(const Sequences& seqs) {
+    if (seqs.totalElements == 0) return 0.0;
+    long long sum = 0;
+    for (size_t i = 0; i < seqs.count; i++) {
+      for (size_t j = 0; j < seqs.sequences[i].size; j++) {
+        sum += seqs.sequences[i].data[j];
+      }
+    }
+    return static_cast<double>(sum) / seqs.totalElements;
+  }
 }
 
 
