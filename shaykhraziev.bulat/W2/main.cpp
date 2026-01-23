@@ -374,9 +374,9 @@ int shaykhraziev::parse_one_stream(
   bool& saw_any_token
 )
 {
-  long long nll = 0;
+  size_t n = 0;
   while (true) {
-    if (!(in >> nll)) {
+    if (!(in >> n)) {
       if (in.eof()) {
         return 0;
       }
@@ -384,16 +384,6 @@ int shaykhraziev::parse_one_stream(
     }
 
     saw_any_token = true;
-
-    if (nll < 0) {
-      return 2;
-    }
-    if (static_cast<unsigned long long>(nll)
-      > static_cast<unsigned long long>(std::numeric_limits<size_t>::max())) {
-      return 2;
-    }
-
-    size_t n = static_cast<size_t>(nll);
 
     Sequence s;
     s.len = n;
