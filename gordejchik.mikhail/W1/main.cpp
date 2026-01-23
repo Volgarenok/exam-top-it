@@ -21,9 +21,8 @@ namespace gordejchik
       delete[] list.sequences[i].data;
     }
     delete[] list.sequences;
-  }	
-}
-
+  }
+  
   bool addSequence(SequenceList &list, int *data, int size)
   {
     if (list.count >= list.capacity) {
@@ -42,7 +41,26 @@ namespace gordejchik
     list.sequences[list.count].data = data;
     list.sequences[list.count].size = size;
     ++list.count;
+    return 1;
   }
+  
+  int getTotalSize(const SequenceList &list)
+  {
+    int total = 0;
+    for (int i = 0; i < list.count; ++i) {
+      total += list.sequences[i].size;
+    }
+    return total;
+  }
+  void processCharacteristic(const char *trait, const SequenceList &list)
+  {
+    if (std::strcmp(trait, "size") == 0) {
+      std::cout << getTotalSize(list) << "\n";
+    } else {
+      std::cout << "<NOT SUPPORT>\n";
+    }
+  }
+}
 
 int main(int argc, char *argv[]) {
   if (argc != 2) {
