@@ -2,14 +2,28 @@
 #include <cstring>
 #include <cctype>
 #include <cstdlib>
+#include <algorithm>
+#include <cmath>
 
 namespace karpovich
 {
   int readInt(std::istream &input, int &value);
   void printNegative(int *data, int n);
   void printSize(int total);
-  int process(const char *trait, int *data, int total);
+  int process(const char *trait, int *data, int total, int *sizes, int seqs);
   void printPositive(int *data, int n);
+  void printMedian(int *data, int n);
+  void printMaxln(int *sizes, int seqs);
+  void printMaxseq(int *data, int *sizes, int seqs);
+  void printMinln(int *sizes, int seqs);
+  void printMinseq(int *data, int *sizes, int seqs);
+  void printMedianln(int *sizes, int seqs);
+  void printEmpty(int *sizes, int seqs);
+  void printSumNegative(int *data, int n);
+  void printSumPositive(int *data, int n);
+  void printAverage(int *data, int n);
+  void printSigma(int *data, int n);
+  void printDobsov(int *data, int *sizes, int seqs);
 }
 
 int main(int argc, char **argv)
@@ -106,7 +120,7 @@ int main(int argc, char **argv)
     return 3;
   }
 
-  int ok = karpovich::process(trait, data, total);
+  int ok = karpovich::process(trait, data, total, sizes, seqs);
   delete[] sizes;
   delete[] starts;
   delete[] data;
@@ -153,7 +167,7 @@ void karpovich::printPositive(int *data, int n)
   std::cout << cnt << '\n';
 }
 
-int karpovich::process(const char *trait, int *data, int total)
+int karpovich::process(const char *trait, int *data, int total, int *sizes, int seqs)
 {
   if (total == 0) {
     return 0;
@@ -170,10 +184,70 @@ int karpovich::process(const char *trait, int *data, int total)
     printPositive(data, total);
     return 1;
   }
+  if (std::strcmp(trait, "median") == 0) {
+    printMedian(data, total);
+    return 1;
+  }
+  if (std::strcmp(trait, "maxln") == 0) {
+    printMaxln(sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "maxseq") == 0) {
+    printMaxseq(data, sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "minln") == 0) {
+    printMinln(sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "minseq") == 0) {
+    printMinseq(data, sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "medianln") == 0) {
+    printMedianln(sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "empty") == 0) {
+    printEmpty(sizes, seqs);
+    return 1;
+  }
+  if (std::strcmp(trait, "sum-negative") == 0) {
+    printSumNegative(data, total);
+    return 1;
+  }
+  if (std::strcmp(trait, "sum-positive") == 0) {
+    printSumPositive(data, total);
+    return 1;
+  }
+  if (std::strcmp(trait, "average") == 0) {
+    printAverage(data, total);
+    return 1;
+  }
+  if (std::strcmp(trait, "sigma") == 0) {
+    printSigma(data, total);
+    return 1;
+  }
+  if (std::strcmp(trait, "dobsov") == 0) {
+    printDobsov(data, sizes, seqs);
+    return 1;
+  }
   if (std::strcmp(trait, "all") == 0) {
+    printSize(total);
     printNegative(data, total);
     printPositive(data, total);
-    printSize(total);
+    printMedian(data, total);
+    printMaxln(sizes, seqs);
+    printMaxseq(data, sizes, seqs);
+    printMinln(sizes, seqs);
+    printMinseq(data, sizes, seqs);
+    printMedianln(sizes, seqs);
+    printEmpty(sizes, seqs);
+    printSumNegative(data, total);
+    printSumPositive(data, total);
+    printAverage(data, total);
+    printSigma(data, total);
+    printDobsov(data, sizes, seqs);
     return 1;
   }
   return 0;
