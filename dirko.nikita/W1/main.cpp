@@ -74,4 +74,8 @@ int main(int argc, char *argv[])
   } else if (std::strcmp(argv[1], cmds[2]) == 0) {
     std::cout << emptySeq << '\n';
   }
+  for (size_t i = 0; i < size; ++i) {
+    delete[] sequense_vec[i];
+  }
+  delete[] sequense_vec;
 }
