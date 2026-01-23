@@ -157,7 +157,7 @@ namespace karpenko
 
     return sequences;
   }
-  
+
   void freeSequences(Sequence* sequences, long long sequenceCount)
   {
     if (sequences != nullptr)
