@@ -268,16 +268,16 @@ int main(int argc, char** argv)
     return 3;
   }
 
-  if(trait == "size")
+  if(petrov::compare(trait, "size"))
   {
     size_t sizeAnswer = petrov::size(lens, scount);
     std::cout << sizeAnswer << "\n";
   }
-  else if(trait == "maxseq")
+  else if(petrov::compare(trait, "maxseq"))
   {
     petrov::maxseq(seqs, lens, scount);
   }
-  else if(trait == "minseq")
+  else if(petrov::compare(trait, "minseq"))
   {
     petrov::minseq(seqs, lens, scount);
   }
