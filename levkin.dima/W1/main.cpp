@@ -25,8 +25,11 @@ int main(int argc, char* argv[]) {
     
     size_t** arrofarr = new size_t*[capacity];
     size_t* lengths = new size_t[capacity];
-
+    size_t* current_arr = nullptr;
     int n;
+    try
+    {
+        
     while (std::cin >> n) {
         if (n < 0) {
             std::cerr << "Ошибка: количество элементов не может быть отрицательным\n";
@@ -56,7 +59,14 @@ int main(int argc, char* argv[]) {
         }
         std::cout << std::endl;
     }
-
+    } catch (const std::bad_alloc& e) {
+        for (size_t i = 0; i < count; i++) {
+            delete[] arrofarr[i];
+        }
+        delete[] arrofarr;
+        delete[] lengths;
+        delete[] current_arr
+    }
     for (size_t i = 0; i < count; i++) {
         delete[] arrofarr[i];
     }
