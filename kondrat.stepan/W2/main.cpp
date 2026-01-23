@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 
 namespace kondrat
 {
@@ -86,6 +87,33 @@ namespace kondrat
     *input_count = static_cast< size_t >(argc - 3);
 
     return 0;
+  }
+
+  bool open_output(std::ofstream & fout, const char * name)
+  {
+    fout.open(name);
+    if (!fout)
+    {
+      std::cerr << "Cannot open output file\n";
+      return false;
+    }
+    return true;
+  }
+
+  void write_sequence_line(std::ofstream & fout, const int * seq, size_t len)
+  {
+    if (len == 0)
+    {
+      fout << "\n";
+      return;
+    }
+
+    fout << seq[0];
+    for (size_t i = 1; i < len; ++i)
+    {
+      fout << ' ' << seq[i];
+    }
+    fout << "\n";
   }
 }
 
