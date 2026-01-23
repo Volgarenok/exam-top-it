@@ -242,4 +242,4 @@ void checkOnlyEmpty(const SequencesData& data)
   }
 }
 
-} // namespace samarin
+}
