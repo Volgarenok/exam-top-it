@@ -34,6 +34,10 @@ int main(int argc, char *argv[])
         std::cerr << "not enought arguments\n";
         return 7;
       }
+      if (std::cin.fail()) {
+        std::cerr << "not a number\n";
+        return 2;
+      }
     }
   }
 }
