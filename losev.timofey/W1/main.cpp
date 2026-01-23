@@ -168,7 +168,11 @@ bool losev::readSequence(int**& seqData, size_t*& seqSizes, size_t& seqCount, si
   return true;
 }
 size_t losev::calculateSize(const size_t* seqSizes, size_t seqCount) {
-  return 0;
+  size_t total = 0;
+  for (size_t i = 0; i < seqCount; ++i) {
+    total += seqSizes[i];
+  }
+  return total;
 }
 size_t losev::calculateMaxLen(const size_t* seqSizes, size_t seqCount) {
   return 0;
