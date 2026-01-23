@@ -60,7 +60,6 @@ void hvostov::resizeArr(int *** arr, size_t & size, size_t new_size)
 {
   int ** new_arr = new int*[new_size];
   size_t copy_size = size < new_size ? size : new_size;
-  
   for (size_t i = 0; i < copy_size; i++) {
     int * copy = nullptr;
     try {
@@ -74,11 +73,9 @@ void hvostov::resizeArr(int *** arr, size_t & size, size_t new_size)
     }
     new_arr[i] = copy;
   }
-  
   for (size_t i = copy_size; i < new_size; i++) {
     new_arr[i] = nullptr;
   }
-  
   hvostov::deleteArr(*arr, size);
   size = new_size;
   *arr = new_arr;
@@ -189,16 +186,13 @@ int main(int argc, char ** argv)
         return 7;
       }
     }
-    
     if (!std::cin) {
       std::cerr << "Not correct number!\n";
       delete[] arr;
       hvostov::deleteArr(arrays, arrays_size);
       return 2;
     }
-    
     arrays[index++] = arr;
-    
     if (index == arrays_size) {
       try {
         hvostov::extendArr(&arrays, arrays_size);
@@ -238,6 +232,5 @@ int main(int argc, char ** argv)
     std::cout << "NOT SUPPORT\n";
   }
   hvostov::deleteArr(arrays, arrays_size);
-  
   return 0;
 }
