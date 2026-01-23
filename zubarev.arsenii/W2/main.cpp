@@ -176,20 +176,25 @@ int main(int argc, char* argv[])
     out << "\n";
   }
 
-
-
   if (!supported) {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
+  } else {
 
-  }
-  if (strcmp(trait, "size") == 0) {
-    std::cout << zubarev::calcSize(sequences, seqCount) << "\n";
-  } else if (strcmp(trait, "positive") == 0) {
-    std::cout << zubarev::countPositive(sequences, seqCount) << "\n";
-  } else if (strcmp(trait, "maxln") == 0) {
-    std::cout << zubarev::calcMaxLen(sequences, seqCount) << "\n";
-  } else if (strcmp(trait, "empty") == 0) {
-    std::cout << zubarev::countEmpty(sequences, seqCount) << "\n";
+    if (strcmp(trait, "size") == 0) {
+      std::cout << zubarev::calcSize(sequences, seqCount) << "\n";
+    }
+
+    else if (strcmp(trait, "positive") == 0) {
+      std::cout << zubarev::countPositive(sequences, seqCount) << "\n";
+    }
+
+    else if (strcmp(trait, "maxln") == 0) {
+      std::cout << zubarev::calcMaxLen(sequences, seqCount) << "\n";
+    }
+
+    else if (strcmp(trait, "empty") == 0) {
+      std::cout << zubarev::countEmpty(sequences, seqCount) << "\n";
+    }
   }
 
   zubarev::freeSequences(sequences, seqCount);
