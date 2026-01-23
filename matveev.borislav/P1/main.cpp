@@ -1,5 +1,15 @@
 #include <iostream>
+
 int main()
 {
-  std::cout << "im a lox\n";
+  long long x = 0;
+  std::size_t count = 0, res = 0;
+
+  while (std::cin >> x)
+  {
+    ++count;
+    res+=x;
+  }
+
+  std::cout << count << "\n" << res << "\n";
 }
