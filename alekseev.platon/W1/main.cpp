@@ -1,5 +1,6 @@
 #include <iostream>
 #include <limits>
+#include <new>
 #include <string>
 #include <vector>
 
@@ -28,109 +29,196 @@ struct Sequence
 };
 
 constexpr int kExitOk = 0;
+constexpr int kExitNoMemory = 1;
 constexpr int kExitParseError = 2;
 constexpr int kExitNoElements = 3;
 constexpr int kExitBadArgs = 4;
+constexpr int kExitUnknownTrait = 5;
 constexpr int kExitEmptyInput = 6;
 constexpr int kExitPrematureEof = 7;
 
 Trait parseTrait(const std::string& trait);
+bool isKnownTrait(const std::string& trait);
 ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token);
 
 }
 
 int main(int argc, char* argv[])
 {
-  if (argc != 2)
+  try
   {
-    std::cerr << "Expected exactly one command line argument: trait" << std::endl;
-    return kExitBadArgs;
-  }
+    if (argc != 2)
+    {
+      std::cerr << "Expected exactly one command line argument: trait" << std::endl;
+      return kExitBadArgs;
+    }
 
-  const std::string trait_str = argv[1];
-  const Trait trait = parseTrait(trait_str);
+    const std::string trait_str = argv[1];
 
-  if (trait == Trait::kNotSupported)
-  {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    return kExitOk;
-  }
+    if (!isKnownTrait(trait_str))
+    {
+      std::cerr << "Unknown trait" << std::endl;
+      return kExitUnknownTrait;
+    }
+
+    const Trait trait = parseTrait(trait_str);
+
+    if (trait == Trait::kNotSupported)
+    {
+      std::cout << "<NOT SUPPORT>" << std::endl;
+      return kExitOk;
+    }
 
     bool saw_any_token = false;
-  bool saw_any_element = false;
-  std::size_t total = 0;
+    bool saw_any_element = false;
+    std::size_t total = 0;
 
-  while (true)
-  {
-    Sequence sequence;
-    const ReadStatus status = readSequence(std::cin, sequence, saw_any_token);
+    while (true)
+    {
+      Sequence sequence;
+      const ReadStatus status = readSequence(std::cin, sequence, saw_any_token);
 
-    if (status == ReadStatus::kEofBeforeSequence)
-    {
-      break;
-    }
-
-    if (status == ReadStatus::kParseError)
-    {
-      std::cerr << "Failed to parse input number" << std::endl;
-      return kExitParseError;
-    }
-
-    if (status == ReadStatus::kPrematureEof)
-    {
-      std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
-      return kExitPrematureEof;
-    }
-
-    if (!sequence.items.empty())
-    {
-      saw_any_element = true;
-    }
-
-    if (trait == Trait::kSize)
-    {
-      total += sequence.items.size();
-    }
-    else
-    {
-      for (const int value : sequence.items)
+      if (status == ReadStatus::kEofBeforeSequence)
       {
-        if (trait == Trait::kPositive)
+        break;
+      }
+
+      if (status == ReadStatus::kParseError)
+      {
+        std::cerr << "Failed to parse input number" << std::endl;
+        return kExitParseError;
+      }
+
+      if (status == ReadStatus::kPrematureEof)
+      {
+        std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
+        return kExitPrematureEof;
+      }
+
+      if (!sequence.items.empty())
+      {
+        saw_any_element = true;
+      }
+
+      if (trait == Trait::kSize)
+      {
+        total += sequence.items.size();
+      }
+      else
+      {
+        for (const int value : sequence.items)
         {
-          if (value > 0)
+          if (trait == Trait::kPositive)
           {
-            ++total;
+            if (value > 0)
+            {
+              ++total;
+            }
           }
-        }
-        else
-        {
-          if (value < 0)
+          else
           {
-            ++total;
+            if (value < 0)
+            {
+              ++total;
+            }
           }
         }
       }
     }
-  }
 
-  if (!saw_any_token)
+    if (!saw_any_token)
+    {
+      std::cerr << "Input is empty" << std::endl;
+      return kExitEmptyInput;
+    }
+
+    if (!saw_any_element)
+    {
+      std::cerr << "No elements provided" << std::endl;
+      return kExitNoElements;
+    }
+
+    std::cout << total << std::endl;
+    return kExitOk;
+  }
+  catch (const std::bad_alloc&)
   {
-    std::cerr << "Input is empty" << std::endl;
-    return kExitEmptyInput;
+    std::cerr << "Failed to allocate memory" << std::endl;
+    return kExitNoMemory;
   }
-
-  if (!saw_any_element)
-  {
-    std::cerr << "No elements provided" << std::endl;
-    return kExitNoElements;
-  }
-
-  std::cout << total << std::endl;
-  return kExitOk;
 }
 
 namespace
 {
+
+bool isKnownTrait(const std::string& trait)
+{
+  if (trait == "size")
+  {
+    return true;
+  }
+  if (trait == "median")
+  {
+    return true;
+  }
+  if (trait == "maxln")
+  {
+    return true;
+  }
+  if (trait == "maxseq")
+  {
+    return true;
+  }
+  if (trait == "minln")
+  {
+    return true;
+  }
+  if (trait == "minseq")
+  {
+    return true;
+  }
+  if (trait == "negative")
+  {
+    return true;
+  }
+  if (trait == "positive")
+  {
+    return true;
+  }
+  if (trait == "medianln")
+  {
+    return true;
+  }
+  if (trait == "empty")
+  {
+    return true;
+  }
+  if (trait == "sum-negative")
+  {
+    return true;
+  }
+  if (trait == "sum-positive")
+  {
+    return true;
+  }
+  if (trait == "average")
+  {
+    return true;
+  }
+  if (trait == "sigma")
+  {
+    return true;
+  }
+  if (trait == "dobsov")
+  {
+    return true;
+  }
+  if (trait == "all")
+  {
+    return true;
+  }
+  return false;
+}
 
 Trait parseTrait(const std::string& trait)
 {
