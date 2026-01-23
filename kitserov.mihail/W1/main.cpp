@@ -96,9 +96,9 @@ void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dat
   if (strcmp(argv, "minseq") == 0) {
     size_t lineSize = 0;
     int* line = minseq(data, lineSizes, dataSize, lineSize);
-    std::cout << "minseq: " << lineSize << "elements:";
+    std::cout << "minseq: " << lineSize << " elements:";
     for (size_t i = 0; i < lineSize; i++) {
-      std::cout << " " << line[lineSize];
+      std::cout << " " << line[i];
     }
     std::cout << '\n';
   }
@@ -115,6 +115,10 @@ size_t kitserov::totalSize(size_t* lineSizes, size_t dataSize)
 
 int* kitserov::minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& lineSize)
 {
+  if (dataSize == 0) {
+    lineSize = 0;
+    return nullptr;
+  }
   size_t index = 0;
   size_t min = lineSizes[0];
   lineSize = 0;
