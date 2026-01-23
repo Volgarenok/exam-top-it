@@ -69,7 +69,18 @@ namespace smirnova
         return false;
       }
 
-      std::memcpy(
+      std::for (int i = 0; i < col->count; ++i)
+{
+  // Ручное копирование каждого элемента
+  if (col->sequences[i].size > 0)
+  {
+    newSeqs[i].data = new int[col->sequences[i].size];
+    for (int j = 0; j < col->sequences[i].size; ++j)
+    {
+      newSeqs[i].data[j] = col->sequences[i].data[j];
+    }
+  }
+}(
         newData,
         seq->data,
         seq->size * sizeof(int));
@@ -104,7 +115,18 @@ namespace smirnova
         return false;
       }
 
-      std::memcpy(
+      std::for (int i = 0; i < col->count; ++i)
+{
+  // Ручное копирование каждого элемента
+  if (col->sequences[i].size > 0)
+  {
+    newSeqs[i].data = new int[col->sequences[i].size];
+    for (int j = 0; j < col->sequences[i].size; ++j)
+    {
+      newSeqs[i].data[j] = col->sequences[i].data[j];
+    }
+  }
+}(
         newSeqs,
         col->sequences,
         col->count * sizeof(Sequence));
@@ -120,7 +142,18 @@ namespace smirnova
       return false;
     }
 
-    std::memcpy(
+    std::for (int i = 0; i < col->count; ++i)
+{
+  // Ручное копирование каждого элемента
+  if (col->sequences[i].size > 0)
+  {
+    newSeqs[i].data = new int[col->sequences[i].size];
+    for (int j = 0; j < col->sequences[i].size; ++j)
+    {
+      newSeqs[i].data[j] = col->sequences[i].data[j];
+    }
+  }
+}(
       col->sequences[col->count].data,
       seq->data,
       seq->size * sizeof(int));
@@ -239,8 +272,8 @@ namespace smirnova
     while (std::cin >> buffer)
     {
       inputEmpty = false;
-
-      if (!safeStrtol(buffer, seqSize))
+      int value;
+      if (!safeStrtol(buffer, value))
       {
         std::cerr << "Invalid number format" << std::endl;
         return 2;
