@@ -1,3 +1,4 @@
+#include <execution>
 #include <iostream>
 #include <fstream>
 #include <cstring>
@@ -21,6 +22,7 @@ void clear(int **sequense_vec, size_t size)
 }
 int main(int argc, char *argv[])
 {
+  size_t lens[10000]{};
   if (argc < 4) {
     std::cerr << "";
     return 4;
@@ -33,51 +35,68 @@ int main(int argc, char *argv[])
   size_t maxLen = 0;
   constexpr size_t cmdsSize = 3;
   const char *cmds[cmdsSize]{"size", "maxln", "empty"};
-  if (find(cmds, cmds + cmdsSize, argv[1]) == cmds + cmdsSize) {
-    std::cerr << "<NOT SUPPORT>\n";
-    return 5;
-  }
   int **sequense_vec = nullptr;
   size_t size = 0;
   size_t totalSize = 0;
   size_t len = 0;
-  while (std::cin >> len) {
-    if (len == 0) {
-      ++emptySeq;
-      continue;
-    }
-    int **tmp_vec = nullptr;
-    try {
-      tmp_vec = new int *[size + 1]();
-      for (size_t i = 0; i < size; ++i) {
-        tmp_vec[i] = sequense_vec[i];
-      }
-      int *tmp = new int[len]();
-      tmp_vec[size] = tmp;
-      ++size;
-      delete[] sequense_vec;
-      sequense_vec = tmp_vec;
-    } catch (...) {
-      std::cerr << "bad alloc\n";
-      clear(tmp_vec, size + 1);
+  for (size_t j = 0; j < argc - 2; ++j) {
+    std::ifstream in(argv[j + 1]);
+    if (!in.is_open()) {
       clear(sequense_vec, size);
-      return 1;
+      return 11;
     }
-    for (size_t i = 0; i < len; ++i) {
-      std::cin >> sequense_vec[size - 1][i];
-      if (std::cin.eof()) {
-        std::cerr << "not enought arguments\n";
-        clear(sequense_vec, size);
-        return 7;
+    while (std::cin >> len) {
+      if (len == 0) {
+        ++emptySeq;
+        continue;
       }
-      if (std::cin.fail()) {
-        std::cerr << "not a number\n";
+      int **tmp_vec = nullptr;
+      try {
+        tmp_vec = new int *[size + 1]();
+        for (size_t i = 0; i < size; ++i) {
+          tmp_vec[i] = sequense_vec[i];
+        }
+        int *tmp = new int[len]();
+        tmp_vec[size] = tmp;
+        ++size;
+        delete[] sequense_vec;
+        sequense_vec = tmp_vec;
+      } catch (...) {
+        std::cerr << "bad alloc\n";
+        clear(tmp_vec, size + 1);
         clear(sequense_vec, size);
-        return 2;
+        return 1;
+      }
+      for (size_t i = 0; i < len; ++i) {
+        std::cin >> sequense_vec[size - 1][i];
+        if (std::cin.eof()) {
+          std::cerr << "not enought arguments\n";
+          clear(sequense_vec, size);
+          return 7;
+        }
+        if (std::cin.fail()) {
+          std::cerr << "not a number\n";
+          clear(sequense_vec, size);
+          return 2;
+        }
+      }
+      totalSize += len;
+      lens[size - 1] = len;
+      maxLen = std::max(maxLen, len);
+    }
+  }
+  for (size_t i = 0; i < size; ++i) {
+    for (size_t j = 0; j < lens[i]; ++j) {
+      out << sequense_vec[i][j];
+      if (j != lens[i] - 1) {
+        out << ' ';
       }
     }
-    totalSize += len;
-    maxLen = std::max(maxLen, len);
+    out << '\n';
+  }
+  if (find(cmds, cmds + cmdsSize, argv[1]) == cmds + cmdsSize) {
+    std::cerr << "<NOT SUPPORT>\n";
+    return 5;
   }
   if (emptySeq == 0) {
     std::cerr << "empty input";
