@@ -144,6 +144,11 @@ static int readAll(Store &st)
   return 0;
 }
 
+static long long traitSize(const Store &st)
+{
+  return static_cast< long long >(st.totalElements);
+}
+
 int main(int argc, char **argv)
 {
   if (argc != 2)
@@ -169,7 +174,10 @@ int main(int argc, char **argv)
     return rc;
   }
 
-  std::cout << "<NOT SUPPORT>\n";
-  initStore(st);
+  if (trait == "size")
+  {
+    std::cout << traitSize(st) << "\n";
+  }
+  freeStore(st);
   return 0;
 }
