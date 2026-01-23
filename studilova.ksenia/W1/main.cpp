@@ -82,7 +82,7 @@ int main(int argc, char* argv[])
 
   if (!isSize && !isMinln && !isMaxln)
   {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
 
