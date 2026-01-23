@@ -2,10 +2,11 @@
 
 namespace rizatdinov
 {
-  int setSize(size_t & size);
   int * extend(int * array, size_t k, size_t d);
   size_t * extend(size_t * array, size_t k, size_t d);
-  int initial(int * array, size_t size);
+  int initial(int * array, size_t k, size_t d);
+  bool comparison(char * str1, char * str2);
+  size_t getSize(size_t * arraySize, size_t len_arraySize);
 }
 
 int main(int argc, char ** argv)
@@ -22,15 +23,18 @@ int main(int argc, char ** argv)
   try {
     arraySize = new size_t[1]{0};
     while (!std::cin.eof()) {
-      what = rizatdinov::setSize(size);
-      if (what != 0) {
-        break;
+      std::cin >> size;
+      if (std::cin.fail() && !std::cin.eof()) {
+        what = 2;
+      } else if (std::cin.eof() && len_arraySize == 1) {
+        what = 6;
       }
+      size_t len_array = rizatdinov::getSize(arraySize, len_arraySize);
       arraySize = rizatdinov::extend(arraySize, len_arraySize, len_arraySize + 1);
       arraySize[len_arraySize] = size;
       ++len_arraySize;
-      array = rizatdinov::extend(array, arraySize[len_arraySize - 1], arraySize[len_arraySize]);
-      what = rizatdinov::initial(array, arraySize[len_arraySize]);
+      array = rizatdinov::extend(array, len_array, len_array + arraySize[len_arraySize]);
+      what = rizatdinov::initial(array, arraySize[len_arraySize - 1] , arraySize[len_arraySize]);
       if (what != 0) {
         break;
       }
@@ -48,22 +52,12 @@ int main(int argc, char ** argv)
     return what;
   }
 
-  delete[] array;
-  return 0;
-}
-
-int rizatdinov::setSize(size_t & size)
-{
-  size_t result = 0;
-  std::cin >> result;
-  if (std::cin.fail() && !std::cin.eof()) {
-    std::cout << 2 << '\n';
-    return 2;
-  } else if (std::cin.eof()) {
-    std::cout << 6 << '\n';
-    return 6;
+  if (rizatdinov::comparison(argv[0], "size")) {
+    rizatdinov::getSize(arraySize, len_arraySize);
   }
-  size = result;
+  
+  delete[] arraySize;
+  delete[] array;
   return 0;
 }
 
@@ -87,10 +81,10 @@ size_t * rizatdinov::extend(size_t * array, size_t k, size_t d)
   return new_array;
 }
 
-int rizatdinov::initial(int * array, size_t size)
+int rizatdinov::initial(int * array, size_t k, size_t d)
 {
-  size_t i = 0;
-  for (; i < size && !std::cin.eof(); ++i) {
+  size_t i = k;
+  for (; i < d && !std::cin.eof(); ++i) {
     if (std::cin.fail()) {
       return 2;
     }
@@ -98,8 +92,29 @@ int rizatdinov::initial(int * array, size_t size)
   }
   if (i == 1) {
     return 3;
-  } else if (i < size) {
+  } else if (i < d) {
+    std::cout << i << ' ' << k << ' ' << d << '\n';
     return 7;
   }
   return 0;
+}
+
+bool rizatdinov::comparison(char * str1, char * str2)
+{
+  bool result = 1;
+  size_t i = 0;
+  for (; str1[i] != '\0' || str2[i] != '\0'; ++i) {
+    result = str1[i] == str2[i];
+  }
+  result = str1[i] == str2[i];
+  return result;
+}
+
+size_t rizatdinov::getSize(size_t * arraySize, size_t len_arraySize)
+{
+  size_t result = 0;
+  for (size_t i = 0; i < len_arraySize; ++i) {
+    result += arraySize[i];
+  }
+  return result;
 }
