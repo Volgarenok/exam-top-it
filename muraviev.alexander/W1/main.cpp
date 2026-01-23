@@ -77,9 +77,20 @@ int main(int argc, char* argv[]) {
     delete[] stack;
   }
 
-  std::cout << totalSize << std::endl;
-  std::cout << negativeCount << std::endl;
-  std::cout << positiveCount << std::endl;
+  if (totalSize == 0) {
+    std::cerr << "No elements found";
+    return 3;
+  }
+
+  if (strcmp(arg, "size") == 0) {
+    std::cout << totalSize << '\n';
+  }
+  if (strcmp(arg, "negative") == 0) {
+    std::cout << negativeCount << '\n';
+  }
+  if (strcmp(arg, "positive") == 0) {
+    std::cout << positiveCount << '\n';
+  }
 
   return 0;
 }
