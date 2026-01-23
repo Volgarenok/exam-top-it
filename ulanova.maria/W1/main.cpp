@@ -27,6 +27,47 @@ namespace ulanova
     }
     return true;
   }
+  bool readSize(std::istream& input, size_t& size, bool& emptyNum)
+  {
+    int num;
+    if (!(input >> num))
+    {
+      return false;
+    }
+
+    if (num < 0)
+    {
+      std::cerr << "Error: Negative тгь size\n";
+      return false;
+    }
+
+    size = static_cast<size_t>(num);
+    emptyNum = (size == 0);
+    return true;
+  }
+   int* readSequence(std::istream& input, size_t size)
+  {
+    if (size == 0)
+    {
+      return nullptr;
+    }
+
+    int* num = new (std::nothrow) int[size];
+    if (!num)
+    {
+      return nullptr;
+    }
+
+    for (size_t i = 0; i < size; ++i)
+    {
+      if (!(input >> num[i]))
+      {
+        delete[] num;
+        return nullptr;
+      }
+    }
+    return num;
+  }
   int run(int argc, char* argv[])
   {
     if (!checkArguments(argc,argv))
