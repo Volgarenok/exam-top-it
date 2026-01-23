@@ -76,8 +76,13 @@ int main(int argc, char ** argv)
   const bool is_positive = vasyakin::strEqual(trait, "positive");
   if (!is_size && !is_negative && !is_positive)
   {
-    std::cerr << "NOT SUPPORT\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
+  }
+  if (std::cin.eof())
+  {
+    std::cerr << "Input is empty\n";
+    return 6;
   }
   int ** sequences = nullptr;
   int * seqSizes = nullptr;
@@ -124,7 +129,17 @@ int main(int argc, char ** argv)
       seqSizes = newSeqSizes;
       capacity = newCapacity;
     }
-    sequences[seqCount] = new int[count];
+    try
+    {
+      sequences[seqCount] = new int[count];
+    }
+    catch (const std::bad_alloc&)
+    {
+      std::cerr << "Memory allocation failed\n";
+      hasError = true;
+      returnCode = 1;
+      break;
+    }
     seqSizes[seqCount] = count;
     if (count > 0)
     {
@@ -144,12 +159,20 @@ int main(int argc, char ** argv)
     }
     if (seqError)
     {
+      delete[] sequences[seqCount];
       break;
     }
     seqCount++;
   }
+  
+  if (!hasError && std::cin.eof() && count > 0) 
+  {
+    std::cerr << "Incomplete sequence at EOF\n";
+    hasError = true;
+    returnCode = 7;
+  }
 
-  if (!hasError && !std::cin.eof())
+  else if (!hasError && !std::cin.eof() && std::cin.fail()) 
   {
     std::cerr << "Input error\n";
     hasError = true;
@@ -181,18 +204,12 @@ int main(int argc, char ** argv)
   }
   if (sequences)
   {
-    for (int i = 0; i < seqCount; ++i)
+    for (int i = 0; i < seqCount; ++i) 
     {
-      if (sequences[i])
-      {
-        delete[] sequences[i];
-      }
+      delete[] sequences[i];
     }
     delete[] sequences;
   }
-  if (seqSizes)
-  {
-    delete[] seqSizes;
-  }
+  delete[] seqSizes;
   return returnCode;
 }
