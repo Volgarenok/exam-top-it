@@ -88,7 +88,7 @@ int main (int argc, char **argv)
   bool readSuccess = true;
   while (readSuccess) {
     readSuccess = losev::readSequence(seqData, seqSizes, seqCount, capacity);
-    
+
     if (readSuccess && seqCount > 0 && seqSizes[seqCount - 1] > 0) {
       anyElements = true;
     }
@@ -217,7 +217,7 @@ double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) 
   }
   double median;
   if (totalElements % 2 == 0) {
-    median = (static_cast< double >(allElements[totalElements / 2 - 1]) + 
+    median = (static_cast< double >(allElements[totalElements / 2 - 1]) +
               static_cast< double >(allElements[totalElements / 2])) / 2.0;
   } else {
     median = static_cast< double >(allElements[totalElements / 2]);
