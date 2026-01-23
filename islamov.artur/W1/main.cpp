@@ -10,19 +10,26 @@ int main(int argc, char* argv[]) {
   std::string arg = argv[1];
   if (arg != "size") {
     std::cout << "<NOT SUPPORT>" << std::endl;
-    return 0;
+    std::cerr << "Error: unknown trait" << std::endl;
+    return 5;
   }
   std::vector<std::vector<long>> seqs;
   long total = 0;
-  while (std::cin) {
+  bool has_input = false;
+  while (true) {
     long n = 0;
     if (not (std::cin >> n)) {
+      if (std::cin.eof() && !has_input) {
+        std::cerr << "Error: empty input" << std::endl;
+        return 6;
+      }
       if (std::cin.eof()) {
         break;
       }
       std::cerr << "Error: failed to parse number" << std::endl;
       return 2;
     }
+    has_input = true;
     if (n < 0) {
       std::cerr << "Error: failed to parse number" << std::endl;
       return 2;
@@ -58,10 +65,9 @@ int main(int argc, char* argv[]) {
       std::cerr << "Error: memory allocation failed" << std::endl;
       return 1;
     }
-  }
-  if (seqs.empty()) {
-    std::cerr << "Error: empty input" << std::endl;
-    return 6;
+    if (std::cin.eof()) {
+      break;
+    }
   }
   if (total == 0) {
     std::cerr << "Error: no elements found" << std::endl;
