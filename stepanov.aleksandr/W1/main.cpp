@@ -78,7 +78,7 @@ int main(int argc, char* argv[])
       }
     }
     if (!found) {
-      std::cout << "<NOT SUPPORT>\n";
+      std::cerr << "<NOT SUPPORT>\n";
       exitCode = 5;
     }
   }
