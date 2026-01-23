@@ -26,6 +26,67 @@ int main(int argc, char ** argv)
   int * seqSizes = nullptr;
   size_t seqCount = 0, capacity = 0, returnCode = 0;
   bool hasError = false, hasElements = false;
+
+  int count = 0;
+  while (std::cin >> count)
+  {
+    if (count < 0)
+    {
+      std::cerr << "Invalid sequence size\n";
+      hasError = true;
+      returnCode = 2;
+      break;
+    }
+
+    if (seqCount >= capacity)
+    {
+      int newCapacity = (capacity == 0) ? 4 : capacity * 2;
+      int** newSequences = new int*[newCapacity];
+      for (int i = 0; i < seqCount; ++i)
+      {
+        newSequences[i] = sequences[i];
+      }
+      if (sequences)
+      {
+        delete[] sequences;
+      }
+      sequences = newSequences;
+      int* newSeqSizes = new int[newCapacity];
+      for (int i = 0; i < seqCount; ++i)
+      {
+        newSeqSizes[i] = seqSizes[i];
+      }
+      if (seqSizes)
+      {
+        delete[] seqSizes;
+      }
+      seqSizes = newSeqSizes;
+      capacity = newCapacity;
+    }
+    sequences[seqCount] = new int[count];
+    seqSizes[seqCount] = count;
+    if (count > 0)
+    {
+      hasElements = true;
+    }
+    bool seqError = false;
+    for (int i = 0; i < count; ++i)
+    {
+      if (!(std::cin >> sequences[seqCount][i]))
+      {
+        std::cerr << "Failed to read element\n";
+        hasError = true;
+        seqError = true;
+        returnCode = 2;
+        break;
+      }
+    }
+    if (seqError)
+    {
+      break;
+    }
+    seqCount++;
+  }
 }
 
 bool sedov::strEqual(const char * a, const char * b)
