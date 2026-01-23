@@ -225,4 +225,3 @@ double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) 
   delete[] allElements;
   return median;
 }
-
