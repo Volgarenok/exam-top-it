@@ -6,27 +6,44 @@ namespace permyakov
   int * inArr(std::istream & in, const size_t size);
   int ** addArr(int ** arrs, size_t & size, int * arr);
   void rmArrs(int ** arrs, const size_t size);
+  bool isEq(char * str1, char * str2, size_t size);
 }
 
 int main(int argc, char ** argv)
 {
   namespace per = permyakov;
-  if (argc != 1) {
+  if (argc != 2) {
+    std::cerr << "Arg must be one";
     return 4;
   }
-  char * treat = argv[0];
-  std::cout << treat;
+  char * treat = argv[1];
   size_t size = 0;
   int ** arrs = nullptr;
   try {
     arrs = per::inArrs(std::cin, size);
   } catch (std::bad_alloc()){
+    std::cerr << "Failure then allocate memory";
     return 1;
   } catch (...) {
-    return 2;
+    if (!std::cin.eof()) {
+      std::cerr << "Input must be number";
+      return 2;
+    }
+    std::cerr << "Input cant be empty";
+    return 3;
   }
-  delete[] arrs;
-  return 0;
+  if (per::isEq(treat, "size", 4)) {
+    int ans = 0;
+    for(size_t i = 0; i < size; ++i){
+      ans += arrs[i][0];
+    }
+    std::cout << ans;
+  } else {
+    std::cerr << "Treat not exection";
+    per::rmArrs(arrs, size);
+    return 5;
+  }
+  per::rmArrs(arrs, size);
 }
 
 int ** permyakov::inArrs(std::istream & in, size_t & size)
@@ -79,7 +96,7 @@ int ** permyakov::addArr(int ** arrs, size_t & size, int * arr)
   return narrs;
 }
 
-void rmArrs (int ** arrs, const size_t size)
+void permyakov::rmArrs (int ** arrs, const size_t size)
 {
   for(size_t i = 0; i < size; ++i) {
     delete arrs[i];
@@ -87,3 +104,18 @@ void rmArrs (int ** arrs, const size_t size)
   delete[] arrs;
 }
 
+bool per::isEq(char * str1, char * str2, size_t size2)
+{
+  for(size_t i = 0; i < size2; ++i) {
+    if (str1[i] == '/0') {
+      return false;
+    }
+    if (str1[i] != str[2]) {
+      return false;
+    }
+  }
+  if(str1[size2] != '/0'){
+    return false;
+  }
+  return true;
+}
