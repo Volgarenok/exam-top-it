@@ -25,6 +25,24 @@ static void initStore(Store &st)
   st.totalElements = 0;
 }
 
+static int growStoreIfNeeded(Store &st)
+{
+  if (st.count < st.capacity)
+  {
+    return 0;
+  }
+  std::size_t newCap = (st.capacity == 0) ? 4 : st.capacity * 2;
+  Sequence *newArr = new Sequence[newCap];
+  for (std::size_t i = 0; i < st.count; ++i)
+  {
+    newArr[i] = st.seqs[i];
+  }
+  delete[] st.seqs;
+  st.seqs = newArr;
+  st.capacity = newCap;
+  return 0;
+}
+
 static void freeStore(Store &st)
 {
   if (st.seqs)
@@ -40,10 +58,7 @@ static void freeStore(Store &st)
 
 static bool isTraitInAllowedList(const std::string &t)
 {
-  return t == "size" || t == "median" || t == "maxln" || t == "maxseq" || t == "minln" ||
-         t == "minseq" || t == "negative" || t == "positive" || t == "medianln" || t == "empty" ||
-         t == "sum-negative" || t == "sum-positive" || t == "average" || t == "sigma" ||
-         t == "dobsov" || t == "all";
+  return t == "size" || t == "maxln" || t == "negative";
 }
 int main(int argc, char **argv)
 {
