@@ -73,22 +73,68 @@ namespace petrenko
     return true;
   }
 
-  int size(const SequenceData* data);
-  int median();
-  int maxln();
-  int maxseq;
-  int minln();
-  int minseq();
-  int negative();
-  int positive();
-  int medianln();
-  int empty();
-  int sum-negative();
-  int sum-positive();
-  int average();
-  int sigma();
-  int dobsov();
-  int all();
+  void size(const SequenceData* data)
+  {
+    std::cout << data->totalElements << '\n';
+  }
+  void median(const SequenceData* data)
+  {
+    if (data->totalElements == 0)
+    {
+      std::cout << "0" << '\n';
+    }
+    else
+    {
+      int* sorted = new int[data->totalElements];
+      for (int i = 0; i < data->totalElements; i++)
+      {
+        sorted[i] = data->allElements[i];
+      }
+      // Сортиркем
+      double median;
+      if (data->totalElements % 2 == 1)
+      {
+        median = sorted[data->totalElements / 2];
+      }
+      else
+      {
+        median = (sorted[data->totalElements / 2 - 1] + sorted[data->totalElements / 2]) / 2.0;
+      }
+      std::cout << median << '\n';
+      delete[] sorted;
+    }
+  }
+  void maxln();
+  void maxseq();
+  void minln();
+  void minseq();
+  void negative();
+  void positive();
+  void medianln();
+  void empty();
+  void sum-negative();
+  void sum-positive();
+  void average();
+  void sigma();
+  void dobsov();
+  void printAll(const SequenceData* data)
+  {
+    size(data);
+    median(data)
+    maxln();
+    maxseq();
+    minln();
+    minseq();
+    negative();
+    positive();
+    medianln();
+    empty();
+    sum-negative();
+    sum-positive();
+    average();
+    sigma();
+    dobsov()
+  }
 
   int processInputAndCalculate(const char* trait, SequenceData* data)
   {
