@@ -7,7 +7,7 @@ namespace volkovich {
   double median(int* seq, size_t n);
 }
 
-double volkovich::median() {
+double volkovich::median(int* seq, size_t n) {
 
 }
 
@@ -51,7 +51,7 @@ int main(int argc, char* argv[]) {
         }
         delete[] sequences;
         delete[] lengths;
-        return 2;
+        return 7;
       }
     }
     if (seq_count >= seq_capacity) {
@@ -92,6 +92,17 @@ int main(int argc, char* argv[]) {
     delete[] sequences;
     delete[] lengths;
     return 6;
+  }
+  bool notNull = false;
+  for (size_t i = 0;i< seq_count;i++) {
+    if (lengths[i] != 0) {
+      notNull = true;
+      break;
+    }
+  }
+  if (!notNull) {
+    std::cerr<<"No elements";
+    return 3;
   }
   if (strcmp(par_type, "size")==0) {
     int s = 0;
@@ -143,7 +154,7 @@ int main(int argc, char* argv[]) {
       }
     }
     std::cout<< min_len;
-  } else if (strcmp(par_type, "negative")) {
+  } else if (strcmp(par_type, "negative")==0) {
     size_t negs=0;
     for (size_t i = 0;i<seq_count;i++) {
       for (size_t j = 0;j<lengths[i];j++) {
@@ -153,6 +164,18 @@ int main(int argc, char* argv[]) {
       }
     }
     std:: cout<< negs;
+  } else if (strcmp(par_type, "positive") == 0) {
+    size_t pos=0;
+    for (size_t i = 0;i<seq_count;i++) {
+      for (size_t j = 0;j<lengths[i];j++) {
+        if (sequences[i][j] > 0) {
+          pos += 1;
+        }
+      }
+    }
+    std::cout<<pos;
+  } else if (strcmp(par_type, "empty") == 0) {
+
   }
   else {
     std::cout<<"<NOT SUPPORT>";
