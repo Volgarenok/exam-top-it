@@ -17,8 +17,8 @@ const int ERR_INCOMPLETE = 7;
 
 struct SequencesData
 {
-  int** data;
-  int* sizes;
+  int **data;
+  int *sizes;
   int count;
 };
 
@@ -31,7 +31,7 @@ void printSequenceInfo(const SequencesData& data, bool findMax);
 
 }
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
   using namespace samarin;
 
@@ -40,7 +40,7 @@ int main(int argc, char* argv[])
     return ERR_ARGS;
   }
 
-  const char* trait = argv[1];
+  const char *trait = argv[1];
 
   SequencesData data = readAllSequences();
   checkOnlyEmpty(data);
@@ -103,7 +103,7 @@ int main(int argc, char* argv[])
     if (seqSum < 61) dobsovCount++;
   }
 
-  int* flatArray = nullptr;
+  int *flatArray = nullptr;
   bool needFlat = (strcmp(trait, "median") == 0 || strcmp(trait, "average") == 0 ||
                    strcmp(trait, "sigma") == 0 || strcmp(trait, "all") == 0);
 
@@ -162,7 +162,7 @@ int main(int argc, char* argv[])
   }
   else if (strcmp(trait, "medianln") == 0) {
     if (data.count > 0) {
-      int* sortedSizes = new (std::nothrow) int[data.count];
+      int *sortedSizes = new (std::nothrow) int[data.count];
       if (!sortedSizes) {
         freeSequences(data);
         delete[] flatArray;
@@ -223,7 +223,7 @@ int main(int argc, char* argv[])
     }
 
     if (data.count > 0) {
-      int* sortedSizes = new (std::nothrow) int[data.count];
+      int *sortedSizes = new (std::nothrow) int[data.count];
       if (!sortedSizes) {
         freeSequences(data);
         delete[] flatArray;
@@ -269,7 +269,7 @@ namespace samarin
 
 void exitWithError(int code)
 {
-  const char* msg = nullptr;
+  const char *msg = nullptr;
   switch (code) {
   case ERR_MEMORY:
     msg = "Error: Failed to allocate memory";
@@ -303,8 +303,8 @@ SequencesData readAllSequences()
 {
   int capacity = 0;
   int count = 0;
-  int** sequences = nullptr;
-  int* sizes = nullptr;
+  int **sequences = nullptr;
+  int *sizes = nullptr;
 
   bool read_anything = false;
 
@@ -331,8 +331,8 @@ SequencesData readAllSequences()
 
     if (count == capacity) {
       int new_capacity = (capacity == 0) ? 1 : capacity * 2;
-      int** new_sequences = new (std::nothrow) int* [new_capacity];
-      int* new_sizes = new (std::nothrow) int [new_capacity];
+      int **new_sequences = new (std::nothrow) int *[new_capacity];
+      int *new_sizes = new (std::nothrow) int[new_capacity];
       if (!new_sequences || !new_sizes) {
         delete[] sequences;
         delete[] sizes;
@@ -354,7 +354,7 @@ SequencesData readAllSequences()
       capacity = new_capacity;
     }
 
-    int* current_sequence = new (std::nothrow) int[n];
+    int *current_sequence = new (std::nothrow) int[n];
     if (n > 0 && !current_sequence) {
       exitWithError(ERR_MEMORY);
     }
@@ -428,7 +428,10 @@ void checkOnlyEmpty(const SequencesData& data)
 
 void printSequenceInfo(const SequencesData& data, bool findMax)
 {
-  if (data.count == 0) return;
+  if (data.count == 0)
+  {
+    return;
+  }
   int targetIdx = 0;
   for (int i = 1; i < data.count; ++i) {
     bool cond = findMax ? (data.sizes[i] > data.sizes[targetIdx]) : (data.sizes[i] < data.sizes[targetIdx]);
