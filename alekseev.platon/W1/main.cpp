@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
     return kExitOk;
   }
 
-  if (trait != Trait::kSize)
+  if ((trait != Trait::kSize) && (trait != Trait::kPositive))
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
     return kExitOk;
@@ -64,7 +64,7 @@ int main(int argc, char* argv[])
 
   bool saw_any_token = false;
   bool saw_any_element = false;
-  std::size_t total_size = 0;
+  std::size_t total = 0;
 
   while (true)
   {
@@ -93,7 +93,20 @@ int main(int argc, char* argv[])
       saw_any_element = true;
     }
 
-    total_size += sequence.items.size();
+    if (trait == Trait::kSize)
+    {
+      total += sequence.items.size();
+    }
+    else
+    {
+      for (const int value : sequence.items)
+      {
+        if (value > 0)
+        {
+          ++total;
+        }
+      }
+    }
   }
 
   if (!saw_any_token)
@@ -108,7 +121,7 @@ int main(int argc, char* argv[])
     return kExitNoElements;
   }
 
-  std::cout << total_size << std::endl;
+  std::cout << total << std::endl;
   return kExitOk;
 }
 
@@ -178,4 +191,4 @@ ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_t
   return ReadStatus::kOk;
 }
 
-}  // namespace
+}
