@@ -11,6 +11,7 @@ namespace bukreev
   int readSequence(std::istream& in, int** seq, size_t& len);
   size_t size(size_t* lens, size_t count);
   size_t maxln(size_t* lens, size_t count);
+  size_t minln(size_t* lens, size_t count);
 }
 
 int main(int argc, char* argv[])
@@ -52,6 +53,10 @@ int main(int argc, char* argv[])
     std::cout << bukreev::maxln(lens, count) << '\n';
     break;
 
+  case 5:
+    std::cout << bukreev::minln(lens, count) << '\n';
+    break;
+
   default:
     std::cout << "<NOT SUPPORT>\n";
     break;
@@ -75,6 +80,17 @@ size_t bukreev::maxln(size_t* lens, size_t count)
   for (size_t i = 0; i < count; i++)
   {
     res = std::max(res, lens[i]);
+  }
+
+  return res;
+}
+
+size_t bukreev::minln(size_t* lens, size_t count)
+{
+  size_t res = lens[0];
+  for (size_t i = 0; i < count; i++)
+  {
+    res = std::min(res, lens[i]);
   }
 
   return res;
