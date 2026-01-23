@@ -14,6 +14,15 @@ namespace ulanova
     }
     delete[] nums;
   }
+  bool checkArguments(int argc, char* argv[])
+  {
+    if (argc != 2 )
+    {
+      std::cerr << "Error wrong number arg\n";
+      return false;
+    }
+    return true;
+  }
 }
 int main()
 {
