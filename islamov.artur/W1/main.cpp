@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <limits>
 
 int main(int argc, char* argv[]) {
   if (argc != 2) {
@@ -8,13 +9,14 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string arg = argv[1];
-  if (arg != "size" && arg != "maxln") {
+  if (arg != "size" && arg != "maxln" && arg != "minln") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     return 5;
   }
   std::vector<std::vector<long>> seqs;
   long total = 0;
   long max_len = 0;
+  long min_len = std::numeric_limits<long>::max();
   bool has_input = false;
   while (true) {
     long n = 0;
@@ -36,6 +38,9 @@ int main(int argc, char* argv[]) {
     }
     if (n > max_len) {
       max_len = n;
+    }
+    if (n < min_len) {
+      min_len = n;
     }
     std::vector<long> seq;
     try {
@@ -76,10 +81,15 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: no elements found" << std::endl;
     return 3;
   }
+  if (min_len == std::numeric_limits<long>::max()) {
+    min_len = 0;
+  }
   if (arg == "size") {
     std::cout << total << std::endl;
   } else if (arg == "maxln") {
     std::cout << max_len << std::endl;
+  } else if (arg == "minln") {
+    std::cout << min_len << std::endl;
   }
   return 0;
 }
