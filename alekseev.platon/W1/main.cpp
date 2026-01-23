@@ -21,8 +21,14 @@ enum class Trait
 enum class ReadStatus
 {
   kOk,
-  kEmptyInput,
-  kParseError
+  kEofBeforeSequence,
+  kParseError,
+  kPrematureEof
+};
+
+struct Sequence
+{
+  std::vector <int> items;
 };
 
 constexpr int kExitOk = 0;
@@ -32,17 +38,10 @@ constexpr int kExitInternalError = 2;
 bool isKnownTrait(const char* trait);
 alekseev::Trait parseTrait(const char* trait);
 
-bool readToken(std::istream& input, std::string& token);
-bool parseLongLong(const std::string& token, long long& value);
-bool parseInt(const std::string& token, int& value);
-
-alekseev::ReadStatus readAllNumbers(
+alekseev::ReadStatus readSequence(
     std::istream& input,
-    std::vector <int>& items);
-
-std::size_t computeTrait(
-    alekseev::Trait trait,
-    const std::vector <int>& items);
+    alekseev::Sequence& sequence,
+    bool& saw_any_token);
 
 }
 
@@ -72,24 +71,92 @@ int main(int argc, char* argv[])
       return alekseev::kExitOk;
     }
 
-    std::vector <int> items;
-    const alekseev::ReadStatus status = alekseev::readAllNumbers(std::cin, items);
+    bool sawAnyToken = false;
+    bool sawAnyElement = false;
+    std::size_t total = 0;
 
-    if (status == alekseev::ReadStatus::kEmptyInput)
+    while (true)
+    {
+      alekseev::Sequence sequence;
+
+      const alekseev::ReadStatus status =
+          alekseev::readSequence(std::cin, sequence, sawAnyToken);
+
+      if (status == alekseev::ReadStatus::kEofBeforeSequence)
+      {
+        break;
+      }
+
+      if (status == alekseev::ReadStatus::kParseError)
+      {
+        std::cerr << "Failed to parse input number" << std::endl;
+        return alekseev::kExitBadInputOrArgs;
+      }
+
+      if (status == alekseev::ReadStatus::kPrematureEof)
+      {
+        std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
+        return alekseev::kExitBadInputOrArgs;
+      }
+
+      if (!sequence.items.empty())
+      {
+        sawAnyElement = true;
+      }
+
+      if (trait == alekseev::Trait::kSize)
+      {
+        total += sequence.items.size();
+      }
+      else if (trait == alekseev::Trait::kPositive)
+      {
+        for (const int value : sequence.items)
+        {
+          if (value > 0)
+          {
+            ++total;
+          }
+        }
+      }
+      else if (trait == alekseev::Trait::kNegative)
+      {
+        for (const int value : sequence.items)
+        {
+          if (value < 0)
+          {
+            ++total;
+          }
+        }
+      }
+      else if (trait == alekseev::Trait::kDobsov)
+      {
+        long long sum = 0;
+
+        for (const int value : sequence.items)
+        {
+          sum += value;
+        }
+
+        if (sum < 61)
+        {
+          ++total;
+        }
+      }
+    }
+
+    if (!sawAnyToken)
     {
       std::cerr << "Input is empty" << std::endl;
       return alekseev::kExitBadInputOrArgs;
     }
 
-    if (status == alekseev::ReadStatus::kParseError)
+    if (!sawAnyElement)
     {
-      std::cerr << "Failed to parse input number" << std::endl;
+      std::cerr << "No elements provided" << std::endl;
       return alekseev::kExitBadInputOrArgs;
     }
 
-    const std::size_t result = alekseev::computeTrait(trait, items);
-
-    std::cout << result << std::endl;
+    std::cout << total << std::endl;
     return alekseev::kExitOk;
   }
   catch (const std::bad_alloc&)
@@ -101,6 +168,72 @@ int main(int argc, char* argv[])
 
 namespace alekseev
 {
+
+namespace
+{
+
+bool readToken(std::istream& input, std::string& token)
+{
+  token.clear();
+  return static_cast <bool>(input >> token);
+}
+
+bool parseLongLong(const std::string& token, long long& value)
+{
+  errno = 0;
+
+  char* end = nullptr;
+  const char* begin = token.c_str();
+  const long long parsed = std::strtoll(begin, &end, 10);
+
+  if (errno != 0)
+  {
+    return false;
+  }
+
+  if (end == begin)
+  {
+    return false;
+  }
+
+  if (*end != '\0')
+  {
+    return false;
+  }
+
+  value = parsed;
+  return true;
+}
+
+bool parseInt(const std::string& token, int& value)
+{
+  long long parsed = 0;
+
+  if (!parseLongLong(token, parsed))
+  {
+    return false;
+  }
+
+  const long long minValue =
+      static_cast <long long>(std::numeric_limits <int>::min());
+  const long long maxValue =
+      static_cast <long long>(std::numeric_limits <int>::max());
+
+  if (parsed < minValue)
+  {
+    return false;
+  }
+
+  if (parsed > maxValue)
+  {
+    return false;
+  }
+
+  value = static_cast <int>(parsed);
+  return true;
+}
+
+}
 
 bool isKnownTrait(const char* trait)
 {
@@ -212,94 +345,60 @@ alekseev::Trait parseTrait(const char* trait)
   return alekseev::Trait::kNotSupported;
 }
 
-bool readToken(std::istream& input, std::string& token)
-{
-  token.clear();
-  return static_cast <bool>(input >> token);
-}
-
-bool parseLongLong(const std::string& token, long long& value)
-{
-  errno = 0;
-
-  char* end = nullptr;
-  const char* begin = token.c_str();
-  const long long parsed = std::strtoll(begin, &end, 10);
-
-  if (errno != 0)
-  {
-    return false;
-  }
-
-  if (end == begin)
-  {
-    return false;
-  }
-
-  if (*end != '\0')
-  {
-    return false;
-  }
-
-  value = parsed;
-  return true;
-}
-
-bool parseInt(const std::string& token, int& value)
-{
-  long long parsed = 0;
-
-  if (!parseLongLong(token, parsed))
-  {
-    return false;
-  }
-
-  const long long minValue =
-      static_cast <long long>(std::numeric_limits <int>::min());
-  const long long maxValue =
-      static_cast <long long>(std::numeric_limits <int>::max());
-
-  if (parsed < minValue)
-  {
-    return false;
-  }
-
-  if (parsed > maxValue)
-  {
-    return false;
-  }
-
-  value = static_cast <int>(parsed);
-  return true;
-}
-
-alekseev::ReadStatus readAllNumbers(
+alekseev::ReadStatus readSequence(
     std::istream& input,
-    std::vector <int>& items)
+    alekseev::Sequence& sequence,
+    bool& saw_any_token)
 {
-  items.clear();
-
   std::string token;
-  bool sawAnyToken = false;
 
-  while (true)
+  if (!readToken(input, token))
+  {
+    if (input.eof())
+    {
+      return alekseev::ReadStatus::kEofBeforeSequence;
+    }
+
+    return alekseev::ReadStatus::kParseError;
+  }
+
+  saw_any_token = true;
+
+  long long sizeLl = 0;
+  if (!parseLongLong(token, sizeLl))
+  {
+    return alekseev::ReadStatus::kParseError;
+  }
+
+  if (sizeLl < 0)
+  {
+    return alekseev::ReadStatus::kParseError;
+  }
+
+  const long long maxSize =
+      static_cast <long long>(std::numeric_limits <std::size_t>::max());
+
+  if (sizeLl > maxSize)
+  {
+    return alekseev::ReadStatus::kParseError;
+  }
+
+  const std::size_t size = static_cast <std::size_t>(sizeLl);
+
+  sequence.items.clear();
+  sequence.items.reserve(size);
+
+  for (std::size_t i = 0; i < size; ++i)
   {
     if (!readToken(input, token))
     {
       if (input.eof())
       {
-        if (!sawAnyToken)
-        {
-          return alekseev::ReadStatus::kEmptyInput;
-        }
-
-        return alekseev::ReadStatus::kOk;
+        return alekseev::ReadStatus::kPrematureEof;
       }
 
       return alekseev::ReadStatus::kParseError;
     }
-
-    sawAnyToken = true;
 
     int value = 0;
     if (!parseInt(token, value))
@@ -307,67 +406,10 @@ alekseev::ReadStatus readAllNumbers(
       return alekseev::ReadStatus::kParseError;
     }
 
-    items.push_back(value);
-  }
-}
-
-std::size_t computeTrait(
-    alekseev::Trait trait,
-    const std::vector <int>& items)
-{
-  if (trait == alekseev::Trait::kSize)
-  {
-    return items.size();
+    sequence.items.push_back(value);
   }
 
-  if (trait == alekseev::Trait::kPositive)
-  {
-    std::size_t count = 0;
-
-    for (const int value : items)
-    {
-      if (value > 0)
-      {
-        ++count;
-      }
-    }
-
-    return count;
-  }
-
-  if (trait == alekseev::Trait::kNegative)
-  {
-    std::size_t count = 0;
-
-    for (const int value : items)
-    {
-      if (value < 0)
-      {
-        ++count;
-      }
-    }
-
-    return count;
-  }
-
-  if (trait == alekseev::Trait::kDobsov)
-  {
-    long long sum = 0;
-
-    for (const int value : items)
-    {
-      sum += value;
-    }
-
-    if (sum < 61)
-    {
-      return 1;
-    }
-
-    return 0;
-  }
-
-  return 0;
+  return alekseev::ReadStatus::kOk;
 }
 
 }
