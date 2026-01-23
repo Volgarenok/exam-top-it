@@ -103,7 +103,7 @@ int main(int argc, char ** argv)
       returnCode = 2;
       break;
     }
-    if (seqCount >= capacity) 
+    if (seqCount >= capacity)
     {
       int newCapacity = (capacity == 0) ? 4 : capacity * 2;
       int ** newSequences = new int * [newCapacity];
@@ -172,7 +172,7 @@ int main(int argc, char ** argv)
     returnCode = 7;
   }
 
-  else if (!hasError && !std::cin.eof() && std::cin.fail()) 
+  else if (!hasError && !std::cin.eof() && std::cin.fail())
   {
     std::cerr << "Input error\n";
     hasError = true;
@@ -191,11 +191,11 @@ int main(int argc, char ** argv)
     if (vasyakin::strEqual(trait, "size"))
     {
       result = vasyakin::calcSize(sequences, seqSizes, seqCount);
-    } 
+    }
     else if (vasyakin::strEqual(trait, "negative"))
     {
       result = vasyakin::calcNeg(sequences, seqSizes, seqCount);
-    } 
+    }
     else if (vasyakin::strEqual(trait, "positive"))
     {
       result = vasyakin::calcPos(sequences, seqSizes, seqCount);
