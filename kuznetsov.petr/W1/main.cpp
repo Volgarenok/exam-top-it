@@ -46,3 +46,23 @@ int main(int argc, char* args[])
   } while (!std::cin.eof());
 
 }
+
+void kuznetsov::append(int*** array, int** element, size_t capacity)
+{
+  int** newSeq = new int*[capacity + 1];
+  for (size_t i = 0; i < capacity; ++i) {
+    newSeq[i] = (*array)[i];
+  }
+  newSeq[capacity] = *element;
+  delete[] *array;
+  *array = newSeq;
+}
+
+void kuznetsov::deleting(int** array, size_t count)
+{
+  for (size_t i = 0; i < count; ++i) {
+    delete[] array[i];
+  }
+  delete[] array;
+}
+
