@@ -13,13 +13,13 @@ int main()
     {
       std::cin>>temp_m[i];
     }
-    add(res,temp_m,res_size);
+    add(res, temp_m, res_size, n);
   }
   
   return 0;
 }
 
-int add(int* a,int* b, int n)
+int add(int* a,int* b, int na, int nb)
 {
   return 0;
 }
