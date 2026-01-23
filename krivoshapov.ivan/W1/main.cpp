@@ -46,6 +46,32 @@ namespace krivoshapov
       printError("Memory allocation failed", 1);
     }
 
+    while (true)
+    {
+      int currentSize;
+      if (!(std::cin >> currentSize))
+      {
+        if (std::cin.eof())
+        {
+          break;
+        }
+        *hasError = true;
+        return sequences;
+      }
+
+      if (currentSize == 0)
+      {
+        *hasEmpty = true;
+        continue;
+      }
+
+      if (currentSize < 0)
+      {
+        *hasError = true;
+        return sequences;
+      }
+    }
+
     return sequences;
   }
 
