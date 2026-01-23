@@ -138,7 +138,15 @@ namespace nabieva
     }
     return count;
   }
-
+  size_t countEmptySequences(const Sequences& seqs) {
+    size_t count = 0;
+    for (size_t i = 0; i < seqs.count; i++) {
+      if (seqs.sequences[i].size == 0) {
+        count++;
+      }
+    }
+    return count;
+  }
 }
 
 
