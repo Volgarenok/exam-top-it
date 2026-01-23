@@ -19,7 +19,9 @@ namespace gordejchik
   void freeSequenceList(SequenceList &list)
   {
     for (int i = 0; i < list.count; ++i) {
-      delete[] list.sequences[i].data;
+      if (list.sequences[i].data != nullptr) {
+        delete[] list.sequences[i].data;
+      }
     }
 
     delete[] list.sequences;
