@@ -100,12 +100,18 @@ stepanov::Line* stepanov::readInputs(const char** inputFiles, const size_t input
   const size_t step = 10;
   size_t capacity = 10;
   stepanov::Line* mem = new stepanov::Line[capacity];
+  bool hasNonEmptyLine = false;
 
   for (size_t currentFile = 0; currentFile < inputFilesCount; currentFile++) {
     std::ifstream in(inputFiles[currentFile]);
     if (!in.is_open()) {
       stepanov::cleanup(mem, lines);
       throw stepanov::ExitCodeException("cannot open file", 11);
+    }
+
+    if (in.peek() == EOF) {
+      stepanov::cleanup(mem, lines);
+      throw stepanov::ExitCodeException("file empty", 12);
     }
 
     while (in.peek() != EOF) {
@@ -128,19 +134,25 @@ stepanov::Line* stepanov::readInputs(const char** inputFiles, const size_t input
       stepanov::Line line = {nullptr, 0};
       try {
         line = stepanov::readLine(in);
-      } catch (...) {
+      } catch (const std::bad_alloc& e) {
+        stepanov::cleanup(mem, lines);
+        throw;
+      } catch (const stepanov::ExitCodeException& e) {
         stepanov::cleanup(mem, lines);
         throw;
       }
 
       mem[lines] = line;
       lines++;
+      if (line.size > 0) {
+        hasNonEmptyLine = true;
+      }
     }
   }
 
-  if (lines == 0) {
-    delete[] mem;
-    throw stepanov::ExitCodeException("file empty", 6);
+  if (lines > 0 && !hasNonEmptyLine) {
+    stepanov::cleanup(mem, lines);
+    throw stepanov::ExitCodeException("all lines empty", 3);
   }
 
   return mem;
@@ -150,8 +162,8 @@ stepanov::Line stepanov::readLine(std::istream& in)
 {
   size_t size = 0;
   in >> size;
-  if (in.bad()) {
-    throw stepanov::ExitCodeException("file empty", 12);
+  if (in.fail()) {
+    throw stepanov::ExitCodeException("bad number", 2);
   }
 
   stepanov::Line line = stepanov::Line {nullptr, size};
@@ -165,7 +177,7 @@ stepanov::Line stepanov::readLine(std::istream& in)
     in >> line.data[i];
     if (in.eof()) {
       delete[] line.data;
-      throw stepanov::ExitCodeException("unexpected end of input", 7);
+      throw stepanov::ExitCodeException("unexpected end of input", 13);
     }
     if (in.fail()) {
       delete[] line.data;
