@@ -22,12 +22,13 @@ int main(int argc, char ** argv)
   int sum_negative = 0;
   int sum_positive = 0;
   bool notEmpty = false;
+  bool hasSequence = false;
   size_t size = 0;
   while (std::cin >> size) {
+    hasSequence = true;
     if (size == 0) {
       emptySequences++;
-    }
-    if (size != 0) {
+    } else if (size != 0) {
       notEmpty = true;
     }
     int * array = nullptr;
@@ -48,7 +49,7 @@ int main(int argc, char ** argv)
       if (a > 0) {
         positiveCount++;
         sum_positive += a;
-      } else {
+      } else if (a < 0) {
         negativeCount++;
         sum_negative += a;
       }
@@ -66,7 +67,26 @@ int main(int argc, char ** argv)
     std::cerr << "bad input";
     return 2;
   }
+  if (!hasSequence) { // проверка пустого ввода
+    std::cerr << "Empty input\n";
+    return 6;
+  }
   if (!notEmpty) {
     std::cerr << "No elements in sequences\n";
+    return 3;
   }
+  if (trait == "size") {
+    std::cout << totalSize << "\n";
+  } else if (trait == "negative") {
+    std::cout << negativeCount << "\n";
+  } else if (trait == "positive") {
+    std::cout << positiveCount << "\n";
+  } else if (trait == "maxln") {
+    std::cout << maxLength << "\n";
+  } else if (trait == "minln") {
+    std::cout << minLength << "\n";
+  } else if (trait == "empty") {
+    std::cout << emptySequences << "\n";
+  }
+  return 0;
 }
