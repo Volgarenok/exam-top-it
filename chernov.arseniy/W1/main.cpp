@@ -3,6 +3,7 @@
 namespace chernov {
   void extend(int *** numbers, size_t n, int * line_numbers);
   void extend(size_t ** counts, size_t n, size_t count);
+  void destroy(int *** numbers, size_t count);
 }
 
 int main()
@@ -45,4 +46,12 @@ void chernov::extend(size_t ** counts, size_t n, size_t count)
   new_counts[n] = count;
   delete [] (*counts);
   *counts = new_counts;
+}
+
+void chernov::destroy(int *** numbers, size_t count)
+{
+  for (size_t i = 0; i < count; ++i) {
+    delete [] (*numbers)[i];
+  }
+  delete [] (*numbers);
 }
