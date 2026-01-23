@@ -5,6 +5,7 @@ namespace zharov
 {
   void destroy(size_t ** arr, size_t len);
   void extend(size_t *** arr_str, size_t old_size, size_t new_size);
+  size_t size(size_t * lens, size_t len);
 }
 
 int main(int argc, char ** argv)
@@ -35,33 +36,40 @@ int main(int argc, char ** argv)
   size_t j = 0;
   size_t * array = nullptr;
   size_t len = 0;
-  while (std::cin >> len) {
-    array = new size_t[len];
-    lens_arrays[j] = len;
-    for (size_t i = 0; i < len; ++i) {
-      size_t n = 0;
-      if (std::cin >> n) {
-        array[i] = n;
-      } else if (std::cin.eof()) {
-        std::cerr << "Not enought nums\n";
-        delete[] array;
-        delete[] lens_arrays;
-        zharov::destroy(arrays, start_len);
-        return 7;
-      } else if (std::cin.fail()) {
-        std::cerr << "Bad enter\n";
-        delete[] array;
-        delete[] lens_arrays;
-        zharov::destroy(arrays, start_len);
-        return 2;
+  try {
+    while (std::cin >> len) {
+      array = new size_t[len];
+      lens_arrays[j] = len;
+      for (size_t i = 0; i < len; ++i) {
+        size_t n = 0;
+        if (std::cin >> n) {
+          array[i] = n;
+        } else if (std::cin.eof()) {
+          std::cerr << "Not enought nums\n";
+          delete[] array;
+          delete[] lens_arrays;
+          zharov::destroy(arrays, start_len);
+          return 7;
+        } else if (std::cin.fail()) {
+          std::cerr << "Bad enter\n";
+          delete[] array;
+          delete[] lens_arrays;
+          zharov::destroy(arrays, start_len);
+          return 2;
+        }
+      }
+      arrays[j] = array;
+      ++j;
+      if (j == start_len) {
+        zharov::extend(&arrays, start_len, start_len + 10);
+        start_len +=10;
       }
     }
-    arrays[j] = array;
-    ++j;
-    if (j == start_len) {
-      zharov::extend(&arrays, start_len, start_len + 10);
-      start_len +=10;
-    }
+  } catch (const std::bad_alloc &e) {
+    delete[] array;
+    zharov::destroy(arrays, start_len);
+    std::cerr << e.what() << "\n";
+    return 1;
   }
 
   if (!std::cin.eof() && std::cin.fail()) {
@@ -70,10 +78,11 @@ int main(int argc, char ** argv)
     delete[] lens_arrays;
     return 2;
   }
-
-  for (size_t i = 0; i < start_len; ++i) {
-    for (size_t j = 0; j < lens_arrays[i]; ++j)
-      std::cout << arrays[i][j] << "\n";
+  if (std::strcmp("size", argv[1]) == 0) {
+    std::cout << zharov::size(lens_arrays, start_len) << "\n";
+  } else {
+    std::cerr << "<NOT SUPPORT>\n";
+    return 5;
   }
 
   zharov::destroy(arrays, start_len);
@@ -96,4 +105,13 @@ void zharov::extend(size_t*** arr_str, size_t old_size, size_t new_size)
   }
   delete[] *arr_str;
   *arr_str = new_arr;
+}
+
+size_t zharov::size(size_t * lens, size_t len)
+{
+  size_t count = 0;
+  for (size_t i = 0; i < len; ++i) {
+    count += lens[i];
+  }
+  return count;
 }
