@@ -181,7 +181,7 @@ int main(int argc, char* argv[])
 
   if (!pozdnyakov::isTraitSupported(argv[1]))
   {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
 
