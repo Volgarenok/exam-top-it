@@ -3,6 +3,24 @@
 
 namespace vasyakin
 {
+  bool strEqual(const char * str1, const char * str2)
+  {
+    if (str1 == nullptr || str2 == nullptr)
+    {
+      return false;
+    }
+    size_t i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0')
+    {
+      if (str1[i] != str2[i])
+      {
+        return false;
+      }
+      ++i;
+    }
+    return (str1[i] == '\0' && str2[i] == '\0');
+  }
+  
   int calcSize(int ** a, int * b, int c)
   {
     int size = 0;
@@ -43,5 +61,10 @@ namespace vasyakin
     }
     return count;
   }
+}
+
+int main(int argc, char ** argv)
+{
+
 }
 
