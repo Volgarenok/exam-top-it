@@ -2,8 +2,12 @@
 
 namespace kuznetsov {
   void append(int*** array, int** element, size_t capacity);
+  void append(size_t** array, size_t element, size_t capacity);
   void deleting(int** array, size_t count);
   int match(char** commands, char* enter, size_t count);
+
+
+
 }
 
 int main(int argc, char* args[])
@@ -13,11 +17,13 @@ int main(int argc, char* args[])
     "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive", "medianln",
     "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov", "all"
   };
-  if (argc != 2 || kuznetsov::match(parametrs, args[1], countCommands) == -1) {
+
+  int matched = kuznetsov::match(parametrs, args[1], countCommands);
+  if (argc != 2 ||  matched == -1) {
     return 4;
   }
-
   int** sequences = nullptr;
+  size_t* lensOfSeq = nullptr;
   size_t count = 0;
   do {
     size_t len = 0;
@@ -38,9 +44,12 @@ int main(int argc, char* args[])
     if (i == len) {
       try {
         kuznetsov::append(&sequences, &array, count);
+        kuznetsov::append(&lensOfSeq, len, count);
         count++;
       } catch (const std::bad_alloc&) {
         delete[] array;
+        kuznetsov::deleting(sequences, count);
+        delete[] lensOfSeq;
       }
       continue;
     }
@@ -54,6 +63,8 @@ int main(int argc, char* args[])
     }
 
   } while (!std::cin.eof());
+
+
 
 }
 
@@ -86,3 +97,13 @@ int kuznetsov::match(char** commands, char* enter, size_t count)
   return -1;
 }
 
+void kuznetsov::append(size_t** array, size_t element, size_t capacity)
+{
+  size_t* newArr = new size_t[capacity + 1];
+  for (size_t i = 0; i < capacity; ++i) {
+    newArr[i] = (*array)[i];
+  }
+  newArr[capacity] = element;
+  delete[] *array;
+  *array = newArr;
+}
