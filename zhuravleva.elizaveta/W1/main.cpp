@@ -171,7 +171,7 @@ int main(int argc, char* argv[])
   }
   if (hasElements == false)
   {
-    std::cerr << "Line is empty";
+    std::cerr << "Line is empty\n";
     zhuravleva::freeData(data);
     return 3;
   }
@@ -192,7 +192,7 @@ int main(int argc, char* argv[])
   {
     std::cout << "<NOT SUPPORT>\n";
     zhuravleva::freeData(data);
-    return 2;
+    return 5;
   }
 
   zhuravleva::freeData(data);
