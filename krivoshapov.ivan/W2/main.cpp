@@ -129,7 +129,7 @@ namespace krivoshapov
 
   int compareInt(const void *a, const void *b)
   {
-    return *(const int *)a - *(const int *)b;
+    return *static_cast<const int *>(a) - *static_cast<const int *>(b);
   }
 
   double calculateMedian(Node *head)
@@ -283,7 +283,6 @@ int main(int argc, char *argv[])
       return 11;
     }
 
-    bool fileHasSeq = false;
     bool first = true;
     while (true)
     {
@@ -325,7 +324,6 @@ int main(int argc, char *argv[])
       }
 
       ++sequenceCount;
-      fileHasSeq = true;
       if (seq.size > 0)
       {
         hasNonEmpty = true;
