@@ -7,6 +7,7 @@ namespace zharov
   void extend(size_t *** arr_str, size_t old_size, size_t new_size);
   size_t size(size_t * lens, size_t len);
   size_t maxln(size_t * lens, size_t len);
+  size_t minln(size_t * lens, size_t len);
 }
 
 int main(int argc, char ** argv)
@@ -24,7 +25,6 @@ int main(int argc, char ** argv)
     std::cerr << "Bad enter\n";
     return 2;
   }
-  size_t n = 0;
   size_t ** arrays = nullptr;
   size_t * lens_arrays = nullptr;
   try {
@@ -83,6 +83,8 @@ int main(int argc, char ** argv)
     std::cout << zharov::size(lens_arrays, start_len) << "\n";
   } else if (std::strcmp("maxln", argv[1]) == 0) {
     std::cout << zharov::maxln(lens_arrays, start_len) << "\n";
+  } else if (std::strcmp("minln", argv[1]) == 0) {
+    std::cout << zharov::minln(lens_arrays, start_len) << "\n";
   } else {
     std::cerr << "<NOT SUPPORT>\n";
     return 5;
@@ -126,4 +128,13 @@ size_t zharov::maxln(size_t * lens, size_t len)
     max_len = std::max(lens[i], max_len);
   }
   return max_len;
+}
+
+size_t zharov::minln(size_t * lens, size_t len)
+{
+  size_t min_len = 0;
+  for (size_t i = 0; i < len; ++i) {
+    min_len = std::min(lens[i], min_len);
+  }
+  return min_len;
 }
