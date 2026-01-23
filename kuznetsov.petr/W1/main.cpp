@@ -4,14 +4,30 @@ namespace kuznetsov {
   void append(int*** array, int** element, size_t capacity);
   void append(size_t** array, size_t element, size_t capacity);
   void deleting(int** array, size_t count);
-  int match(char** commands, char* enter, size_t count);
+  int match(const char* const* commands, const char* enter, size_t count);
 
-
+  void size(int*** seqs, size_t** lens, size_t count);
+  void median(int*** seqs, size_t** lens, size_t count);
+  void maxln(int*** seqs, size_t** lens, size_t count);
+  void maxseq(int*** seqs, size_t** lens, size_t count);
+  void minln(int*** seqs, size_t** lens, size_t count);
+  void minseq(int*** seqs, size_t** lens, size_t count);
+  void negative(int*** seqs, size_t** lens, size_t count);
+  void positive(int*** seqs, size_t** lens, size_t count);
+  void medianln(int*** seqs, size_t** lens, size_t count);
+  void empty(int*** seqs, size_t** lens, size_t count);
+  void sumNegative(int*** seqs, size_t** lens, size_t count);
+  void sumPositive(int*** seqs, size_t** lens, size_t count);
+  void average(int*** seqs, size_t** lens, size_t count);
+  void sigma(int*** seqs, size_t** lens, size_t count);
+  void dobsov(int*** seqs, size_t** lens, size_t count);
+  void all(int*** seqs, size_t** lens, size_t count);
 
 }
 
 int main(int argc, char* args[])
 {
+  using processArrayFunc = void(*)(int***, size_t**, size_t);
   size_t countCommands = 16;
   char* parametrs[] = {
     "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive", "medianln",
@@ -22,6 +38,7 @@ int main(int argc, char* args[])
   if (argc != 2 ||  matched == -1) {
     return 4;
   }
+
   int** sequences = nullptr;
   size_t* lensOfSeq = nullptr;
   size_t count = 0;
@@ -38,7 +55,7 @@ int main(int argc, char* args[])
       return 1;
     }
     size_t i = 0;
-    for (; i < len; i++) {
+    for (; i < len && !std::cin.eof(); i++) {
       std::cin >> array[i];
     }
     if (i == len) {
@@ -87,7 +104,7 @@ void kuznetsov::deleting(int** array, size_t count)
   delete[] array;
 }
 
-int kuznetsov::match(char** commands, char* enter, size_t count)
+int kuznetsov::match(const char* const* commands, const char* enter, size_t count)
 {
   for (int i = 0; i < count; ++i) {
     if (std::strcmp(commands[i], enter) == 0) {
