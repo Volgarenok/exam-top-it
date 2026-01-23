@@ -145,7 +145,6 @@ namespace karpenko
           }
         }
       }
-
       totalElements += count;
       ++sequenceCount;
     }
@@ -233,7 +232,6 @@ int main(int argc, char* argv[])
   }
 
   const char* trait = argv[1];
-
   int traitLength = 0;
   while (trait[traitLength] != '\0' && traitLength < karpenko::MAX_TRAIT_LENGTH)
   {
