@@ -2,30 +2,64 @@
 int main(int argc, char ** argv)
 {
   if (argc != 2) {
-    return ;
+    std::cerr << "incorrect data\n";
+    return 4;
   }
+  const char * trait = argv[1];
+  if (trait != "size" && trait != "negative" && trait != "positive" &&
+      trait != "maxln" && trait != "minln" && trait != "empty") {
+    std::cout << "<NOT SUPPORT>\n";
+    return 5;
+  }
+  int sum = 0;
+  size_t totalSize = 0;
+  size_t negativeCount = 0;
+  size_t positiveCount = 0;
+  size_t emptySequences = 0;
+  size_t maxLength = 0;
+  size_t minLength = 9999;
+  int sum_negative = 0;
+  int sum_positive = 0;
   size_t size = 0;
   while (std::cin >> size) {
-    size_t * array = nullptr;
+    if (size == 0) {
+      emptySequences++;
+    }
+    int * array = nullptr;
     try {
-      array = new size_t[size];
+      array = new int[size];
     } catch (...){
       delete[] array;
       return 1;
     }
-    size_t a = 0;
+    int a = 0;
     for (size_t i = 0; i < size; ++i) {
       if (!(std::cin >> a)) {
         delete[] array;
         return 2;
       }
+      sum += a;
       array[i] = a;
+      if (a > 0) {
+        positiveCount++;
+        sum_positive += a;
+      } else {
+        negativeCount++;
+        sum_negative += a;
+      }
     }
-    if (std::cin.eof()) {
+    if (maxLength < size) {
+        maxLength = size;
+    }
+    if (minLength > size) {
+        minLength = size;
+    }
+    totalSize += size;
+  }
+   if (std::cin.eof()) {
     
       return 0;
     } else {
     return 2;
    }
-  }
 }
