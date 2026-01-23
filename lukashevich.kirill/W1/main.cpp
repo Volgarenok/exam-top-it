@@ -199,4 +199,22 @@ int main(int argc, char* argv[])
     delete[] sequenceSizes;
     return 1;
   }
+
+  if (!hasSequency)
+  {
+    std::cerr << "empty input\n";
+    return 6;
+  }
+
+  if (!hasElements)
+  {
+    std::cerr << "no elements\n";
+    for (int i = 0; i < sequencesCount; ++i)
+    {
+      delete[] sequences[i];
+    }
+    delete[] sequences;
+    delete[] sequenceSizes;
+    return 3;
+  }
 }
