@@ -44,8 +44,9 @@ int main(int argc, char *argv[])
 
   const bool isSize = std::strcmp(trait, "size") == 0;
   const bool isPositive = std::strcmp(trait, "positive") == 0;
+  const bool isNegative = std::strcmp(trait, "negative") == 0;
 
-  if (!isSize && !isPositive) {
+  if (!isSize && !isPositive && !isNegative) {
     std::cout << "<NOT SUPPORT>\n";
     return 0;
   }
@@ -55,6 +56,7 @@ int main(int argc, char *argv[])
 
   std::size_t totalSize = 0;
   std::size_t positiveCount = 0;
+  std::size_t negativeCount = 0;
 
   while (true)
   {
@@ -83,6 +85,9 @@ int main(int argc, char *argv[])
       if (sequence.data[index] > 0) {
         ++positiveCount;
       }
+      else if (sequence.data[index] < 0) {
+        ++negativeCount;
+      }
     }
 
     ++sequenceCount;
@@ -96,11 +101,15 @@ int main(int argc, char *argv[])
     std::cout << positiveCount << '\n';
   }
 
+  if (isNegative) {
+    std::cout << negativeCount << '\n';
+  }
+
   for (std::size_t index = 0; index < sequenceCount; ++index)
   {
     delete[] sequences[index].data;
   }
 
   delete[] sequences;
-}
 
+}
