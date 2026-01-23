@@ -121,7 +121,7 @@ stepanov::Line* stepanov::readInputs(const char** inputFiles, const size_t input
       throw stepanov::ExitCodeException("file empty", 12);
     }
 
-    while (in.peek() != EOF) {
+    while (in >> std::ws && in.peek() != EOF) {
       if (lines >= capacity) {
         stepanov::Line* new_mem = nullptr;
         try {
