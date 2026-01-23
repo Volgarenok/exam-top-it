@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   char* par_type = argv[1];
-  char* output_file = argv[2];
+  // char* output_file = argv[2];
 
   int** sequences = nullptr;
   size_t* lengths = nullptr;
