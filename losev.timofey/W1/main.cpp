@@ -117,6 +117,13 @@ int main (int argc, char **argv)
     std::cerr << "No elements\n";
     return 3;
   }
+  if (traitType == 1) {
+    std::cout << losev::calculateSize(seqSizes, seqCount) << "\n";
+  } else if (traitType == 2) {
+    std::cout << losev::calculateMedian(seqData, seqSizes, seqCount) << "\n";
+  } else if (traitType == 3) {
+    std::cout << losev::calculateMaxLen(seqSizes, seqCount) << "\n";
+  }
   for (size_t i = 0; i < seqCount; ++i) {
     delete[] seqData[i];
   }
