@@ -203,6 +203,14 @@ int bukreev::readAll(std::istream& in, int*** sequences, size_t** lenghts, size_
       {
         delete[] oldSeqs;
         delete[] oldLens;
+
+        for (size_t i = 0; i < capacity; i++)
+        {
+          if (seqs[i])
+          {
+            delete[] seqs[i];
+          }
+        }
         return 1;
       }
       delete[] oldSeqs;
@@ -212,6 +220,9 @@ int bukreev::readAll(std::istream& in, int*** sequences, size_t** lenghts, size_
     int code = readSequence(in, &seqs[size], lens[size]);
     if (code != 0 && code != 8)
     {
+      delete[] seqs;
+      delete[] lens;
+
       return code;
     }
     if (code == 8)
@@ -249,13 +260,14 @@ void bukreev::growAll(int*** seqs, size_t** lens, size_t& capacity)
 
 int bukreev::readSequence(std::istream& in, int** seq, size_t& len)
 {
+  *seq = nullptr;
+
   size_t size = 0;
   in >> size;
   if (!in)
   {
     if (in.eof())
     {
-      *seq = nullptr;
       return 8;
     }
     else
@@ -265,7 +277,6 @@ int bukreev::readSequence(std::istream& in, int** seq, size_t& len)
   }
   if (size == 0)
   {
-    *seq = nullptr;
     return 0;
   }
 
