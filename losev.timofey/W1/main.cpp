@@ -24,7 +24,7 @@ int main (int argc, char **argv)
   const char* sizeStr = "size";
   const char* medianStr = "median";
   const char* maxlenStr = "maxlen";
-  const char* emptyStr = "empty"; 
+  const char* emptyStr = "empty";
   int i = 0;
   while (true) {
     if (traitStr[i] == '\0' || sizeStr[i] == '\0') {
