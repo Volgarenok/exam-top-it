@@ -32,7 +32,7 @@ int main(int argc, char* argv[])
     {
       std::cin.clear();
       std::cin.seekg(0);
-      
+
       size_t totalSize = calculateSize();
       if (totalSize == 0 && std::cin.fail())
       {
