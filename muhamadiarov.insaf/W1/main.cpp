@@ -87,6 +87,10 @@ namespace muhamadiarov
       }
       massivePtr[size++] = massiveNumbers;
     }
+    if (in.fail())
+    {
+      throw std::ios_base::failure; 
+    }
     if (is_skipws)
     {
       in >> std::skipws;
@@ -98,4 +102,30 @@ namespace muhamadiarov
 int main(int argc, char* argv[])
 {
   namespace muh = muhamadiarov;
+  int** massivePtr = nullptr;
+  size_t size = 0; 
+  try
+  {
+    massivePtr = getOutMassive(std::cin, size);
+  }
+  catch (const std::bad_alloc&)
+  {
+    std::cerr << "Wrong creating dynamic members\n";
+    return 1;
+  }
+  catch (const std::ios_base::failure)
+  {
+    std::cerr << "Wrong input\n";
+    return 6;
+  }
+  catch (const std::logic_error&)
+  {
+    std::cerr << "Wrong size\n";
+    return 2;
+  }
+  if (massivePtr == nullptr)
+  {
+    std::cerr << "There are not elements\n";
+    return 3;
+  }
 }
