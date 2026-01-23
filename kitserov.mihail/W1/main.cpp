@@ -6,6 +6,7 @@ namespace kitserov
   void dataDelete(int** data, size_t size);
   void traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize);
   size_t totalSize(size_t* lineSizes, size_t dataSize);
+  int* minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& lineSize);
 }
 
 int main(int argc, char* argv[])
@@ -89,7 +90,17 @@ void kitserov::dataDelete(int** data, size_t size)
 void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize)
 {
   if (strcmp(argv, "size") == 0) {
-    std::cout << totalSize(lineSizes, dataSize) << '\n';
+    std::cout << "size: " << totalSize(lineSizes, dataSize) << '\n';
+    return;
+  }
+  if (strcmp(argv, "minseq") == 0) {
+    size_t lineSize = 0;
+    int* line = minseq(data, lineSizes, dataSize, lineSize);
+    std::cout << "minseq: " << lineSize << "elements:";
+    for (size_t i = 0; i < lineSize; i++) {
+      std::cout << " " << line[lineSize];
+    }
+    std::cout << '\n';
   }
 }
 
@@ -100,4 +111,19 @@ size_t kitserov::totalSize(size_t* lineSizes, size_t dataSize)
     result += lineSizes[i];
   }
   return result;
+}
+
+int* kitserov::minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& lineSize)
+{
+  size_t index = 0;
+  size_t min = lineSizes[0];
+  lineSize = 0;
+  for (size_t i = 1; i < dataSize; i++) {
+    if (min > lineSizes[i]) {
+      min = lineSizes[i];
+      index = i;
+    }
+  }
+  lineSize = min;
+  return data[index];
 }
