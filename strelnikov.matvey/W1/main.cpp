@@ -1,9 +1,34 @@
+#include <cstddef>
 #include <iostream>
+#include <new>
 
 bool check_trait(char *trait);
 
-void input_array(int *arr)
-{}
+int *input_array(size_t &count)
+{
+  int *arr = nullptr;
+  size_t size = 0, cnt = 0;
+  int val;
+  while (std::cin >> val) {
+    if (cnt == size) {
+      size = size > 0 ? size * 2 : 1;
+      int *newArr = nullptr;
+      try {
+        newArr = new int[size];
+      } catch (const std::bad_alloc &e) {
+        delete[] arr;
+        throw;
+      }
+      for (size_t i = 0; i < cnt; ++i) {
+        newArr[i] = arr[i];
+      }
+    }
+    arr[cnt] = val;
+    ++cnt;
+  }
+  count = cnt;
+  return arr;
+}
 
 int main(int argc, char **argv)
 {
@@ -12,7 +37,8 @@ int main(int argc, char **argv)
   }
   if (!check_trait(argv[2])) {
     std::cout << "Not support\n";
+    return 5;
   }
-  int *array = nullptr;
-  input_array(array);
+  size_t count = 0;
+  int *arr = input_array(count);
 }
