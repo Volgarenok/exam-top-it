@@ -6,7 +6,9 @@ namespace petrov
   int** extendSeq(int** old, size_t k);
   size_t* extendLen(size_t* old, size_t k);
   bool checkElements(size_t* lens, size_t k);
-
+  size_t size(size_t* lens, size_t k);
+  void maxseq(int** seq, size_t* lens, size_t k);
+  void minseq(int** seq, size_t* lens, size_t k);
 }
 
 bool petrov::checkElements(size_t* lens, size_t k)
