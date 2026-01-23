@@ -21,6 +21,44 @@ size_t petrov::size(size_t* lens, size_t k)
   return res;
 }
 
+void petrov::maxseq(int** seq, size_t* lens, size_t k)
+{
+  size_t m = 0;
+  for (size_t i = 1; i < k; ++i)
+  {
+    if (lens[i] > lens[m])
+    {
+      m = i;
+    }
+  }
+  std::cout << lens[m];
+
+  for (size_t j = 0; j < lens[m]; ++j)
+  {
+    std::cout << " " << seq[m][j];
+  }
+  std::cout << "\n";
+}
+
+void petrov::minseq(int** seq, size_t* lens, size_t k)
+{
+  size_t m = 0;
+  for (size_t i = 1; i < k; ++i)
+  {
+    if (lens[i] < lens[m])
+    {
+      m = i;
+    }
+  }
+  std::cout << lens[m];
+
+  for (size_t j = 0; j < lens[m]; ++j)
+  {
+    std::cout << " " << seq[m][j];
+  }
+  std::cout << "\n";
+}
+
 bool petrov::checkElements(size_t* lens, size_t k)
 {
   for(size_t i = 0; i < k; ++i)
