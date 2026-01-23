@@ -255,13 +255,30 @@ int main(int argc, char* argv[])
   
   const char* trait = validateArguments(argc, argv);
   
-  if (std::strcmp(trait, "size") != 0 &&
-      std::strcmp(trait, "negative") != 0 &&
-      std::strcmp(trait, "positive") != 0)
+  SequenceList sequences;
+  initSequenceList(&sequences);
+  
+  ErrorCode error = readSequences(&sequences);
+  
+  if (error != SUCCESS)
   {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    printError("Unknown trait", UNKNOWN_TRAIT);
+    const char* messages[] = {
+      "Success",
+      "Memory allocation failed",
+      "Invalid input format",
+      "No elements in sequences",
+      "Invalid arguments",
+      "Unknown trait",
+      "Empty input",
+      "Insufficient data"
+    };
+    clearSequenceList(&sequences);
+    printError(messages[error], error);
   }
+  
+  printTraitResult(trait, &sequences);
+  
+  clearSequenceList(&sequences);
   
   return SUCCESS;
 }
