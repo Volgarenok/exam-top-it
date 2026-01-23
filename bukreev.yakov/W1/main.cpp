@@ -34,6 +34,11 @@ int main(int argc, char* argv[])
   {
     return code;
   }
+
+  if (count == 0)
+  {
+    return 6;
+  }
 }
 
 int bukreev::getTrait(std::string traitName)
