@@ -95,4 +95,39 @@ int main(int argc, char* argv[])
   int totalElements = 0;
   bool hasElements = false;
   bool hasSequency = false;
+
+  try
+  {
+    while (true)
+    {
+      int size;
+      if (!luk::readInt(size, true))
+      {
+        break;
+      }
+
+      if (size < 0)
+      {
+        std::cerr << "size cant be negativ\n";
+        for (int i = 0; i < sequencesCount; ++i)
+        {
+          delete[] sequences[i];
+        }
+        delete[] sequences;
+        delete[] sequenceSizes;
+        return 2;
+      }
+    }
+  }
+  catch (const std::bad_alloc&)
+  {
+    std::cerr << "failed memory\n";
+    for (int i = 0; i < sequencesCount; ++i)
+    {
+      delete[] sequences[i];
+    }
+    delete[] sequences;
+    delete[] sequenceSizes;
+    return 1;
+  }
 }
