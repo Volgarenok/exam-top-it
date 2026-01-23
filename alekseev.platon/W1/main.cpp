@@ -1,6 +1,9 @@
+#include <cerrno>
+#include <climits>
 #include <cstring>
 #include <iostream>
 #include <limits>
+#include <string>
 #include <vector>
 
 namespace alekseev
@@ -258,13 +261,72 @@ alekseev::Trait parseTrait(const char* trait)
   return alekseev::Trait::kNotSupported;
 }
 
+namespace
+{
+
+bool readToken(std::istream& input, std::string& token)
+{
+  token.clear();
+  return static_cast <bool>(input >> token);
+}
+
+bool parseLongLong(const std::string& token, long long& value)
+{
+  errno = 0;
+  char* end = nullptr;
+  const char* begin = token.c_str();
+  const long long parsed = std::strtoll(begin, &end, 10);
+
+  if (errno != 0)
+  {
+    return false;
+  }
+
+  if (end == begin)
+  {
+    return false;
+  }
+
+  if (*end != '\0')
+  {
+    return false;
+  }
+
+  value = parsed;
+  return true;
+}
+
+bool parseInt(const std::string& token, int& value)
+{
+  long long parsed_ll = 0;
+  if (!parseLongLong(token, parsed_ll))
+  {
+    return false;
+  }
+
+  if (parsed_ll < static_cast <long long>(std::numeric_limits <int>::min()))
+  {
+    return false;
+  }
+
+  if (parsed_ll > static_cast <long long>(std::numeric_limits <int>::max()))
+  {
+    return false;
+  }
+
+  value = static_cast <int>(parsed_ll);
+  return true;
+}
+
+}
+
 alekseev::ReadStatus readSequence(
     std::istream& input,
     alekseev::Sequence& sequence,
     bool& saw_any_token)
 {
-  long long size_ll = 0;
-  if (!(input >> size_ll))
+  std::string token;
+  if (!readToken(input, token))
   {
     if (input.eof())
     {
@@ -274,6 +336,12 @@ alekseev::ReadStatus readSequence(
   }
 
   saw_any_token = true;
+
+  long long size_ll = 0;
+  if (!parseLongLong(token, size_ll))
+  {
+    return alekseev::ReadStatus::kParseError;
+  }
 
   if (size_ll < 0)
   {
@@ -287,13 +355,11 @@ alekseev::ReadStatus readSequence(
 
   const std::size_t size = static_cast <std::size_t>(size_ll);
   sequence.items.clear();
-
   sequence.items.reserve(size);
 
   for (std::size_t i = 0; i < size; ++i)
   {
-    int value = 0;
-    if (!(input >> value))
+    if (!readToken(input, token))
     {
       if (input.eof())
       {
@@ -301,6 +367,13 @@ alekseev::ReadStatus readSequence(
       }
       return alekseev::ReadStatus::kParseError;
     }
+
+    int value = 0;
+    if (!parseInt(token, value))
+    {
+      return alekseev::ReadStatus::kParseError;
+    }
+
     sequence.items.push_back(value);
   }
 
