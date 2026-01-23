@@ -12,7 +12,7 @@ int main(int argc, char ** argv)
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
-  int sum = 0;
+  int allSum = 0;
   size_t totalSize = 0;
   size_t negativeCount = 0;
   size_t positiveCount = 0;
@@ -21,6 +21,7 @@ int main(int argc, char ** argv)
   size_t minLength = ULLONG_MAX;
   int sum_negative = 0;
   int sum_positive = 0;
+  size_t dob = 0;
   bool notEmpty = false;
   bool hasSequence = false;
   size_t size = 0;
@@ -28,21 +29,25 @@ int main(int argc, char ** argv)
     hasSequence = true;
     if (size == 0) {
       emptySequences++;
-    } else if (size != 0) {
+    } else {
       notEmpty = true;
     }
     int * array = nullptr;
     try {
       array = new int[size];
     } catch (...){
-      delete[] array;
       return 1;
     }
     int a = 0;
     for (size_t i = 0; i < size; ++i) {
+      int sum = 0;
       if (!(std::cin >> a)) {
         delete[] array;
-        return 2;
+        if (std::cin.eof()) {
+          return 7;
+        } else {
+          return 2;
+        }
       }
       sum += a;
       array[i] = a;
@@ -53,11 +58,15 @@ int main(int argc, char ** argv)
         negativeCount++;
         sum_negative += a;
       }
+      if (sum > 61) {
+        dob++;
+      }
+      allSum += sum;
     }
     if (maxLength < size) {
         maxLength = size;
     }
-    if (minLength > size) {
+    if (minLength > size & size != 0) {
         minLength = size;
     }
     totalSize += size;
@@ -67,7 +76,7 @@ int main(int argc, char ** argv)
     std::cerr << "bad input";
     return 2;
   }
-  if (!hasSequence) { // проверка пустого ввода
+  if (!hasSequence) {
     std::cerr << "Empty input\n";
     return 6;
   }
@@ -87,6 +96,12 @@ int main(int argc, char ** argv)
     std::cout << minLength << "\n";
   } else if (trait == "empty") {
     std::cout << emptySequences << "\n";
+  } else if (trait == "sum-negative") {
+    std::cout << sum_negative << "\n";
+  } else if (trait == "sum-positive") {
+    std::cout << sum_positive << "\n";
+  } else if (trait == "dobsov") {
+    std::cout << dob << "\n";
   }
   return 0;
 }
