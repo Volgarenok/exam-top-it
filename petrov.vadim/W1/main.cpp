@@ -180,6 +180,10 @@ int main(int argc, char** argv)
     lens = petrov::extendLen(lens, scount);
     if (!lens)
     {
+      for (size_t i = 0; i < scount; ++i)
+      {
+        delete[] seqs[i];
+      }
       delete[] lens;
       delete[] seqs;
       std::cerr << "memory failed\n";
@@ -189,6 +193,10 @@ int main(int argc, char** argv)
     seqs = petrov::extendSeq(seqs, scount);
     if (!seqs)
     {
+      for (size_t i = 0; i < scount; ++i)
+      {
+        delete[] seqs[i];
+      }
       delete[] lens;
       delete[] seqs;
       std::cerr << "memory failed\n";
