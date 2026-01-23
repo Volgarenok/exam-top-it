@@ -16,7 +16,7 @@ int main(int argc, char* argv[]) {
     );
 
   if (!support) {
-    std::cout << "<NOT SUPPORT>";
+    std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
 
@@ -42,7 +42,7 @@ int main(int argc, char* argv[]) {
     anyInput = true;
 
     if (n < 0) {
-      std::cerr << "Invalid size";
+      std::cerr << "Invalid size\n";
       return 2;
     }
 
@@ -51,7 +51,7 @@ int main(int argc, char* argv[]) {
       try {
         stack = new int[n];
       } catch (const std::bad_alloc& err) {
-        std::cerr << "Bad alloc: " << err.what();
+        std::cerr << "Bad alloc: " << err.what() << '\n';
         return 1;
       }
     }
@@ -78,7 +78,7 @@ int main(int argc, char* argv[]) {
   }
 
   if (totalSize == 0) {
-    std::cerr << "No elements found";
+    std::cerr << "No elements found\n";
     return 3;
   }
 
