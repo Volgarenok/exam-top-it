@@ -139,9 +139,7 @@ bool chernov::is_in_params(const char * params[], size_t count, const char * par
 
 void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * counts, const char * param)
 {
-  std::cout << param << ": ";
   if (strcmp(param, "all") == 0) {
-    std::cout << "\n";
     for (size_t i = 0; i < count_params; ++i) {
       if (strcmp(params[i], "all") != 0) {
         calculate_characteristic(numbers, count, counts, params[i]);
