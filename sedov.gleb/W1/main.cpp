@@ -4,9 +4,9 @@
 namespace sedov
 {
   bool strEqual(const char * a, const char * b);
-  int calcSize(int * b, int c);
-  int calcNeg(int ** a, int * b, int c);
-  int calcPos(int ** a, int * b, int c);
+  int calcSize(const int * b, int c);
+  int calcNeg(const int ** a, const int * b, int c);
+  int calcPos(const int ** a, const int * b, int c);
 }
 
 int main(int argc, char ** argv)
@@ -155,7 +155,7 @@ bool sedov::strEqual(const char * a, const char * b)
   return (a[i] == '\0' && b[i] == '\0');
 }
 
-int sedov::calcSize(int * b, int c)
+int sedov::calcSize(const int * b, int c)
 {
   int size = 0;
   for (int i = 0; i < c; ++i)
@@ -165,7 +165,7 @@ int sedov::calcSize(int * b, int c)
   return size;
 }
 
-int sedov::calcNeg(int ** a, int * b, int c)
+int sedov::calcNeg(const int ** a, const int * b, int c)
 {
   int count = 0;
   for (int i = 0; i < c; ++i)
@@ -181,7 +181,7 @@ int sedov::calcNeg(int ** a, int * b, int c)
   return count;
 }
 
-int sedov::calcPos(int ** a, int * b, int c)
+int sedov::calcPos(const int ** a, const int * b, int c)
 {
   int count = 0;
   for (int i = 0; i < c; ++i)
