@@ -94,6 +94,27 @@ Sequence* createSequence(SequenceList* list, int size)
   return seq;
 }
 
+Sequence* getHead(const SequenceList* list)
+{
+  return list->head;
+}
+
+int getTotalSequences(const SequenceList* list)
+{
+  return list->totalSequences;
+}
+
+int getTotalElements(const SequenceList* list)
+{
+  return list->totalElements;
+}
+
+bool hasElements(const SequenceList* list)
+{
+  return list->totalElements > 0;
+}
+
+
 void printError(const char* message, ErrorCode code)
 {
   std::cerr << "Error: " << message << std::endl;
