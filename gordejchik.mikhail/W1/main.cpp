@@ -75,4 +75,5 @@ int main(int argc, char *argv[]) {
     hasInput = true;
     
   return 0;
+  }
 }
