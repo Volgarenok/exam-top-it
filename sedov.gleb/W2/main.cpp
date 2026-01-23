@@ -86,6 +86,19 @@ int main(int argc, char ** argv)
     }
     inFile.close();
   }
+
+  std::ofstream outFile(outputFileName);
+  if (!outFile)
+  {
+    std::cerr << "Failed to open output file\n";
+    freeSequences(allSequences, seqSizes, seqCount);
+    return 11;
+  }
+  for (int i = 0; i < seqCount; ++i)
+  {
+    writeSequence(outFile, allSequences[i], seqSizes[i]);
+  }
+  outFile.close();
 }
 
 bool sedov::strEqual(const char * a, const char * b)
