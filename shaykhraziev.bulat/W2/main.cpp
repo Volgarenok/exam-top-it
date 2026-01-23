@@ -487,7 +487,7 @@ int shaykhraziev::parse_all_files(
 )
 {
   bool has_file_with_no_tokens = false;
-  for (size_t i = 3; i < argc; ++i) {
+  for (size_t i = 3; i < static_cast<size_t>(argc); ++i) {
     std::ifstream in(argv[i]);
     if (!in) {
       return 11;
