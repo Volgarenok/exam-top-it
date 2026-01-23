@@ -16,6 +16,7 @@ int main(int argc, char* argv[])
   }
   int** data = nullptr;
   size_t dataSize = 0;
+  size_t* lineSizes = nullptr;
   size_t countLine = 0;
   std::cin >> countLine;
   if (std::cin.fail()) {
@@ -49,9 +50,18 @@ int main(int argc, char* argv[])
       delete[] data;
       data = temp;
       dataSize++;
+
+      size_t* tempSizes = new size_t[dataSize + 1];
+      for (size_t i = 0; i < dataSize; i++) {
+        tempSizes[i] = lineSizes[i];
+      }
+      tempSizes[dataSize] = countLine;
+      delete[] lineSizes;
+      lineSizes = tempSizes;
     } catch (...) {
       std::cerr << "bad allocation memory\n";
       delete[] line;
+      delete[] lineSizes;
       dataDelete(data, dataSize);
       return 1;
     }
@@ -63,6 +73,7 @@ int main(int argc, char* argv[])
   }
   traitOutput(argv[1], data, dataSize);
   dataDelete(data, dataSize);
+  delete[] lineSizes;
   return 0;
 }
 
