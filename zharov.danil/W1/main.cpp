@@ -50,13 +50,13 @@ int main(int argc, char ** argv)
           std::cerr << "<Not enought nums>\n";
           delete[] array;
           delete[] lens_arrays;
-          zharov::destroy(arrays, start_len);
+          zharov::destroy(arrays, j);
           return 7;
         } else if (std::cin.fail()) {
           std::cerr << "<Bad enter>\n";
           delete[] array;
           delete[] lens_arrays;
-          zharov::destroy(arrays, start_len);
+          zharov::destroy(arrays, j);
           return 2;
         }
       }
@@ -69,7 +69,7 @@ int main(int argc, char ** argv)
     }
   } catch (const std::bad_alloc &e) {
     delete[] array;
-    zharov::destroy(arrays, start_len);
+    zharov::destroy(arrays, j);
     delete[] lens_arrays;
     std::cerr << e.what() << "\n";
     return 1;
@@ -77,31 +77,31 @@ int main(int argc, char ** argv)
 
   if (!std::cin.eof() && std::cin.fail()) {
     std::cerr << "<Bad enter>\n";
-    zharov::destroy(arrays, start_len);
+    zharov::destroy(arrays, j);
     delete[] array;
     delete[] lens_arrays;
     return 2;
   }
-  if (zharov::is_empty(lens_arrays, start_len)) {
+  if (zharov::is_empty(lens_arrays, j)) {
     std::cerr << "<Empty arrays>\n";
-    zharov::destroy(arrays, start_len);
+    zharov::destroy(arrays, j);
     delete[] lens_arrays;
     return 3;
   }
   if (std::strcmp("size", argv[1]) == 0) {
-    std::cout << zharov::size(lens_arrays, start_len) << "\n";
+    std::cout << zharov::size(lens_arrays, j) << "\n";
   } else if (std::strcmp("maxln", argv[1]) == 0) {
-    std::cout << zharov::maxln(lens_arrays, start_len) << "\n";
+    std::cout << zharov::maxln(lens_arrays, j) << "\n";
   } else if (std::strcmp("minln", argv[1]) == 0) {
-    std::cout << zharov::minln(lens_arrays, start_len) << "\n";
+    std::cout << zharov::minln(lens_arrays, j) << "\n";
   } else {
     std::cerr << "<NOT SUPPORT>\n";
-    zharov::destroy(arrays, start_len);
+    zharov::destroy(arrays, j);
     delete[] lens_arrays;
     return 5;
   }
 
-  zharov::destroy(arrays, start_len);
+  zharov::destroy(arrays, j);
   delete[] lens_arrays;
 }
 
