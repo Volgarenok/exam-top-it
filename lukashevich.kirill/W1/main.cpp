@@ -23,7 +23,55 @@ namespace lukashevich
   }
 }
 
-int main()
+int main(int argc, char* argv[])
 {
-  return 0;
+  if (argc != 2)
+  {
+    std::cerr << "invalig number arguments\n";
+    return 4;
+  }
+
+  std::string trait = argv[1];
+  
+  const char* allTraits[] = {
+    "size", "median", "maxln", "maxseq", "minln", "minseq",
+    "negative", "positive", "medianln", "empty", "sum-negative",
+    "sum-positive", "average", "sigma", "dobsov", "all"
+  };
+  const int allTraitsCount = 16;
+
+  bool found = false;
+  for (int i = 0; i < allTraitsCount; ++i)
+  {
+    if (trait == allTraits[i])
+    {
+      found = true;
+      break;
+    }
+  }
+  
+  if (!found)
+  {
+    std::cerr << "Wrong trait\n";
+    return 5;
+  }
+  
+  const char* goodTraits[] = {"size", "maxln", "minln"};
+  const int goodTraitscount = 3;
+  
+  bool isGood = false;
+  for (int i = 0; i < goodTraitscount; ++i)
+  {
+    if (trait == goodTraits[i])
+    {
+      isGood = true;
+      break;
+    }
+  }
+  
+  if (!isGood)
+  {
+    std::cout << "< NOT SUPPORT >\n";
+    return 0;
+  }
 }
