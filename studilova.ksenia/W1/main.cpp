@@ -78,8 +78,9 @@ int main(int argc, char* argv[])
 
   bool isSize = studilova::isEqual(trait, "size");
   bool isMinln = studilova::isEqual(trait, "minln");
+  bool isMaxln = studilova::isEqual(trait, "maxln");
 
-  if (!isSize && !isMinln)
+  if (!isSize && !isMinln && !isMaxln)
   {
     std::cout << "<NOT SUPPORT>\n";
     return 5;
@@ -203,6 +204,17 @@ int main(int argc, char* argv[])
       return 3;
     }
     result = studilova::minLength(sizes, count);
+  }
+  else if (isMaxln)  // ← ДОБАВИТЬ ЭТОТ БЛОК
+  {
+    if (count == 0)
+    {
+      delete[] sequences;
+      delete[] sizes;
+      std::cerr << "No elements\n";
+      return 3;
+    }
+    result = studilova::maxLength(sizes, count);
   }
 
   std::cout << result << "\n";
