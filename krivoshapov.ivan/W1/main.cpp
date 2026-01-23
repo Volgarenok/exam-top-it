@@ -96,6 +96,31 @@ namespace krivoshapov
           return nullptr;
         }
       }
+
+      if (*count >= capacity)
+      {
+        const size_t newCapacity = capacity * 2;
+        Sequence *newSequences = static_cast<Sequence *>(
+            std::realloc(sequences, newCapacity * sizeof(Sequence)));
+
+        if (newSequences == nullptr)
+        {
+          std::free(data);
+          for (size_t i = 0; i < *count; ++i)
+          {
+            std::free(sequences[i].data);
+          }
+          std::free(sequences);
+          printError("Memory allocation failed", 1);
+        }
+
+        sequences = newSequences;
+        capacity = newCapacity;
+      }
+
+      sequences[*count].data = data;
+      sequences[*count].size = static_cast<size_t>(currentSize);
+      (*count)++;
     }
 
     return sequences;
