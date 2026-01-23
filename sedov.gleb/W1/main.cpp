@@ -4,7 +4,7 @@
 namespace sedov
 {
   bool strEqual(const char * a, const char * b);
-  int calcSize(int ** a, int * b, int c);
+  int calcSize(int * b, int c);
   int calcNeg(int ** a, int * b, int c);
   int calcPos(int ** a, int * b, int c);
 }
@@ -42,7 +42,7 @@ int main(int argc, char ** argv)
     {
       int newCapacity = (capacity == 0) ? 4 : capacity * 2;
       int** newSequences = new int*[newCapacity];
-      for (int i = 0; i < seqCount; ++i)
+      for (size_t i = 0; i < seqCount; ++i)
       {
         newSequences[i] = sequences[i];
       }
@@ -52,7 +52,7 @@ int main(int argc, char ** argv)
       }
       sequences = newSequences;
       int* newSeqSizes = new int[newCapacity];
-      for (int i = 0; i < seqCount; ++i)
+      for (size_t i = 0; i < seqCount; ++i)
       {
         newSeqSizes[i] = seqSizes[i];
       }
@@ -106,7 +106,7 @@ int main(int argc, char ** argv)
   {
     if (sedov::strEqual(t, "size"))
     {
-      result = sedov::calcSize(sequences, seqSizes, seqCount);
+      result = sedov::calcSize(seqSizes, seqCount);
     }
     else if (sedov::strEqual(t, "negative"))
     {
@@ -118,6 +118,23 @@ int main(int argc, char ** argv)
     }
     std::cout << result << "\n";
   }
+
+  if (sequences)
+  {
+    for (size_t i = 0; i < seqCount; ++i)
+    {
+      if (sequences[i])
+      {
+        delete[] sequences[i];
+      }
+    }
+    delete[] sequences;
+  }
+  if (seqSizes)
+  {
+    delete[] seqSizes;
+  }
+  return returnCode;
 }
 
 bool sedov::strEqual(const char * a, const char * b)
@@ -138,7 +155,7 @@ bool sedov::strEqual(const char * a, const char * b)
   return (a[i] == '\0' && b[i] == '\0');
 }
 
-int sedov::calcSize(int ** a, int * b, int c)
+int sedov::calcSize(int * b, int c)
 {
   int size = 0;
   for (int i = 0; i < c; ++i)
