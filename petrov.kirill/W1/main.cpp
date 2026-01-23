@@ -1,6 +1,6 @@
 #include <iostream>
 
-int main(int argc, char* argv[]) {
+int main(int argc, char** argv) {
   int** massive_rezults = new int*[10000];
   size_t poz = 0;
   size_t a;
