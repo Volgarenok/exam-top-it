@@ -160,16 +160,6 @@ namespace nabieva
     }
     return static_cast<double>(sum) / seqs.totalElements;
   }
-  void printAllCharacteristics(const Sequences& seqs)
-  {
-    std::cout << calculateSize(seqs) << std::endl;
-    std::cout << calculateMaxLength(seqs) << std::endl;
-    std::cout << calculateMinLength(seqs) << std::endl;
-    std::cout << countNegative(seqs) << std::endl;
-    std::cout << countPositive(seqs) << std::endl;
-    std::cout << countEmptySequences(seqs) << std::endl;
-    std::cout << calculateAverage(seqs) << std::endl;
-  }
   bool processTrait(const Sequences& seqs, const std::string& trait)
   {
     if (trait == "size") {
@@ -198,10 +188,6 @@ namespace nabieva
     }
     else if (trait == "average") {
       std::cout << calculateAverage(seqs) << std::endl;
-      return true;
-    }
-    else if (trait == "all") {
-      printAllCharacteristics(seqs);
       return true;
     }
     return false;
