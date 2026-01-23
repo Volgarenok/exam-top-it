@@ -2,15 +2,34 @@
 #include <new>
 #include <cstring>
 
+void expand_lengths(size_t **lengths, size_t s, size_t &cap)
+{
+  size_t newCap = (cap == 0) ? 1 : cap * 2;
+  size_t *tmp = new size_t[newCap];
+  if (*lengths != nullptr)
+  {
+    for (size_t i = 0; i < s; ++i)
+    {
+      tmp[i] = (*lengths)[i];
+    }
+    delete[] *lengths;
+  }
+  *lengths = tmp;
+  cap = newCap;
+}
+
 void expand(int ***massive, size_t s, size_t &cap)
 {
   size_t newCap = (cap == 0) ? 1 : cap * 2;
   int **tmp = new int *[newCap];
-  for (size_t i = 0; i < s; ++i)
+  if (*massive != nullptr)
   {
-    tmp[i] = (*massive)[i];
+    for (size_t i = 0; i < s; ++i)
+    {
+      tmp[i] = (*massive)[i];
+    }
+    delete[] *massive;
   }
-  delete[] *massive;
   *massive = tmp;
   cap = newCap;
 }
@@ -19,9 +38,12 @@ int main(int argc, char **argv)
 {
   if (argc != 2)
   {
+    std::cerr << "Invalid number of arguments\n";
+    return 4;
   }
   size_t n = 0;
   int **sequences = nullptr;
+  size_t *lengths = nullptr;
   size_t size = 0;
   size_t capacity = 0;
   while (std::cin >> n)
@@ -39,6 +61,7 @@ int main(int argc, char **argv)
         delete[] sequences[i];
       }
       delete[] sequences;
+      delete[] lengths;
       return 1;
     }
     size_t i = 0;
@@ -58,42 +81,98 @@ int main(int argc, char **argv)
         delete[] sequences[j];
       }
       delete[] sequences;
-      std::cerr << "\n";
+      delete[] lengths;
+      std::cerr << "Insufficient elements in sequence\n";
       return 7;
     }
 
     if (size >= capacity)
     {
+      size_t oldCap = capacity;
       try
       {
         expand(&sequences, size, capacity);
+        expand_lengths(&lengths, size, oldCap);
       }
       catch (const std::bad_alloc &)
       {
         std::cerr << "Bad alloc\n";
+        delete[] sqn;
         for (size_t i = 0; i < size; ++i)
         {
           delete[] sequences[i];
         }
         delete[] sequences;
+        delete[] lengths;
         return 1;
       }
     }
-    sequences[size++] = sqn;
+    sequences[size] = sqn;
+    lengths[size] = n;
+    size++;
   }
   if (std::strcmp(argv[1], "size") == 0)
   {
-    std::cout << size << "\n";
+    size_t totalElements = 0;
+    for (size_t i = 0; i < size; ++i)
+    {
+      totalElements += lengths[i];
+    }
+    std::cout << totalElements << "\n";
   }
   else if (std::strcmp(argv[1], "maxln") == 0)
   {
+    size_t maxLen = 0;
+    for (size_t i = 0; i < size; ++i)
+    {
+      if (lengths[i] > maxLen)
+      {
+        maxLen = lengths[i];
+      }
+    }
+    std::cout << maxLen << "\n";
   }
   else if (std::strcmp(argv[1], "empty") == 0)
   {
+    size_t emptyCount = 0;
+    for (size_t i = 0; i < size; ++i)
+    {
+      if (lengths[i] == 0)
+      {
+        emptyCount++;
+      }
+    }
+    std::cout << emptyCount << "\n";
   }
   else
   {
-    std::cout << "<NOT SUPPORT>\n";
+    const char *validTraits[] = {"size",     "median",   "maxln",    "maxseq", "minln",        "minseq",
+                                 "negative", "positive", "medianln", "empty",  "sum-negative", "sum-positive",
+                                 "average",  "sigma",    "dobsov",   "all"};
+    bool found = false;
+    for (size_t i = 0; i < 16; ++i)
+    {
+      if (std::strcmp(argv[1], validTraits[i]) == 0)
+      {
+        found = true;
+        break;
+      }
+    }
+    if (found)
+    {
+      std::cout << "<NOT SUPPORT>\n";
+    }
+    else
+    {
+      std::cerr << "Invalid trait\n";
+      for (size_t i = 0; i < size; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 5;
+    }
   }
 
   for (size_t i = 0; i < size; ++i)
@@ -101,4 +180,5 @@ int main(int argc, char **argv)
     delete[] sequences[i];
   }
   delete[] sequences;
+  delete[] lengths;
 }
