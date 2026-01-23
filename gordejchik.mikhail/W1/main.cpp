@@ -63,13 +63,26 @@ namespace gordejchik
     }
     return maxLen;
   }
+  
+  int getMinLength(const SequenceList &list)
+  {
+    int minLen = list.sequences[0].size;
+    for (int i = 1; i < list.count; ++i) {
+      if (list.sequences[i].size < minLen) {
+        minLen = list.sequences[i].size;
+      }
+    }
+    return minLen;
+  }
     
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
   if (std::strcmp(trait, "size") == 0) {
       std::cout << getTotalSize(list) << "\n";
     } else if (std::strcmp(trait, "maxln") == 0) {
-      std::cout << getMaxLength(list) << "\n"; 
+      std::cout << getMaxLength(list) << "\n";
+    }  else if (std::strcmp(trait, "minln") == 0) {
+       std::cout << getMinLength(list) << "\n";
     } else {
         std::cout << "<NOT SUPPORT>\n";
     }
