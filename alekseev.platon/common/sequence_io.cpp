@@ -76,19 +76,6 @@ bool isKnownTrait(const char* trait)
   {
     return true;
   }
-  if (std::strcmp(trait, "positive") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "negative") == 0)
-  {
-    return true;
-  }
-  if (std::strcmp(trait, "dobsov") == 0)
-  {
-    return true;
-  }
-
   if (std::strcmp(trait, "median") == 0)
   {
     return true;
@@ -106,6 +93,14 @@ bool isKnownTrait(const char* trait)
     return true;
   }
   if (std::strcmp(trait, "minseq") == 0)
+  {
+    return true;
+  }
+  if (std::strcmp(trait, "negative") == 0)
+  {
+    return true;
+  }
+  if (std::strcmp(trait, "positive") == 0)
   {
     return true;
   }
@@ -133,6 +128,10 @@ bool isKnownTrait(const char* trait)
   {
     return true;
   }
+  if (std::strcmp(trait, "dobsov") == 0)
+  {
+    return true;
+  }
   if (std::strcmp(trait, "all") == 0)
   {
     return true;
@@ -147,17 +146,65 @@ Trait parseTrait(const char* trait)
   {
     return Trait::kSize;
   }
-  if (std::strcmp(trait, "positive") == 0)
+  if (std::strcmp(trait, "median") == 0)
   {
-    return Trait::kPositive;
+    return Trait::kMedian;
+  }
+  if (std::strcmp(trait, "maxln") == 0)
+  {
+    return Trait::kMaxln;
+  }
+  if (std::strcmp(trait, "maxseq") == 0)
+  {
+    return Trait::kMaxseq;
+  }
+  if (std::strcmp(trait, "minln") == 0)
+  {
+    return Trait::kMinln;
+  }
+  if (std::strcmp(trait, "minseq") == 0)
+  {
+    return Trait::kMinseq;
   }
   if (std::strcmp(trait, "negative") == 0)
   {
     return Trait::kNegative;
   }
+  if (std::strcmp(trait, "positive") == 0)
+  {
+    return Trait::kPositive;
+  }
+  if (std::strcmp(trait, "medianln") == 0)
+  {
+    return Trait::kMedianln;
+  }
+  if (std::strcmp(trait, "empty") == 0)
+  {
+    return Trait::kEmpty;
+  }
+  if (std::strcmp(trait, "sum-negative") == 0)
+  {
+    return Trait::kSumNegative;
+  }
+  if (std::strcmp(trait, "sum-positive") == 0)
+  {
+    return Trait::kSumPositive;
+  }
+  if (std::strcmp(trait, "average") == 0)
+  {
+    return Trait::kAverage;
+  }
+  if (std::strcmp(trait, "sigma") == 0)
+  {
+    return Trait::kSigma;
+  }
   if (std::strcmp(trait, "dobsov") == 0)
   {
     return Trait::kDobsov;
+  }
+  if (std::strcmp(trait, "all") == 0)
+  {
+    return Trait::kAll;
   }
 
   return Trait::kNotSupported;

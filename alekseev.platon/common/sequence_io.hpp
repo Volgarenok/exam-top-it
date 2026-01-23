@@ -11,9 +11,21 @@ namespace alekseev
 enum class Trait
 {
   kSize,
-  kPositive,
+  kMedian,
+  kMaxln,
+  kMaxseq,
+  kMinln,
+  kMinseq,
   kNegative,
+  kPositive,
+  kMedianln,
+  kEmpty,
+  kSumNegative,
+  kSumPositive,
+  kAverage,
+  kSigma,
   kDobsov,
+  kAll,
   kNotSupported
 };
 
