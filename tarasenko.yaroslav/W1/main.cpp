@@ -21,22 +21,20 @@ bool is_supported(const char * trait)
 
 int main(int argc, char ** argv)
 {
+  if (argc != 2)
+  {
+    std::cerr << "incorrect arguments\n";
+    return 4;
+  }
   const char * trait = argv[1];
   if (!is_supported(trait))
   {
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
-  if (argc != 2)
-  {
-    std::cerr << "incorrect arguments\n";
-    return 4;
-  }
   int * temp_arr = nullptr;
   int * all_nums = nullptr;
   size_t count_of_empty = 0;
-  size_t count_of_seq = 0;
-  size_t sum_of_lens = 0;
   size_t cur_count = 0;
   size_t all_numbers_count = 0;
   int sum_of_all = 0;
@@ -55,8 +53,6 @@ int main(int argc, char ** argv)
       std::cerr << "empty input\n";
       return 6;
     }
-    count_of_seq++;
-    sum_of_lens += cur_count;
     if (cur_count == 0)
     {
       count_of_empty++;
@@ -168,5 +164,23 @@ int main(int argc, char ** argv)
       std::cout << min_seq[i] << " ";
     }
     std::cout << "\n";
+  } else if (std::strcmp(trait, "negative"))
+  {
+    std::cout << negative_count << "\n";
+  } else if (std::strcmp(trait, "positive"))
+  {
+    std::cout << positive_count << "\n";
+  } else if (std::strcmp(trait, "empty"))
+  {
+    std::cout << count_of_empty << "\n";
+  } else if (std::strcmp(trait, "sum-negative"))
+  {
+    std::cout << sum_of_negative << "\n";
+  } else if (std::strcmp(trait, "sum-positive"))
+  {
+    std::cout << sum_of_positive << "\n";
+  } else if (std::strcmp(trait, "average"))
+  {
+    std::cout << sum_of_all / all_numbers_count << "\n";
   }
 }
