@@ -88,6 +88,8 @@ int main(int argc, char **argv)
     }
   } else if (trait == "maxIn") {
     std::cout << maxSeqSize << "\n";
+  } else {
+    std::cout << "<NOT SUPPORT\n";
   }
 
   return 0;
