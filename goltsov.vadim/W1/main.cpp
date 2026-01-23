@@ -248,6 +248,12 @@ int main(int argc, char** argv)
   {
     std::cout << total_size << ' ' << med << ' ' << avg << ' ' << sig << ' ' << empty << '\n';
   }
+  else if (strcmp(trait, "maxln") && strcmp(trait, "maxseq") && strcmp(trait, "minln") && strcmp(trait, "minseq")
+    && strcmp(trait, "medianln") && strcmp(trait, "sum-negative") && strcmp(trait, "sum-positive") && strcmp(trait, "dobsov"))
+  {
+    return 5;
+    std::cerr << "<NOT SUPPORT>" << '\n';
+  }
   else
   {
     std::cout << "<NOT SUPPORT>" << '\n';
