@@ -33,8 +33,8 @@ int main(int argc, char* argv[]) {
   size_t seq_capacity = 0;
   int x;
   int**tmp{};
-  size_t* tmp_lengths;
-  int* seq;
+  size_t* tmp_lengths{};
+  int* seq{};
   while (std::cin>> x) {
     size_t n = x;
     try {
