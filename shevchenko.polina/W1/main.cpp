@@ -169,4 +169,62 @@ int main(int argc, char* argv[])
         std::cerr << "empty input\n";
         return 6;
     }
+    int has_elements = 0;
+    
+    while (std::cin.peek() != EOF)
+    {
+        int size;
+        std::cin >> size;
+        
+        if (!std::cin)
+        {
+            if (std::cin.eof() && count == 0)
+            {
+                std::cerr << "empty input\n";
+                memory();
+                return 6;
+            }
+            break;
+        }
+        
+        if (size < 0)
+        {
+            std::cerr << "negative sequence size\n";
+            memory();
+            return 2;
+        }
+        
+    int result = add_seq(size);
+    if (result != 0)
+    {
+        std::cerr << "memory allocation failed\n";
+        memory();
+        return result;
+    }
+    for (int i = 0; i < size; i++)
+    {
+        int element;
+        std::cin >> element;
+            
+        if (!std::cin)
+        {
+            std::cerr << "unexpected EOF while reading sequence elements\n";
+            memory();
+            return 7;
+        }
+            
+        seq[count - 1][i] = element;
+        has_elements = 1;
+      }
+    }
+    if (!has_elements)
+    {
+        std::cerr << "no elements in sequences\n";
+        memory();
+        return 3;
+    }
+    
+    int result = process_trait(argv[1]);
+    memory();
+    return result;
 }
