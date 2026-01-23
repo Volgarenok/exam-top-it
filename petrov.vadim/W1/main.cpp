@@ -9,5 +9,15 @@ int main(int argc, char** argv)
     return 4;
   }
 
+  char** trait = nullptr;
+  try
+  {
+    trait = argv;
+  }
+  catch(const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+  }
+  
   return 0;
 }
