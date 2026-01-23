@@ -221,6 +221,138 @@ void karpovich::printMaxseq(int *data, int *sizes, int seqs)
   std::cout << '\n';
 }
 
+void karpovich::printMinln(int *sizes, int seqs)
+{
+  int min = sizes[0];
+  for (int i = 1; i < seqs; ++i) {
+    if (sizes[i] < min) {
+      min = sizes[i];
+    }
+  }
+  std::cout << min << '\n';
+}
+
+void karpovich::printMinseq(int *data, int *sizes, int seqs)
+{
+  int minIdx = 0;
+  int minLen = sizes[0];
+  for (int i = 1; i < seqs; ++i) {
+    if (sizes[i] < minLen) {
+      minLen = sizes[i];
+      minIdx = i;
+    }
+  }
+
+  std::cout << minLen;
+  if (minLen > 0) {
+    int start = 0;
+    for (int i = 0; i < minIdx; ++i) {
+      start += sizes[i];
+    }
+    for (int i = 0; i < minLen; ++i) {
+      std::cout << " " << data[start + i];
+    }
+  }
+  std::cout << '\n';
+}
+
+void karpovich::printMedianln(int *sizes, int seqs)
+{
+  int *copy = new int[seqs];
+  for (int i = 0; i < seqs; ++i) {
+    copy[i] = sizes[i];
+  }
+  std::sort(copy, copy + seqs);
+
+  int median;
+  if (seqs % 2 == 0) {
+    median = (copy[seqs / 2 - 1] + copy[seqs / 2]) / 2;
+  } else {
+    median = copy[seqs / 2];
+  }
+
+  std::cout << median << '\n';
+  delete[] copy;
+}
+
+void karpovich::printEmpty(int *sizes, int seqs)
+{
+  int cnt = 0;
+  for (int i = 0; i < seqs; ++i) {
+    if (sizes[i] == 0) {
+      ++cnt;
+    }
+  }
+  std::cout << cnt << '\n';
+}
+
+void karpovich::printSumNegative(int *data, int n)
+{
+  int sum = 0;
+  for (int i = 0; i < n; ++i) {
+    if (data[i] < 0) {
+      sum += data[i];
+    }
+  }
+  std::cout << sum << '\n';
+}
+
+void karpovich::printSumPositive(int *data, int n)
+{
+  int sum = 0;
+  for (int i = 0; i < n; ++i) {
+    if (data[i] > 0) {
+      sum += data[i];
+    }
+  }
+  std::cout << sum << '\n';
+}
+
+void karpovich::printAverage(int *data, int n)
+{
+  int sum = 0;
+  for (int i = 0; i < n; ++i) {
+    sum += data[i];
+  }
+  double avg = static_cast< double >(sum) / n;
+  std::cout << avg << '\n';
+}
+
+void karpovich::printSigma(int *data, int n)
+{
+  int sum = 0;
+  for (int i = 0; i < n; ++i) {
+    sum += data[i];
+  }
+  double avg = static_cast< double >(sum) / n;
+
+  double sumSq = 0.0;
+  for (int i = 0; i < n; ++i) {
+    double diff = data[i] - avg;
+    sumSq += diff * diff;
+  }
+
+  double sigma = sqrt(sumSq / n);
+  std::cout << sigma << '\n';
+}
+
+void karpovich::printDobsov(int *data, int *sizes, int seqs)
+{
+  int cnt = 0;
+  int start = 0;
+  for (int i = 0; i < seqs; ++i) {
+    int sum = 0;
+    for (int j = 0; j < sizes[i]; ++j) {
+      sum += data[start + j];
+    }
+    if (sum < 61) {
+      ++cnt;
+    }
+    start += sizes[i];
+  }
+  std::cout << cnt << '\n';
+}
+
 int karpovich::process(const char *trait, int *data, int total, int *sizes, int seqs)
 {
   if (total == 0) {
