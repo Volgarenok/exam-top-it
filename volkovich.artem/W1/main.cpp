@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring>
+#include <limits>
 
 
 namespace volkovich {
@@ -121,6 +122,27 @@ int main(int argc, char* argv[]) {
     for (int i = 0; i < lengths[max_ind];i++) {
       std::cout << sequences[max_ind][i] << ' ';
     }
+  } else if (strcmp(par_type, "minseq")==0) {
+    size_t min_len = std::numeric_limits<size_t>::max();
+    size_t min_ind = 0;
+    for (size_t i = 0;i<seq_count;i++) {
+      if (lengths[i] < min_len) {
+        min_len = lengths[i];
+        min_ind = i;
+      }
+    }
+    std::cout << min_len<<'\n';
+    for (int i = 0; i < lengths[min_ind];i++) {
+      std::cout << sequences[min_ind][i] << ' ';
+    }
+  } else if (strcmp(par_type, "minln")==0) {
+    size_t min_len = std::numeric_limits<size_t>::max();
+    for (size_t i = 0;i<seq_count;i++) {
+      if (lengths[i] > min_len) {
+        min_len = lengths[i];
+      }
+    }
+    std::cout<< min_len;
   }
   else {
     std::cout<<"<NOT SUPPORT>";
