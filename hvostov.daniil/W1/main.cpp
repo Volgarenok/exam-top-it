@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 
 namespace hvostov {
   void deleteArr(int ** arr, size_t & size);
@@ -6,17 +7,27 @@ namespace hvostov {
   void extendArr(int *** arr, size_t & size);
   void resizeArr(int *** arr, size_t & size, size_t new_size);
   void printArrays(int ** arrays, size_t size);
+  size_t getSize(int ** arrays, size_t size);
 }
 
 void hvostov::printArrays(int ** arrays, size_t size)
 {
   std::cout << "\n";
   for (size_t i = 0; i < size; i++) {
-    for (size_t j = 1; j < (size_t)arrays[i][0]; j++) {
+    for (size_t j = 0; j < (size_t)arrays[i][0]; j++) {
       std::cout << arrays[i][j] << " ";
     }
     std::cout << "\n";
   }
+}
+
+size_t hvostov::getSize(int ** arrays, size_t size)
+{
+  size_t answer = 0;
+  for (size_t i = 0; i < size; i++) {
+    answer += arrays[i][0];
+  }
+  return answer;
 }
 
 void hvostov::deleteArr(int ** arr, size_t & size)
@@ -114,15 +125,12 @@ int main(int argc, char ** argv)
     std::cerr << e.what() << "\n";
     return 1;
   }
-
+  size_t iterations = 0;
   while (!std::cin.eof()) {
     size_t size = 0;
     std::cin >> size;
     if (size == 0) {
       continue;
-    }
-    if (std::cin.eof()) {
-      break;
     }
     if (!std::cin) {
       std::cerr << "Not correct size!\n";
@@ -138,17 +146,16 @@ int main(int argc, char ** argv)
       hvostov::deleteArr(arrays, arrays_size);
       return 1;
     }
-    arr[0] = (int)size;
-    bool error_reading = false;
+    arr[0] = size - 1;
     for (size_t i = 1; i < size; i++) {
       std::cin >> arr[i];
-      if (!std::cin) {
-        error_reading = true;
-        break;
+      if (std::cin.eof() && i != size - 1) {
+        std::cerr << "Not enough elements\n";
+        return 7;
       }
     }
     
-    if (error_reading) {
+    if (!std::cin) {
       std::cerr << "Not correct number!\n";
       delete[] arr;
       hvostov::deleteArr(arrays, arrays_size);
@@ -166,8 +173,12 @@ int main(int argc, char ** argv)
         return 1;
       }
     }
+    iterations++;
   }
-  
+  if (iterations == 0) {
+    std::cerr << "No input\n";
+    return 6;
+  }
   if (index > 0) {
     try {
       hvostov::resizeArr(&arrays, arrays_size, index);
@@ -177,7 +188,16 @@ int main(int argc, char ** argv)
       return 1;
     }
   }
-  hvostov::printArrays(arrays, index);
+  arrays_size = index;
+  if (arrays_size == 0) {
+    std::cerr << "Empty input\n";
+    return 3;
+  }
+  char * trait = argv[1];
+  hvostov::printArrays(arrays, arrays_size);
+  if (strcmp(trait, "size") == 0) {
+    std::cout << hvostov::getSize(arrays, arrays_size) << "\n";
+  }
    
   hvostov::deleteArr(arrays, arrays_size);
   
