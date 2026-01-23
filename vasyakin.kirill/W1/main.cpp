@@ -21,7 +21,7 @@ namespace vasyakin
     return (str1[i] == '\0' && str2[i] == '\0');
   }
 
-  int calcSize(const int ** a, const int * b, int c)
+  int calcSize(const int * b, size_t c)
   {
     int size = 0;
     for (size_t i = 0 ; i < c; ++i)
@@ -31,12 +31,12 @@ namespace vasyakin
     return size;
   }
 
-  int calcNeg(int ** a, int * b, int c)
+  int calcNeg(int ** a, int * b, size_t c)
   {
     int count = 0;
     for (size_t i = 0; i < c; ++i)
     {
-      for (size_t j = 0; j < b[i]; ++j)
+      for (int j = 0; j < b[i]; ++j)
       {
         if (a[i][j] < 0)
         {
@@ -46,12 +46,12 @@ namespace vasyakin
     }
     return count;
   }
-  int calcPos(int ** a, int * b, int c)
+  int calcPos(int ** a, int * b, size_t c)
   {
     int count = 0;
     for (size_t i = 0; i < c; ++i)
     {
-      for (size_t j = 0; j < b[i]; ++j)
+      for (int j = 0; j < b[i]; ++j)
       {
         if (a[i][j] > 0)
         {
@@ -190,7 +190,7 @@ int main(int argc, char ** argv)
   {
     if (vasyakin::strEqual(trait, "size"))
     {
-      result = vasyakin::calcSize(sequences, seqSizes, seqCount);
+      result = vasyakin::calcSize(seqSizes, seqCount);
     }
     else if (vasyakin::strEqual(trait, "negative"))
     {
