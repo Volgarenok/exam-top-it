@@ -137,7 +137,7 @@ int main(int argc, char* argv[])
       }
     }
 
-    std::cout << "Result: " << total << std::endl;
+    std::cout << total << std::endl;
     return alekseev::kExitOk;
   }
   catch (const std::bad_alloc&)
@@ -334,4 +334,4 @@ alekseev::ReadStatus readSequence(
   }
 }
 
-} // namespace alekseev
+}
