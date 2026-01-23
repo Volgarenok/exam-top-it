@@ -9,7 +9,7 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string arg = argv[1];
-  if (arg != "size" && arg != "maxln" && arg != "minln") {
+  if (arg != "size" && arg != "maxln" && arg != "minln" && arg != "negative") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     return 5;
   }
@@ -17,6 +17,7 @@ int main(int argc, char* argv[]) {
   long total = 0;
   long max_len = 0;
   long min_len = std::numeric_limits<long>::max();
+  long neg_count = 0;
   bool has_input = false;
   while (true) {
     long n = 0;
@@ -61,6 +62,9 @@ int main(int argc, char* argv[]) {
       }
       try {
         seq.push_back(val);
+        if (val < 0) {
+          ++neg_count;
+        }
       } catch (...) {
         std::cerr << "Error: memory allocation failed" << std::endl;
         return 1;
@@ -90,6 +94,8 @@ int main(int argc, char* argv[]) {
     std::cout << max_len << std::endl;
   } else if (arg == "minln") {
     std::cout << min_len << std::endl;
+  } else if (arg == "negative") {
+    std::cout << neg_count << std::endl;
   }
   return 0;
 }
