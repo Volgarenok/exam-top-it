@@ -27,7 +27,7 @@ int main(int argc, char* argv[])
     std::cerr << "unsucces read count line\n";
     return 2;
   }
-  
+
   int* line = nullptr;
   bool insufficientElements = false;
   while (!std::cin.eof()) {
@@ -172,7 +172,7 @@ int kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t data
 
 size_t kitserov::totalSize(size_t* lineSizes, size_t dataSize)
 {
-  size_t result = 0; 
+  size_t result = 0;
   for (size_t i = 0; i < dataSize; i++) {
     result += lineSizes[i];
   }
