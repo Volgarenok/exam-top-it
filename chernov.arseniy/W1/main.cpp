@@ -6,6 +6,13 @@ namespace chernov {
   void extend(size_t ** counts, size_t n, size_t count);
   void destroy(int *** numbers, size_t count);
   bool is_in_params(const char * params[], size_t count, const char * param);
+  void calculate_characteristic(int ** numbers, size_t count, size_t * counts, const char * param);
+
+  const char * params[] = {
+    "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive",
+    "medianln", "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov", "all"
+  };
+  constexpr size_t count_params = 16;
 }
 
 int main(int argc, char** argv)
@@ -15,11 +22,6 @@ int main(int argc, char** argv)
     std::cerr << "invalid command line arguments\n";
     return 4;
   }
-  const char * params[] = {
-    "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive",
-    "medianln", "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov", "all"
-  };
-  constexpr size_t count_params = 16;
   if (!is_in_params(params, count_params, argv[1])) {
     std::cerr << "the characteristic is not presented in the list of characteristics\n";
     return 5;
@@ -83,6 +85,7 @@ int main(int argc, char** argv)
     result = 1;
     error = "bad alloc";
   }
+  calculate_characteristic(numbers, count, counts, argv[1]);
   destroy(&numbers, count);
   delete [] counts;
   if (result) {
@@ -129,4 +132,22 @@ bool chernov::is_in_params(const char * params[], size_t count, const char * par
     }
   }
   return false;
+}
+
+void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * counts, const char * param)
+{
+  std::cout << param << ": ";
+  if (strcmp(param, "all") == 0) {
+    std::cout << "\n";
+    for (size_t i = 0; i < count_params; ++i) {
+      if (strcmp(params[i], "all") != 0) {
+        calculate_characteristic(numbers, count, counts, params[i]);
+      }
+    }
+  } else if (strcmp(param, "size") == 0) {
+    std::cout << count;
+  } else {
+    std::cout << "<NOT SUPPORT>";
+  }
+  std::cout << "\n";
 }
