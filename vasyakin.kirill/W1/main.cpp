@@ -21,7 +21,7 @@ namespace vasyakin
     return (str1[i] == '\0' && str2[i] == '\0');
   }
 
-  int calcSize(int ** a, int * b, int c)
+  int calcSize(const int ** a, const int * b, int c)
   {
     int size = 0;
     for (size_t i = 0 ; i < c; ++i)
