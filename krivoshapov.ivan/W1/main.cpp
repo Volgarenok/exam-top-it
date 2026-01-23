@@ -30,6 +30,29 @@ namespace krivoshapov
     }
     return false;
   }
+
+  Sequence *readSequences(size_t *count, bool *hasEmpty, bool *hasError)
+  {
+    *count = 0;
+    *hasEmpty = false;
+    *hasError = false;
+
+    return nullptr;
+  }
+
+  void freeSequences(Sequence *sequences, size_t count)
+  {
+    if (sequences == nullptr)
+    {
+      return;
+    }
+
+    for (size_t i = 0; i < count; ++i)
+    {
+      std::free(sequences[i].data);
+    }
+    std::free(sequences);
+  }
 }
 
 int main(int argc, char *argv[])
@@ -46,6 +69,5 @@ int main(int argc, char *argv[])
     return 0;
   }
 
-  std::cout << "Trait: " << trait << std::endl;
   return 0;
 }
