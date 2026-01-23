@@ -23,8 +23,13 @@ namespace malashenklo {
     {
       size_t len = lens[i];
       lens_[i] = len;
+      if (len == 0)
+      {
+        arrays_[i] = nullptr;
+        continue;
+      }
       arrays_[i] = new int[len];
-      for (size_t j = 0; j < len; ++i)
+      for (size_t j = 0; j < len; ++j)
       {
         arrays_[i][j] = arr[i][j];
       }
@@ -50,6 +55,48 @@ namespace malashenklo {
     return sum;
   }
 
+  size_t BigArr::maxln() const
+  {
+    if (seq_count_ == 0)
+    {
+      return 0;
+    }
+    size_t maxLen = lens_[0];
+    for (size_t i = 0; i < seq_count_; ++i)
+    {
+      maxLen = std::max(maxLen, lens_[i]);
+    }
+    return maxLen;
+  }
+
+  size_t BigArr::positive() const
+  {
+    size_t count = 0;
+    for (size_t i = 0; i < seq_count_; ++i)
+    {
+      for (size_t j = 0; j < lens_[i]; ++j)
+      {
+        if (arrays_[i][j] > 0)
+        {
+          ++count;
+        }
+      }
+    }
+    return count;
+  }
+
+  size_t BigArr::empty() const 
+  {
+    size_t count = 0;
+    for (size_t i = 0; i < seq_count_; ++i)
+    {
+      if (lens_[i] == 0)
+      {
+        ++count;
+      }
+    }
+    return count;
+  }
 }
 
 
