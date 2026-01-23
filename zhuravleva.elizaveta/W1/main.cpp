@@ -63,7 +63,7 @@ namespace zhuravleva
       int newCapacity = data->capacity * 2;
       int* newArray = new int[newCapacity];
       if (!newArray) return false;
-      for (int i = 0; i < data->count; i++)
+      for (size_t i = 0; i < data->count; i++)
       {
         newArray[i] = data->numbers[i];
       }
@@ -122,7 +122,7 @@ int main(int argc, char* argv[])
     std::cerr << "Empty input\n";
     return 6;
   }
-  Data* data = zhuravleva::createData();
+  zhuravleva::Data* data = zhuravleva::createData();
   if (!data || !data->numbers)
   {
     std::cerr << "Memory allocation failed\n";
