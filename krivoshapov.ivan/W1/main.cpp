@@ -37,7 +37,16 @@ namespace krivoshapov
     *hasEmpty = false;
     *hasError = false;
 
-    return nullptr;
+    const size_t initialCapacity = 10;
+    size_t capacity = initialCapacity;
+
+    Sequence *sequences = static_cast<Sequence *>(std::malloc(capacity * sizeof(Sequence)));
+    if (sequences == nullptr)
+    {
+      printError("Memory allocation failed", 1);
+    }
+
+    return sequences;
   }
 
   void freeSequences(Sequence *sequences, size_t count)
