@@ -31,8 +31,8 @@ static int expandIfNeed(Store &st)
     return 0;
   }
   size_t newCap = (st.capacity == 0) ? 4 : st.capacity * 2;
-  Sequence *newArr = new Sequence[newCap];
-  if (newArr != nullptr)
+  Sequence *newArr = new (std::nothrow) Sequence[newCap];
+  if (!newArr)
   {
     return 1;
   }
@@ -55,8 +55,8 @@ static int pushSequence(Store &st, const long long *data, size_t n)
   long long *arr = nullptr;
   if (n > 0)
   {
-    arr = new long long[n];
-    if (arr != nullptr)
+    arr = new (std::nothrow) long long[n];
+    if (!arr)
       return 1;
     for (size_t i = 0; i < n; ++i)
       arr[i] = data[i];
