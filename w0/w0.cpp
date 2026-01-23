@@ -1,6 +1,7 @@
 #include <iostream>
 
-int main() {
-	std::cout << "sadovnik.sofya\n";
-	return 0;
+int main()
+{
+  std::cout << "sadovnik.sofya" << std::endl;
+  return 0;
 }
