@@ -64,4 +64,8 @@ int main(int argc, char **argv)
     std::cerr << "Empty input\n";
     return 6;
   }
+  if (!hasElements) {
+    std::cerr << "No elements\n";
+    return 3;
+  }
 }
