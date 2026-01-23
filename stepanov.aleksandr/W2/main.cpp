@@ -9,6 +9,7 @@ namespace stepanov {
   };
 
   Line* readInputs(const char** inputFiles, const size_t inputFilesCount, size_t& lines);
+  void printInputs(std::ostream& out, Line* lines, size_t linesCount);
   Line readLine(std::istream& in);
   void cleanup(Line* lines, size_t linesCount);
 
@@ -90,6 +91,12 @@ int main(int argc, char* argv[])
     }
   }
 
+  std::ofstream out(argv[2]);
+  if (!out.is_open()) {
+    exitCode = 11;
+  } else {
+    stepanov::printInputs(out, inputs, lines);
+  }
   stepanov::cleanup(inputs, lines);
   delete[] inputFiles;
   return exitCode;
@@ -134,10 +141,7 @@ stepanov::Line* stepanov::readInputs(const char** inputFiles, const size_t input
       stepanov::Line line = {nullptr, 0};
       try {
         line = stepanov::readLine(in);
-      } catch (const std::bad_alloc& e) {
-        stepanov::cleanup(mem, lines);
-        throw;
-      } catch (const stepanov::ExitCodeException& e) {
+      } catch (...) {
         stepanov::cleanup(mem, lines);
         throw;
       }
@@ -197,6 +201,20 @@ void stepanov::cleanup(Line* lines, size_t linesCount)
     delete[] lines[i].data;
   }
   delete[] lines;
+}
+
+void stepanov::printInputs(std::ostream& out, Line* lines, size_t linesCount)
+{
+  for (size_t i = 0; i < linesCount; i++) {
+    out << lines[i].size << ' ';
+    for (size_t j = 0; j < lines[i].size; j++) {
+      out << lines[i].data[j];
+      if (j < lines[i].size - 1) {
+        out << ' ';
+      }
+    }
+    out << '\n';
+  }
 }
 
 void stepanov::funcSize(Line* data, size_t size, std::ostream& out)
