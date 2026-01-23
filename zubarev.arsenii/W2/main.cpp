@@ -179,8 +179,8 @@ int main(int argc, char* argv[])
 
 
   if (!supported) {
-    std::cerr << "<NOT SUPPORT>\n";
-    return 5;
+    std::cout << "<NOT SUPPORT>\n";
+
   }
   if (strcmp(trait, "size") == 0) {
     std::cout << zubarev::calcSize(sequences, seqCount) << "\n";
