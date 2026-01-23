@@ -3,11 +3,9 @@
 #include <string>
 #include <algorithm>
 #include <cmath>
-#include <limits>
 #include <iomanip>
 #include <fstream>
 #include <sstream>
-#include <stdexcept>
 
 class Sequence
 {
@@ -327,3 +325,4 @@ int main(int argc, char* argv[])
 
   return 0;
 }
+
