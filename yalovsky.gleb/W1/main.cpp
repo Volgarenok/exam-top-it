@@ -176,6 +176,23 @@ namespace yalovsky
     }
     std::cout << count << std::endl;
   }
+
+  void ProcessNegative(const Sequence** sequences, int total_sequences)
+  {
+    int count = 0;
+    for (int i = 0; i < total_sequences; ++i)
+    {
+      for (int j = 0; j < sequences[i]->size; ++j)
+      {
+        if (sequences[i]->elements[j] < 0)
+        {
+          ++count;
+        }
+      }
+    }
+    std::cout << count << std::endl;
+  }
+
 }
 
 int main()
