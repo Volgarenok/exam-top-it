@@ -21,7 +21,63 @@ namespace petrenko
     return data;
   }
 
-  int processInputAndCalculate(const char* trait, SequenceData* data);
+  int processInputAndCalculate(const char* trait, SequenceData* data)
+  {
+    while (!std::cin.eof())
+    {
+      int size;
+      if (!(std::cin >> size))
+      {
+        if (std::cin.eof())
+        {
+          break;
+        }
+        return 2;
+      }
+
+      if (size < 0)
+      {
+          return 2;
+      }
+
+      int* newSeq = new int[size];
+
+      for (int i = 0; i < size; i++)
+      {
+        if (!(std::cin >> newSeq[i]))
+        {
+          delete[] newSeq;
+          return 2;
+        }
+      }
+      // если не доваб
+    }
+
+    if (data->totalElements == 0 && data->totalSequences > 0)
+    {
+      bool allEmpty = true;
+      for (int i = 0; i < data->totalSequences; i++)
+      {
+        if (data->seqSizes[i] > 0)
+        {
+          allEmpty = false;
+          break;
+        }
+      }
+      if (allEmpty)
+      {
+        return 3;
+      }
+    }
+    else if (data->totalSequences == 0)
+    {
+        return 6;
+    }
+
+    // считает в зависимости от trait
+    return 0;
+  }
+
   void deleteSequenceData(SequenceData* data)
   {
     if (data == nullptr)
