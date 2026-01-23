@@ -9,7 +9,7 @@ namespace saldaev
 int main(int argc, char **argv)
 {
   if (argc != 2) {
-    std::cerr << "wrong amount of arguments";
+    std::cerr << "wrong amount of arguments\n";
     return 4;
   }
   size_t mode = 0;
@@ -45,13 +45,13 @@ int main(int argc, char **argv)
     mode = 14;
   } else
 	{
-		std::cerr << "wrong argument";
+		std::cerr << "wrong argument\n";
 		return 4;
 	}
 
 	if (mode > 0)
 	{
-		std::clog << "coming soon";
+		std::cout << "<NOT SUPPORT>\n";
 		return 8;
 	}
 
