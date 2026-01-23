@@ -322,3 +322,4 @@ namespace kuznetsov {
     out << cnt << '\n';
   }
 }
+

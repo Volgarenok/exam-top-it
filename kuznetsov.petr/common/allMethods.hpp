@@ -29,3 +29,4 @@ namespace kuznetsov {
   int cmpSize(const void* a, const void* b);
 }
 #endif
+
