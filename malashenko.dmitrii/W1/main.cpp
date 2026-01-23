@@ -86,7 +86,7 @@ namespace malashenklo {
     return count;
   }
 
-  size_t BigArr::empty() const 
+  size_t BigArr::empty() const
   {
     size_t count = 0;
     for (size_t i = 0; i < seq_count_; ++i)
