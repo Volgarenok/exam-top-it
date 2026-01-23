@@ -4,7 +4,7 @@
 namespace kitserov
 {
   void dataDelete(int** data, size_t size);
-  void traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize);
+  int traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize);
   size_t totalSize(size_t* lineSizes, size_t dataSize);
   int* minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& lineSize);
   int dataSum(int** data, size_t* lineSizes, size_t dataSize);
@@ -74,10 +74,10 @@ int main(int argc, char* argv[])
     std::cerr << "no one element";
     return 3;
   }
-  traitOutput(argv[1], data, lineSizes, dataSize);
+  int indexReturn = traitOutput(argv[1], data, lineSizes, dataSize);
   dataDelete(data, dataSize);
   delete[] lineSizes;
-  return 0;
+  return indexReturn;
 }
 
 void kitserov::dataDelete(int** data, size_t size)
@@ -88,11 +88,11 @@ void kitserov::dataDelete(int** data, size_t size)
   delete[] data;
 }
 
-void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize)
+int kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize)
 {
   if (strcmp(argv, "size") == 0) {
     std::cout << "size: " << totalSize(lineSizes, dataSize) << '\n';
-    return;
+    return 0;
   }
   if (strcmp(argv, "minseq") == 0) {
     size_t lineSize = 0;
@@ -102,12 +102,12 @@ void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dat
       std::cout << " " << line[i];
     }
     std::cout << '\n';
-    return;
+    return 0;
   }
   if (strcmp(argv, "average") == 0) {
     int sum = dataSum(data, lineSizes, dataSize);
     std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
-    return;
+    return 0;
   }
   if (strcmp(argv, "all") == 0) {
     std::cout << "size: " << totalSize(lineSizes, dataSize) << '\n';
@@ -119,7 +119,10 @@ void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dat
     }
     std::cout << '\n';
     std::cout << "Average: " << dataSum(data, lineSizes, dataSize) / totalSize(lineSizes, dataSize) << '\n';
+    return 0;
   }
+  std::cout << "<NOT SUPPORT>";
+  return 5;
 }
 
 size_t kitserov::totalSize(size_t* lineSizes, size_t dataSize)
