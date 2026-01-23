@@ -15,7 +15,6 @@ namespace karpovich
 int main(int argc, char **argv)
 {
   if (argc != 2) {
-    std::cerr << "Invalid number of arguments\n";
     return 4;
   }
   const char *trait = argv[1];
@@ -87,7 +86,6 @@ int main(int argc, char **argv)
   }
 
   if (error) {
-    std::cerr << "Input format error\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -95,7 +93,6 @@ int main(int argc, char **argv)
   }
 
   if (seqs == 0) {
-    std::cerr << "No input sequences\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -103,7 +100,6 @@ int main(int argc, char **argv)
   }
 
   if (total == 0) {
-    std::cerr << "Total data size is zero\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -116,8 +112,7 @@ int main(int argc, char **argv)
   delete[] data;
 
   if (!ok) {
-    std::cerr << "Unsupported trait\n";
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
   return 0;
