@@ -1,6 +1,9 @@
 #include <iostream>
 #include <cstring>
 #include <string>
+#include <cstdlib>
+#include <stdexcept>
+
 namespace petrov {
   size_t size(size_t r, size_t* cols)
   {
@@ -11,20 +14,28 @@ namespace petrov {
     return result;
   }
 
-  size_t positive(const size_t** arr, size_t r, size_t* cols)
+  size_t positive(const int** arr, size_t r, size_t* cols)
   {
     size_t result = 0;
     for (size_t i = 0; i < r; ++i) {
-      for (size_t j = 0; i <= r[i][0]; ++j) {
+      for (size_t j = 1; j < cols[i]; ++j) {
         result += (arr[i][j] >= 0) ? 1 : 0;
       }
     }
     return result;
   }
-  void negative(const size_t** arr, size_t r, size_t* cols)
+
+  size_t negative(const int** arr, size_t r, size_t* cols)
   {
-    return size(r, cols) - positive(arr, r, cols);
+    size_t result = 0;
+    for (size_t i = 0; i < r; ++i) {
+      for (size_t j = 1; j < cols[i]; ++j) {
+        result += (arr[i][j] < 0) ? 1 : 0;
+      }
+    }
+    return result;
   }
+
   int** makeArray(size_t r) {
     int** mtx = new int*[r];
     for(size_t i = 0; i < r; ++i) {
@@ -32,6 +43,7 @@ namespace petrov {
     }
     return mtx;
   }
+
   void rm(int** mtx, size_t r) {
     for(size_t i = 0; i < r; ++i) {
       delete[] mtx[i];
@@ -40,10 +52,10 @@ namespace petrov {
   }
 }
 
-int main(int argc,const int** argv) {
+int main(int argc, char** argv) {
   if (argc != 2) {
     std::cerr << "Invalid num of args\n";
-    retur 4;
+    return 4;
   }
   std::string trait = argv[1];
   if (trait != "size" && trait != "positive" && trait != "negative") {
@@ -51,7 +63,7 @@ int main(int argc,const int** argv) {
     return 5;
   }
   int** sequences = nullptr;
-  size_t* sequenceLength = nullptr;
+  size_t* sequenceLengths = nullptr;
   size_t sequenceCount = 0;
   size_t capacity = 0;
   try {
@@ -98,7 +110,7 @@ int main(int argc,const int** argv) {
       sequenceCount++;
       if (std::cin.eof()) {
         break;
-        }
+      }
     }
   } catch (const std::bad_alloc&) {
     std::cerr << "Memory allocation failed\n";
@@ -110,7 +122,7 @@ int main(int argc,const int** argv) {
   }
   bool allEmpty = true;
   for (size_t i = 0; i < sequenceCount; ++i) {
-    if (sequenceLenghts[i] > 1) {
+    if (sequenceLengths[i] > 1) {
       allEmpty = false;
       break;
     }
@@ -122,7 +134,7 @@ int main(int argc,const int** argv) {
     return 3;
   }
   if (trait == "size") {
-    std::cout << petrov::size((const int**)sequences, sequenceCount, sequenceLengths) << '\n';
+    std::cout << petrov::size(sequenceCount, sequenceLengths) - sequenceCount << '\n';
   } else if (trait == "positive") {
     std::cout << petrov::positive((const int**)sequences, sequenceCount, sequenceLengths) << '\n';
   } else if (trait == "negative") {
