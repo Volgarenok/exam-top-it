@@ -52,9 +52,9 @@ int studilova::maxLength(size_t* sizes, size_t count)
   {
     return 0;
   }
-  
+
   size_t maxLength = sizes[0];
-  
+
   for (size_t i = 1; i < count; ++i)
   {
     if (sizes[i] > maxLength)
@@ -62,7 +62,7 @@ int studilova::maxLength(size_t* sizes, size_t count)
       maxLength = sizes[i];
     }
   }
-  
+
   return maxLength;
 }
 
