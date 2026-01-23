@@ -108,6 +108,20 @@ namespace zhuravleva
     }
     return 0;
   }
+
+  bool stringsEqual(const char* str1, const char* str2)
+  {
+    int i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0')
+    {
+      if (str1[i] != str2[i])
+      {
+        return false;
+      }
+      i++;
+    }
+    return str1[i] == str2[i];
+  }
 }
 
 int main(int argc, char* argv[])
@@ -162,23 +176,21 @@ int main(int argc, char* argv[])
     return 3;
   }
 
-  std::string command = argv[1];
-  if (command == "size")
+  if (stringsEqual(argv[1], "size"))
   {
     std::cout << zhuravleva::size(data) << "\n";
   }
-  else if (command == "negative")
+  else if (stringsEqual(argv[1], "negative"))
   {
     std::cout << zhuravleva::negative(data) << "\n";
   }
-  else if (command == "positive")
+  else if (stringsEqual(argv[1], "positive"))
   {
     std::cout << zhuravleva::positive(data) << "\n";
   }
   else
   {
     std::cout << "<NOT SUPPORT>\n";
-    std::cerr << "Unsupported trait\n";
     zhuravleva::freeData(data);
     return 5;
   }
