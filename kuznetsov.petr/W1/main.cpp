@@ -145,7 +145,7 @@ void kuznetsov::deleting(int** array, size_t count)
 
 int kuznetsov::match(const char* const* commands, const char* enter, size_t count)
 {
-  for (int i = 0; i < count; ++i) {
+  for (size_t i = 0; i < count; ++i) {
     if (strcmp(commands[i], enter) == 0) {
       return i;
     }
@@ -188,6 +188,7 @@ namespace kuznetsov {
 
   void size(const int* const* seqs, const size_t* lens, size_t count)
   {
+    (void)seqs;
     size_t total = 0;
     for (size_t i = 0; i < count; ++i) {
       total += lens[i];
@@ -227,6 +228,7 @@ namespace kuznetsov {
 
   void maxln(const int* const* seqs, const size_t* lens, size_t count)
   {
+    (void)seqs;
     if (count == 0) {
       std::cout << "0\n";
       return;
@@ -259,6 +261,7 @@ namespace kuznetsov {
 
   void minln(const int* const* seqs, const size_t* lens, size_t count)
   {
+    (void)seqs;
     if (count == 0) {
       std::cout << "0\n";
       return;
@@ -315,6 +318,7 @@ namespace kuznetsov {
 
   void medianln(const int* const* seqs, const size_t* lens, size_t count)
   {
+    (void)seqs;
     if (count == 0) {
       std::cout << "0\n";
       return;
@@ -336,6 +340,7 @@ namespace kuznetsov {
 
   void empty(const int* const* seqs, const size_t* lens, size_t count)
   {
+    (void)seqs;
     size_t cnt = 0;
     for (size_t i = 0; i < count; ++i) {
       if (lens[i] == 0)
