@@ -4,9 +4,9 @@
 namespace sedov
 {
   bool strEqual(const char * a, const char * b);
-  int calcSize(const int * b, int c);
-  int calcNeg(int ** a, const int * b, int c);
-  int calcPos(int ** a, const int * b, int c);
+  int calcSize(const int * b, size_t c);
+  int calcNeg(int ** a, const int * b, size_t c);
+  int calcPos(int ** a, const int * b, size_t c);
 }
 
 int main(int argc, char ** argv)
@@ -18,8 +18,8 @@ int main(int argc, char ** argv)
   }
   const char * t = argv[1];
   bool r = !sedov::strEqual(t, "size");
-  r = r || !sedov::strEqual(t, "positive");
-  r = r || !sedov::strEqual(t, "negative");
+  r = r && !sedov::strEqual(t, "positive");
+  r = r && !sedov::strEqual(t, "negative");
   if (r)
   {
     std::cerr << "NOT SUPPORT\n";
@@ -32,7 +32,8 @@ int main(int argc, char ** argv)
   }
   int ** sequences = nullptr;
   int * seqSizes = nullptr;
-  size_t seqCount = 0, capacity = 0, returnCode = 0;
+  size_t seqCount = 0, capacity = 0;
+  int returnCode = 0;
   bool hasError = false, hasElements = false;
 
   int count = 0;
@@ -48,7 +49,7 @@ int main(int argc, char ** argv)
 
     if (seqCount >= capacity)
     {
-      int newCapacity = (capacity == 0) ? 4 : capacity * 2;
+      size_t newCapacity = (capacity == 0) ? 4 : capacity * 2;
       int ** newSequences = new int * [newCapacity];
       for (size_t i = 0; i < seqCount; ++i)
       {
@@ -174,20 +175,20 @@ bool sedov::strEqual(const char * a, const char * b)
   return (a[i] == '\0' && b[i] == '\0');
 }
 
-int sedov::calcSize(const int * b, int c)
+int sedov::calcSize(const int * b, size_t c)
 {
   int size = 0;
-  for (int i = 0; i < c; ++i)
+  for (size_t i = 0; i < c; ++i)
   {
     size += b[i];
   }
   return size;
 }
 
-int sedov::calcNeg(int ** a, const int * b, int c)
+int sedov::calcNeg(int ** a, const int * b, size_t c)
 {
   int count = 0;
-  for (int i = 0; i < c; ++i)
+  for (size_t i = 0; i < c; ++i)
   {
     for (int j = 0; j < b[i]; ++j)
     {
@@ -200,10 +201,10 @@ int sedov::calcNeg(int ** a, const int * b, int c)
   return count;
 }
 
-int sedov::calcPos(int ** a, const int * b, int c)
+int sedov::calcPos(int ** a, const int * b, size_t c)
 {
   int count = 0;
-  for (int i = 0; i < c; ++i)
+  for (size_t i = 0; i < c; ++i)
   {
     for (int j = 0; j < b[i]; ++j)
     {
