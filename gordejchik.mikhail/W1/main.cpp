@@ -109,6 +109,19 @@ namespace gordejchik
     std::cout << "\n";
   }
   
+  int countNegative(const SequenceList &list)
+  {
+    int count = 0;
+    for (int i = 0; i < list.count; ++i) {
+      for (int j = 0; j < list.sequences[i].size; ++j) {
+        if (list.sequences[i].data[j] < 0) {
+          ++count;
+        }
+      }
+    }
+    return count;
+  }
+  
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
   if (std::strcmp(trait, "size") == 0) {
@@ -121,9 +134,12 @@ namespace gordejchik
           printMaxSequence(list);
     } else if (std::strcmp(trait, "minseq") == 0) {
           printMinSequence(list);
+    } else if (std::strcmp(trait, "negative") == 0) {
+      std::cout << countNegative(list) << "\n";
     } else {
         std::cout << "<NOT SUPPORT>\n";
     }
+  }
 }
 
 int main(int argc, char *argv[]) {
