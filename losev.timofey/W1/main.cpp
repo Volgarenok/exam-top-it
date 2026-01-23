@@ -184,5 +184,38 @@ size_t losev::calculateMaxLen(const size_t* seqSizes, size_t seqCount) {
   return maxLen;
 }
 double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) {
-  return 0.0;
+  size_t totalElements = 0;
+  for (size_t i = 0; i < seqCount; ++i) {
+    totalElements += seqSizes[i];
+  }
+  if (totalElements == 0) {
+    return 0.0;
+  }
+  int* allElements = new int[totalElements];
+  size_t pos = 0;
+  for (size_t i = 0; i < seqCount; ++i) {
+    for (size_t j = 0; j < seqSizes[i]; ++j) {
+      allElements[pos] = seqData[i][j];
+      ++pos;
+    }
+  }
+  for (size_t i = 0; i < totalElements - 1; ++i) {
+    for (size_t j = 0; j < totalElements - i - 1; ++j) {
+      if (allElements[j] > allElements[j + 1]) {
+        int temp = allElements[j];
+        allElements[j] = allElements[j + 1];
+        allElements[j + 1] = temp;
+      }
+    }
+  }
+  double median;
+  if (totalElements % 2 == 0) {
+    median = (static_cast< double >(allElements[totalElements / 2 - 1]) + 
+              static_cast< double >(allElements[totalElements / 2])) / 2.0;
+  } else {
+    median = static_cast< double >(allElements[totalElements / 2]);
+  }
+  delete[] allElements;
+  return median;
 }
+
