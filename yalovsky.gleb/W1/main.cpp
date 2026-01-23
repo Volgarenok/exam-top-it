@@ -28,7 +28,7 @@ namespace yalovsky
     {
       if (count < 0)
       {
-        std::cerr << "Error reading number" << std::endl;
+        std::cerr << "error reading number" << std::endl;
         std::exit(2);
       }
 
