@@ -19,13 +19,13 @@ namespace krivoshapov
     int n;
     if (!(input >> n))
     {
-      seq.size = -1;
+      seq.size = -1; // EOF
       return seq;
     }
 
     if (n < 0)
     {
-      seq.size = -2;
+      seq.size = -2; // Отрицательный размер
       return seq;
     }
 
@@ -43,6 +43,22 @@ namespace krivoshapov
     }
 
     return seq;
+  }
+
+  void writeSequence(std::ostream &output, const Sequence &seq)
+  {
+    if (seq.size <= 0)
+    {
+      output << 0 << '\n';
+      return;
+    }
+
+    output << seq.size;
+    for (int i = 0; i < seq.size; ++i)
+    {
+      output << ' ' << seq.data[i];
+    }
+    output << '\n';
   }
 }
 
@@ -75,7 +91,7 @@ int main(int argc, char *argv[])
     }
 
     krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
-    std::cout << "Read sequence with size: " << seq.size << std::endl;
+    krivoshapov::writeSequence(outFile, seq);
     delete[] seq.data;
 
     inFile.close();
