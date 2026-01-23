@@ -175,7 +175,13 @@ size_t losev::calculateSize(const size_t* seqSizes, size_t seqCount) {
   return total;
 }
 size_t losev::calculateMaxLen(const size_t* seqSizes, size_t seqCount) {
-  return 0;
+  size_t maxLen = 0;
+  for (size_t i = 0; i < seqCount; ++i) {
+    if (seqSizes[i] > maxLen) {
+      maxLen = seqSizes[i];
+    }
+  }
+  return maxLen;
 }
 double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) {
   return 0.0;
