@@ -53,28 +53,28 @@ int main(int argc, char *argv[])
       sequense_vec = tmp;
     } catch (...) {
       std::cerr << "bad alloc\n";
-      return 1;
       clear(sequense_vec, size);
+      return 1;
     }
     try {
       int *tmp = new int[len]();
       sequense_vec[size - 1] = tmp;
     } catch (...) {
       std::cerr << "bad alloc\n";
-      return 1;
       clear(sequense_vec, size);
+      return 1;
     }
     for (size_t i = 0; i < len; ++i) {
       std::cin >> sequense_vec[size - 1][i];
       if (std::cin.eof()) {
         std::cerr << "not enought arguments\n";
-        return 7;
         clear(sequense_vec, size);
+        return 7;
       }
       if (std::cin.fail()) {
         std::cerr << "not a number\n";
-        return 2;
         clear(sequense_vec, size);
+        return 2;
       }
     }
     totalSize += len;
@@ -83,12 +83,10 @@ int main(int argc, char *argv[])
   if (emptySeq == 0) {
     std::cerr << "empty input";
     return 6;
-    clear(sequense_vec, size);
   }
   if (sequense_vec == nullptr) {
     std::cerr << "only zero sequences\n";
     return 3;
-    clear(sequense_vec, size);
   }
   if (std::strcmp(argv[1], cmds[0]) == 0) {
     std::cout << totalSize << '\n';
