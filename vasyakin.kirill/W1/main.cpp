@@ -116,7 +116,7 @@ int main(int argc, char ** argv)
         delete[] sequences;
       }
       sequences = newSequences;
-      
+
       int * newSeqSizes = new int[newCapacity];
       for (int i = 0; i < seqCount; ++i)
       {
@@ -164,7 +164,7 @@ int main(int argc, char ** argv)
     }
     seqCount++;
   }
-  
+
   if (!hasError && std::cin.eof() && count > 0)
   {
     std::cerr << "Incomplete sequence at EOF\n";
