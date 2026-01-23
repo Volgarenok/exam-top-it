@@ -67,6 +67,14 @@ int main(int argc, char **argv)
       }
     }
     std::cout << count << std::endl;
+  } else if (trait == "average") {
+    double sum = 0;
+    for (int i = 0; i < seq_count; i++) {
+      for (int j = 0; j < sizes[i]; j++) {
+        sum += sequences[i][j];
+      }
+    }
+    std::cout << (sum / total_elements) << std::endl;
   }
 
   return 0;
