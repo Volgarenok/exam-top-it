@@ -167,7 +167,7 @@ bool losev::readSequence(int**& seqData, size_t*& seqSizes, size_t& seqCount, si
       }
     }
   } else {
-    currentSeq = new int[0];
+    currentSeq = nullptr;
   }
   seqData[seqCount] = currentSeq;
   seqSizes[seqCount] = static_cast<size_t>(length);
