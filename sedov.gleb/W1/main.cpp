@@ -100,6 +100,24 @@ int main(int argc, char ** argv)
     returnCode = 3;
     hasError = true;
   }
+
+  int result = 0;
+  if (!hasError)
+  {
+    if (sedov::strEqual(t, "size"))
+    {
+      result = sedov::calcSize(sequences, seqSizes, seqCount);
+    }
+    else if (sedov::strEqual(t, "negative"))
+    {
+      result = sedov::calcNeg(sequences, seqSizes, seqCount);
+    }
+    else if (sedov::strEqual(t, "positive"))
+    {
+      result = sedov::calcPos(sequences, seqSizes, seqCount);
+    }
+    std::cout << result << "\n";
+  }
 }
 
 bool sedov::strEqual(const char * a, const char * b)
