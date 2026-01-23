@@ -36,15 +36,18 @@ namespace malashenklo {
       }
     }
   }
+  
+  void freeArrays(int** arrays, size_t* lens, size_t count) {
+    if (!arrays || !lens) return;
+    for (size_t i = 0; i < count; ++i)
+        delete[] arrays[i];
+    delete[] arrays;
+    delete[] lens;
+  }
 
   BigArr::~BigArr()
   {
-    for (size_t i = 0; i < seq_count_; ++i)
-    {
-      delete[] arrays_[i];
-    }
-    delete[] arrays_;
-    delete[] lens_;
+    freeArrays(arrays_, lens_, seq_count_);
   }
 
   size_t BigArr::size() const
@@ -112,14 +115,6 @@ namespace malashenklo {
     }
   }
   return len;
-  }
-
-  void freeArrays(int** arrays, size_t* lens, size_t count) {
-    if (!arrays || !lens) return;
-    for (size_t i = 0; i < count; ++i)
-        delete[] arrays[i];
-    delete[] arrays;
-    delete[] lens;
   }
 
 }
