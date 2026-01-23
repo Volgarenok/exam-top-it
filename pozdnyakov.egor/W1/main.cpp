@@ -162,6 +162,7 @@ int main(int argc, char* argv[])
 {
   if (argc != 2)
   {
+    std::cerr << "Error: Invalid command line arguments." << std::endl;
     return 4;
   }
 
@@ -179,6 +180,7 @@ int main(int argc, char* argv[])
 
     if (!tempArr)
     {
+      std::cerr << "Error: Memory allocation failed." << std::endl;
       pozdnyakov::clear(store);
       return 1;
     }
@@ -192,10 +194,12 @@ int main(int argc, char* argv[])
 
         if (std::cin.eof())
         {
+          std::cerr << "Error: Unexpected end of file." << std::endl;
           return 7;
         }
         else
         {
+          std::cerr << "Error: Invalid input (not a number)." << std::endl;
           return 2;
         }
       }
@@ -203,6 +207,7 @@ int main(int argc, char* argv[])
 
     if (!pozdnyakov::addSequence(store, length, tempArr))
     {
+      std::cerr << "Error: Memory allocation failed during add." << std::endl;
       delete[] tempArr;
       pozdnyakov::clear(store);
       return 1;
@@ -213,20 +218,22 @@ int main(int argc, char* argv[])
 
   if (!std::cin.eof())
   {
+    std::cerr << "Error: Invalid input (failed to read length)." << std::endl;
     pozdnyakov::clear(store);
     return 2;
   }
 
   if (!anyInput)
   {
+    std::cerr << "Error: Input is empty." << std::endl;
     pozdnyakov::clear(store);
     return 6;
   }
 
   long long resultValue = 0;
-  int traitStatusCode = pozdnyakov::calculateTrait(store, argv[1], resultValue);
+  int traitStatus = pozdnyakov::calculateTrait(store, argv[1], resultValue);
 
-  if (traitStatusCode == 0)
+  if (traitStatus == 0)
   {
     std::cout << resultValue << std::endl;
     pozdnyakov::clear(store);
@@ -235,6 +242,7 @@ int main(int argc, char* argv[])
   else
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
+    std::cerr << "Error: Trait not supported." << std::endl;
     pozdnyakov::clear(store);
     return 5;
   }
