@@ -67,10 +67,18 @@ namespace shaykhraziev
     const Sequence* min_seq = nullptr;
   };
 
+  int parse_input(
+    SeqList& seqs,
+    IntList& all_elems,
+    bool& input_empty,
+    bool& all_empty_only,
+    Stats& st
+  );
   double median_of_ints(const int* a, size_t n);
   double median_of_lengths(const SeqList& seqs);
   double compute_sigma(const IntList& all_elems, double mean);
   bool trait_in_list(const char* t);
+  int run(const char* trait);
 
 }
 
@@ -338,6 +346,242 @@ bool shaykhraziev::trait_in_list(const char* t)
   }
 
   return false;
+}
+
+int shaykhraziev::run(const char* trait)
+{
+  if (!trait_in_list(trait)) {
+    write_err("trait is not in list");
+    return 5;
+  }
+
+  SeqList seqs;
+  IntList all_elems;
+  Stats st;
+
+  bool input_empty = false;
+  bool all_empty_only = false;
+  int pr = parse_input(seqs, all_elems, input_empty, all_empty_only, st);
+  if (pr != 0) {
+    if (pr == 1) {
+      write_err("no memory");
+    } else if (pr == 2) {
+      write_err("bad number");
+    } else if (pr == 3) {
+      write_err("no elements");
+    } else if (pr == 6) {
+      write_err("empty input");
+    } else if (pr == 7) {
+      write_err("not enough elements");
+    } else {
+      write_err("error");
+    }
+    return pr;
+  }
+
+  st.mean =
+    static_cast<double>(st.sum_all) / static_cast<double>(st.total_elems);
+  st.sigma = compute_sigma(all_elems, st.mean);
+
+  int* sorted_all = nullptr;
+  try {
+    sorted_all = new int[all_elems.n];
+  } catch (const std::bad_alloc&) {
+    write_err("no memory");
+    return 1;
+  }
+
+  for (size_t i = 0; i < all_elems.n; ++i) {
+    sorted_all[i] = all_elems.a[i];
+  }
+
+  sort_ints(sorted_all, all_elems.n);
+  double med_all = median_of_ints(sorted_all, all_elems.n);
+  delete[] sorted_all;
+
+  double med_len = median_of_lengths(seqs);
+  if (std::isnan(med_len)) {
+    write_err("no memory");
+    return 1;
+  }
+
+  auto out_one = [&](const char* t)
+  {
+    if (std::strcmp(t, "size") == 0) {
+      std::cout << st.total_elems << "\n";
+    } else if (std::strcmp(t, "median") == 0) {
+      print_double_clean(med_all);
+    } else if (std::strcmp(t, "maxln") == 0) {
+      std::cout << st.max_len << "\n";
+    } else if (std::strcmp(t, "maxseq") == 0) {
+      print_seq(st.max_seq);
+    } else if (std::strcmp(t, "minln") == 0) {
+      std::cout << st.min_len << "\n";
+    } else if (std::strcmp(t, "minseq") == 0) {
+      print_seq(st.min_seq);
+    } else if (std::strcmp(t, "negative") == 0) {
+      std::cout << st.neg_cnt << "\n";
+    } else if (std::strcmp(t, "positive") == 0) {
+      std::cout << st.pos_cnt << "\n";
+    } else if (std::strcmp(t, "medianln") == 0) {
+      print_double_clean(med_len);
+    } else if (std::strcmp(t, "empty") == 0) {
+      std::cout << st.empty_cnt << "\n";
+    } else if (std::strcmp(t, "sum-negative") == 0) {
+      std::cout << st.sum_neg << "\n";
+    } else if (std::strcmp(t, "sum-positive") == 0) {
+      std::cout << st.sum_pos << "\n";
+    } else if (std::strcmp(t, "average") == 0) {
+      print_double_clean(st.mean);
+    } else if (std::strcmp(t, "sigma") == 0) {
+      std::cout << std::setprecision(15) << st.sigma << "\n";
+    } else if (std::strcmp(t, "dobsov") == 0) {
+      std::cout << st.dobsov << "\n";
+    }
+  };
+
+  if (std::strcmp(trait, "all") == 0) {
+    const char* order[] = {
+      "size",
+      "median",
+      "maxln",
+      "maxseq",
+      "minln",
+      "minseq",
+      "negative",
+      "positive",
+      "medianln",
+      "empty",
+      "sum-negative",
+      "sum-positive",
+      "average",
+      "sigma",
+      "dobsov"
+    };
+
+    for (size_t i = 0; i < sizeof(order) / sizeof(order[0]); ++i) {
+      out_one(order[i]);
+    }
+
+    return 0;
+  }
+
+  out_one(trait);
+  return 0;
+}
+
+int shaykhraziev::parse_input(
+  SeqList& seqs,
+  IntList& all_elems,
+  bool& input_empty,
+  bool& all_empty_only,
+  Stats& st
+)
+{
+  input_empty = false;
+  size_t n = 0;
+  bool first = true;
+
+  while (std::cin >> n) {
+    if (first) {
+      first = false;
+    }
+
+    Sequence s;
+    s.len = n;
+    s.sum = 0;
+    s.data = nullptr;
+
+    if (n == 0) {
+      ++st.empty_cnt;
+    } else {
+      try {
+        s.data = new int[n];
+      } catch (const std::bad_alloc&) {
+        return 1;
+      }
+    }
+
+    for (size_t i = 0; i < n; ++i) {
+      long long xll = 0;
+      if (!(std::cin >> xll)) {
+        return 7;
+      }
+      if (xll < INT32_MIN || xll > INT32_MAX) {
+        return 2;
+      }
+
+      int x = static_cast<int>(xll);
+
+      s.data[i] = x;
+      s.sum += x;
+
+      if (!all_elems.push(x)) {
+        return 1;
+      }
+
+      ++st.total_elems;
+      st.sum_all += x;
+
+      if (x < 0) {
+        ++st.neg_cnt;
+        st.sum_neg += x;
+      }
+
+      if (x > 0) {
+        ++st.pos_cnt;
+        st.sum_pos += x;
+      }
+    }
+
+    if (s.sum < 61) {
+      ++st.dobsov;
+    }
+
+    if (!st.has_len) {
+      st.has_len = true;
+      st.max_len = s.len;
+      st.min_len = s.len;
+    } else {
+      if (s.len > st.max_len) {
+        st.max_len = s.len;
+        st.max_seq = nullptr;
+      }
+      if (s.len < st.min_len) {
+        st.min_len = s.len;
+        st.min_seq = nullptr;
+      }
+    }
+
+    if (!seqs.push(s)) {
+      return 1;
+    }
+
+    if (st.max_seq == nullptr && s.len == st.max_len) {
+      st.max_seq = &seqs.a[seqs.n - 1];
+    }
+    if (st.min_seq == nullptr && s.len == st.min_len) {
+      st.min_seq = &seqs.a[seqs.n - 1];
+    }
+    if (s.len == st.max_len) {
+      st.max_seq = &seqs.a[seqs.n - 1];
+    }
+    if (s.len == st.min_len) {
+      st.min_seq = &seqs.a[seqs.n - 1];
+    }
+  }
+
+  if (first) {
+    input_empty = true;
+    return 6;
+  }
+
+  all_empty_only = (st.total_elems == 0);
+  if (all_empty_only) {
+    return 3;
+  }
+
+  return 0;
 }
 
 int main(int argc, char** argv)
