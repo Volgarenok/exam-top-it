@@ -8,6 +8,7 @@ namespace zharov
   size_t size(size_t * lens, size_t len);
   size_t maxln(size_t * lens, size_t len);
   size_t minln(size_t * lens, size_t len);
+  bool is_empty(size_t * lens, size_t len);
 }
 
 int main(int argc, char ** argv)
@@ -79,6 +80,11 @@ int main(int argc, char ** argv)
     delete[] lens_arrays;
     return 2;
   }
+  if (zharov::is_empty(lens_arrays, start_len)) {
+    std::cerr << "<Empty arrays>\n";
+    zharov::destroy(arrays, start_len);
+    return 3;
+  }
   if (std::strcmp("size", argv[1]) == 0) {
     std::cout << zharov::size(lens_arrays, start_len) << "\n";
   } else if (std::strcmp("maxln", argv[1]) == 0) {
@@ -137,4 +143,14 @@ size_t zharov::minln(size_t * lens, size_t len)
     min_len = std::min(lens[i], min_len);
   }
   return min_len;
+}
+
+bool zharov::is_empty(size_t * lens, size_t len)
+{
+  for (size_t i = 0; i < len; ++i) {
+    if (lens[i] != 0) {
+      return false;
+    }
+  }
+  return true;
 }
