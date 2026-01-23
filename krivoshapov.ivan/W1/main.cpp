@@ -19,7 +19,9 @@ namespace krivoshapov
   bool isValidTrait(const char *trait)
   {
     const char *supportedTraits[] = {"size", "negative", "positive"};
-    for (size_t i = 0; i < 3; ++i)
+    const size_t traitsCount = 3;
+
+    for (size_t i = 0; i < traitsCount; ++i)
     {
       if (std::strcmp(trait, supportedTraits[i]) == 0)
       {
