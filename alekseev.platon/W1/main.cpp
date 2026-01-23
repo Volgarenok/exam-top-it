@@ -1,6 +1,6 @@
+#include <cstring>
 #include <iostream>
 #include <limits>
-#include <string>
 #include <vector>
 
 namespace
@@ -37,8 +37,8 @@ constexpr int kExitUnknownTrait = 5;
 constexpr int kExitEmptyInput = 6;
 constexpr int kExitPrematureEof = 7;
 
-Trait parseTrait(const std::string& trait);
-bool isKnownTrait(const std::string& trait);
+Trait parseTrait(const char* trait);
+bool isKnownTrait(const char* trait);
 ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token);
 
 }
@@ -53,7 +53,7 @@ int main(int argc, char* argv[])
       return kExitBadArgs;
     }
 
-    const std::string trait_str = argv[1];
+    const char* trait_str = argv[1];
 
     if (!isKnownTrait(trait_str))
     {
@@ -100,12 +100,12 @@ int main(int argc, char* argv[])
         saw_any_element = true;
       }
 
-      if (trait == Trait::kSize)
+      switch (trait)
       {
+      case Trait::kSize:
         total += sequence.items.size();
-      }
-      else if (trait == Trait::kPositive)
-      {
+        break;
+      case Trait::kPositive:
         for (const int value : sequence.items)
         {
           if (value > 0)
@@ -113,9 +113,8 @@ int main(int argc, char* argv[])
             ++total;
           }
         }
-      }
-      else if (trait == Trait::kNegative)
-      {
+        break;
+      case Trait::kNegative:
         for (const int value : sequence.items)
         {
           if (value < 0)
@@ -123,8 +122,8 @@ int main(int argc, char* argv[])
             ++total;
           }
         }
-      }
-      else
+        break;
+      case Trait::kDobsov:
       {
         long long sum = 0;
         for (const int value : sequence.items)
@@ -135,7 +134,10 @@ int main(int argc, char* argv[])
         {
           ++total;
         }
+        break;
       }
+      }
+
     }
 
     if (!saw_any_token)
@@ -163,90 +165,90 @@ int main(int argc, char* argv[])
 namespace
 {
 
-bool isKnownTrait(const std::string& trait)
+bool isKnownTrait(const char* trait)
 {
-  if (trait == "size")
+  if (std::strcmp(trait, "size") == 0)
   {
     return true;
   }
-  if (trait == "median")
+  if (std::strcmp(trait, "median") == 0)
   {
     return true;
   }
-  if (trait == "maxln")
+  if (std::strcmp(trait, "maxln") == 0)
   {
     return true;
   }
-  if (trait == "maxseq")
+  if (std::strcmp(trait, "maxseq") == 0)
   {
     return true;
   }
-  if (trait == "minln")
+  if (std::strcmp(trait, "minln") == 0)
   {
     return true;
   }
-  if (trait == "minseq")
+  if (std::strcmp(trait, "minseq") == 0)
   {
     return true;
   }
-  if (trait == "negative")
+  if (std::strcmp(trait, "negative") == 0)
   {
     return true;
   }
-  if (trait == "positive")
+  if (std::strcmp(trait, "positive") == 0)
   {
     return true;
   }
-  if (trait == "medianln")
+  if (std::strcmp(trait, "medianln") == 0)
   {
     return true;
   }
-  if (trait == "empty")
+  if (std::strcmp(trait, "empty") == 0)
   {
     return true;
   }
-  if (trait == "sum-negative")
+  if (std::strcmp(trait, "sum-negative") == 0)
   {
     return true;
   }
-  if (trait == "sum-positive")
+  if (std::strcmp(trait, "sum-positive") == 0)
   {
     return true;
   }
-  if (trait == "average")
+  if (std::strcmp(trait, "average") == 0)
   {
     return true;
   }
-  if (trait == "sigma")
+  if (std::strcmp(trait, "sigma") == 0)
   {
     return true;
   }
-  if (trait == "dobsov")
+  if (std::strcmp(trait, "dobsov") == 0)
   {
     return true;
   }
-  if (trait == "all")
+  if (std::strcmp(trait, "all") == 0)
   {
     return true;
   }
   return false;
 }
 
-Trait parseTrait(const std::string& trait)
+Trait parseTrait(const char* trait)
 {
-  if (trait == "size")
+  if (std::strcmp(trait, "size") == 0)
   {
     return Trait::kSize;
   }
-  if (trait == "positive")
+  if (std::strcmp(trait, "positive") == 0)
   {
     return Trait::kPositive;
   }
-  if (trait == "negative")
+  if (std::strcmp(trait, "negative") == 0)
   {
     return Trait::kNegative;
   }
-  if (trait == "dobsov")
+  if (std::strcmp(trait, "dobsov") == 0)
   {
     return Trait::kDobsov;
   }
