@@ -104,6 +104,17 @@ namespace nabieva
     return maxLen;
   }
 
+  size_t calculateMinLength(const Sequences& seqs) {
+    if (seqs.count == 0) return 0;
+    size_t minLen = seqs.sequences[0].size;
+    for (size_t i = 1; i < seqs.count; i++) {
+      if (seqs.sequences[i].size < minLen) {
+        minLen = seqs.sequences[i].size;
+      }
+    }
+    return minLen;
+  }
+
 }
 
 
