@@ -229,6 +229,7 @@ int main(int argc, char *argv[])
   }
 
   krivoshapov::Node *sequences = nullptr;
+  bool hasNonEmpty = false;
 
   for (int i = 3; i < argc; ++i)
   {
@@ -241,46 +242,70 @@ int main(int argc, char *argv[])
       return 11;
     }
 
-    krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
+    bool fileHasSeq = false;
+    bool first = true;
 
-    if (seq.size == -2 || seq.size == -4 || seq.size == -3)
+    while (true)
     {
-      std::cerr << "Error: invalid number format" << std::endl;
-      krivoshapov::freeList(sequences);
-      if (seq.data != nullptr)
-      {
-        delete[] seq.data;
-      }
-      return 2;
-    }
+      krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
 
-    if (seq.size == -5)
-    {
-      std::cerr << "Error: incomplete sequence" << std::endl;
-      krivoshapov::freeList(sequences);
-      if (seq.data != nullptr)
+      if (first)
       {
-        delete[] seq.data;
+        first = false;
+        if (seq.size == -1)
+        {
+          std::cerr << "Error: empty file" << std::endl;
+          krivoshapov::freeList(sequences);
+          return 12;
+        }
       }
-      return 13;
-    }
 
-    if (seq.size == -1)
-    {
-      std::cerr << "Error: empty file" << std::endl;
-      krivoshapov::freeList(sequences);
-      if (seq.data != nullptr)
+      if (seq.size == -1)
       {
-        delete[] seq.data;
+        break;
       }
-      return 12;
-    }
 
-    krivoshapov::writeSequence(outFile, seq);
-    krivoshapov::addSequence(sequences, seq);
-    delete[] seq.data;
+      if (seq.size == -2 || seq.size == -4 || seq.size == -3)
+      {
+        std::cerr << "Error: invalid number format" << std::endl;
+        krivoshapov::freeList(sequences);
+        if (seq.data != nullptr)
+        {
+          delete[] seq.data;
+        }
+        return 2;
+      }
+
+      if (seq.size == -5)
+      {
+        std::cerr << "Error: incomplete sequence" << std::endl;
+        krivoshapov::freeList(sequences);
+        if (seq.data != nullptr)
+        {
+          delete[] seq.data;
+        }
+        return 13;
+      }
+
+      fileHasSeq = true;
+      if (seq.size > 0)
+      {
+        hasNonEmpty = true;
+      }
+
+      krivoshapov::writeSequence(outFile, seq);
+      krivoshapov::addSequence(sequences, seq);
+      delete[] seq.data;
+    }
 
     inFile.close();
+  }
+
+  if (!hasNonEmpty)
+  {
+    std::cerr << "Error: no non-empty sequences" << std::endl;
+    krivoshapov::freeList(sequences);
+    return 3;
   }
 
   if (std::strcmp(trait, "size") == 0)
