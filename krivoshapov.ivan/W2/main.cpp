@@ -26,7 +26,14 @@ namespace krivoshapov
     int n;
     if (!(input >> n))
     {
-      seq.size = -1;
+      if (input.eof())
+      {
+        seq.size = -1;
+      }
+      else
+      {
+        seq.size = -4;
+      }
       return seq;
     }
 
@@ -46,7 +53,20 @@ namespace krivoshapov
     seq.data = new int[n];
     for (int i = 0; i < n; ++i)
     {
-      input >> seq.data[i];
+      if (!(input >> seq.data[i]))
+      {
+        delete[] seq.data;
+        if (input.eof())
+        {
+          seq.size = -5;
+        }
+        else
+        {
+          seq.size = -3;
+        }
+        seq.data = nullptr;
+        return seq;
+      }
     }
 
     return seq;
@@ -222,6 +242,40 @@ int main(int argc, char *argv[])
     }
 
     krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
+
+    if (seq.size == -2 || seq.size == -4 || seq.size == -3)
+    {
+      std::cerr << "Error: invalid number format" << std::endl;
+      krivoshapov::freeList(sequences);
+      if (seq.data != nullptr)
+      {
+        delete[] seq.data;
+      }
+      return 2;
+    }
+
+    if (seq.size == -5)
+    {
+      std::cerr << "Error: incomplete sequence" << std::endl;
+      krivoshapov::freeList(sequences);
+      if (seq.data != nullptr)
+      {
+        delete[] seq.data;
+      }
+      return 13;
+    }
+
+    if (seq.size == -1)
+    {
+      std::cerr << "Error: empty file" << std::endl;
+      krivoshapov::freeList(sequences);
+      if (seq.data != nullptr)
+      {
+        delete[] seq.data;
+      }
+      return 12;
+    }
+
     krivoshapov::writeSequence(outFile, seq);
     krivoshapov::addSequence(sequences, seq);
     delete[] seq.data;
