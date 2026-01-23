@@ -46,7 +46,9 @@ namespace karpenko
   bool isSupportedTrait(const char* trait)
   {
     const char* supportedTraits[] = {"size", "negative", "positive"};
-    for (int i = 0; i < 3; ++i)
+    const int supportedTraitsCount = 3;
+    
+    for (int i = 0; i < supportedTraitsCount; ++i)
     {
       if (stringsEqual(trait, supportedTraits[i]))
       {
@@ -119,15 +121,18 @@ namespace karpenko
 
   void closeInputFiles(FileData& fileData)
   {
-    for (int i = 0; i < fileData.count; ++i)
+    if (fileData.files != nullptr)
     {
-      if (fileData.files[i].is_open())
+      for (int i = 0; i < fileData.count; ++i)
       {
-        fileData.files[i].close();
+        if (fileData.files[i].is_open())
+        {
+          fileData.files[i].close();
+        }
       }
+      delete[] fileData.files;
+      fileData.files = nullptr;
     }
-    delete[] fileData.files;
-    fileData.files = nullptr;
     fileData.count = 0;
   }
 
@@ -163,14 +168,12 @@ namespace karpenko
         }
         else
         {
-          freeSequences(sequencesData);
           printErrorAndExit("Failed to read sequence size", 2);
         }
       }
 
       if (sequenceSize < 0)
       {
-        freeSequences(sequencesData);
         printErrorAndExit("Invalid sequence size", 2);
       }
 
@@ -187,7 +190,6 @@ namespace karpenko
         }
         catch (const std::bad_alloc&)
         {
-          freeSequences(sequencesData);
           printErrorAndExit("Memory allocation failed", 1);
         }
 
@@ -214,19 +216,16 @@ namespace karpenko
 
     if (emptyFileFound)
     {
-      freeSequences(sequencesData);
       printErrorAndExit("Empty file found", 12);
     }
 
     if (incompleteSequenceFound)
     {
-      freeSequences(sequencesData);
       printErrorAndExit("Incomplete sequence in file", 13);
     }
 
     if (!hasAnyElements && sequencesData.count > 0)
     {
-      freeSequences(sequencesData);
       printErrorAndExit("All sequences are empty", 3);
     }
 
@@ -333,14 +332,32 @@ namespace karpenko
 
 int main(int argc, char* argv[])
 {
-  karpenko::validateCommandLineArguments(argc, argv);
+  karpenko::FileData inputFiles = {nullptr, 0};
+  karpenko::SequencesData sequencesData = {nullptr, 0, 0};
   
-  karpenko::FileData inputFiles = karpenko::openInputFiles(argc, argv);
-  karpenko::SequencesData sequencesData = karpenko::readSequencesFromFiles(inputFiles);
-  
-  karpenko::writeSequencesToFile(argv[2], sequencesData);
-  karpenko::calculateAndPrintTrait(argv[1], sequencesData);
-  
+  try
+  {
+    karpenko::validateCommandLineArguments(argc, argv);
+    inputFiles = karpenko::openInputFiles(argc, argv);
+    sequencesData = karpenko::readSequencesFromFiles(inputFiles);
+    karpenko::writeSequencesToFile(argv[2], sequencesData);
+    karpenko::calculateAndPrintTrait(argv[1], sequencesData);
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Unexpected error: " << e.what() << std::endl;
+    karpenko::freeSequences(sequencesData);
+    karpenko::closeInputFiles(inputFiles);
+    return 2;
+  }
+  catch (...)
+  {
+    std::cerr << "Unknown error occurred" << std::endl;
+    karpenko::freeSequences(sequencesData);
+    karpenko::closeInputFiles(inputFiles);
+    return 2;
+  }
+
   karpenko::freeSequences(sequencesData);
   karpenko::closeInputFiles(inputFiles);
 
