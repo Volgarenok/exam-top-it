@@ -126,6 +126,21 @@ namespace krivoshapov
     return sequences;
   }
 
+  size_t calculateTotalSize(const Sequence *sequences, size_t count)
+  {
+    if (sequences == nullptr)
+    {
+      return 0;
+    }
+
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i)
+    {
+      total += sequences[i].size;
+    }
+    return total;
+  }
+
   void freeSequences(Sequence *sequences, size_t count)
   {
     if (sequences == nullptr)
@@ -177,6 +192,12 @@ int main(int argc, char *argv[])
   {
     krivoshapov::freeSequences(sequences, seqCount);
     krivoshapov::printError("No elements in sequences", 3);
+  }
+
+  if (std::strcmp(trait, "size") == 0)
+  {
+    size_t totalSize = krivoshapov::calculateTotalSize(sequences, seqCount);
+    std::cout << totalSize << std::endl;
   }
 
   krivoshapov::freeSequences(sequences, seqCount);
