@@ -45,6 +45,16 @@ namespace goltsov
     delete b;
     return new_a;
   }
+  int* copy(int* a, int* b, size_t n_b)
+  {
+    delete a;
+    a = new int[n_b];
+    for (int i = 0; i < n; ++i)
+    {
+      a[i] = b[i];
+    }
+    return a;
+  }
 }
 
 int main(int argc, char** argv)
@@ -70,6 +80,8 @@ int main(int argc, char** argv)
   int sigma = 0;
   size_t dobsov = 0;
   int* all_el = nullptr;
+  int* all_len = nullptr;
+  size_t n_len = 0;
   while(1)
   {
     size_t n = 0;
@@ -92,7 +104,15 @@ int main(int argc, char** argv)
       }
     }
     f = 1;
+    if (n == 0)
+    {
+      empty += 1;
+    }
     size += n;
+    int* mas_n = new int[1];
+    mas_n[0] = n;
+    all_len = goltsov::resize_with_copy(all_len, mas_n, n_len, n_len + 1);
+    n_len += 1;
     int* mas = nullptr;
     try
     {
@@ -119,8 +139,29 @@ int main(int argc, char** argv)
         }
         return 2;
       }
+      if (mas[i] > 0)
+      {
+        positive += 1;
+        sum_positive += mas[i];
+      }
+      else if (mas[i] < 0)
+      {
+        negative += 1;
+        sum_negative += mas[i];
+      }
+    }
+    if (n > maxln)
+    {
+      maxln = n;
+      maxseq = goltsov::copy(maxseq, mas, n);
+    }
+    if (n < minln)
+    {
+      minln = n;
+      minseq = goltsov::copy(maxseq, mas, n);
     }
     goltsov::resize_with_copy(all_el, mas, size - n, size);
   }
   median = goltsov::median(goltsov::sort(all_el, size), size);
+  medianln = goltsov::median(goltsov::sort(all_len, n_len), n_len);
 }
