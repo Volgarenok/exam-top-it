@@ -73,6 +73,23 @@ namespace petrenko
     return true;
   }
 
+  int size(const SequenceData* data);
+  int median();
+  int maxln();
+  int maxseq;
+  int minln();
+  int minseq();
+  int negative();
+  int positive();
+  int medianln();
+  int empty();
+  int sum-negative();
+  int sum-positive();
+  int average();
+  int sigma();
+  int dobsov();
+  int all();
+
   int processInputAndCalculate(const char* trait, SequenceData* data)
   {
     while (!std::cin.eof())
