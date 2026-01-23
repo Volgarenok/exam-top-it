@@ -10,7 +10,7 @@ namespace ulanova
     int * data;
     size_t size;
   };
-  void freeNums(Num* nums, size_t count)
+  void freeNum(Num* nums, size_t count)
   {
     for (size_t i=0; i < count; ++i)
     {
@@ -52,7 +52,7 @@ namespace ulanova
       return nullptr;
     }
 
-    int* num = new int[size];
+    int* num = new (std::nothrow) int[size];
     if (!num)
     {
       return nullptr;
