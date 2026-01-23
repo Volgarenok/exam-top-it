@@ -3,7 +3,7 @@
 #include <limits>
 #include <vector>
 
-namespace
+namespace alekseev
 {
 
 enum class Trait
@@ -37,11 +37,14 @@ constexpr int kExitUnknownTrait = 5;
 constexpr int kExitEmptyInput = 6;
 constexpr int kExitPrematureEof = 7;
 
-Trait parseTrait(const char* trait);
+alekseev::Trait parseTrait(const char* trait);
 bool isKnownTrait(const char* trait);
-ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token);
+alekseev::ReadStatus readSequence(
+    std::istream& input,
+    alekseev::Sequence& sequence,
+    bool& saw_any_token);
 
-}
+}  // namespace alekseev
 
 int main(int argc, char* argv[])
 {
@@ -50,23 +53,23 @@ int main(int argc, char* argv[])
     if (argc != 2)
     {
       std::cerr << "Expected exactly one command line argument: trait" << std::endl;
-      return kExitBadArgs;
+      return alekseev::kExitBadArgs;
     }
 
     const char* trait_str = argv[1];
 
-    if (!isKnownTrait(trait_str))
+    if (!alekseev::isKnownTrait(trait_str))
     {
       std::cerr << "Unknown trait" << std::endl;
-      return kExitUnknownTrait;
+      return alekseev::kExitUnknownTrait;
     }
 
-    const Trait trait = parseTrait(trait_str);
+    const alekseev::Trait trait = alekseev::parseTrait(trait_str);
 
-    if (trait == Trait::kNotSupported)
+    if (trait == alekseev::Trait::kNotSupported)
     {
       std::cout << "<NOT SUPPORT>" << std::endl;
-      return kExitOk;
+      return alekseev::kExitOk;
     }
 
     bool saw_any_token = false;
@@ -75,24 +78,25 @@ int main(int argc, char* argv[])
 
     while (true)
     {
-      Sequence sequence;
-      const ReadStatus status = readSequence(std::cin, sequence, saw_any_token);
+      alekseev::Sequence sequence;
+      const alekseev::ReadStatus status =
+          alekseev::readSequence(std::cin, sequence, saw_any_token);
 
-      if (status == ReadStatus::kEofBeforeSequence)
+      if (status == alekseev::ReadStatus::kEofBeforeSequence)
       {
         break;
       }
 
-      if (status == ReadStatus::kParseError)
+      if (status == alekseev::ReadStatus::kParseError)
       {
         std::cerr << "Failed to parse input number" << std::endl;
-        return kExitParseError;
+        return alekseev::kExitParseError;
       }
 
-      if (status == ReadStatus::kPrematureEof)
+      if (status == alekseev::ReadStatus::kPrematureEof)
       {
         std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
-        return kExitPrematureEof;
+        return alekseev::kExitPrematureEof;
       }
 
       if (!sequence.items.empty())
@@ -100,11 +104,11 @@ int main(int argc, char* argv[])
         saw_any_element = true;
       }
 
-      if (trait == Trait::kSize)
+      if (trait == alekseev::Trait::kSize)
       {
         total += sequence.items.size();
       }
-      else if (trait == Trait::kPositive)
+      else if (trait == alekseev::Trait::kPositive)
       {
         for (const int value : sequence.items)
         {
@@ -114,7 +118,7 @@ int main(int argc, char* argv[])
           }
         }
       }
-      else if (trait == Trait::kNegative)
+      else if (trait == alekseev::Trait::kNegative)
       {
         for (const int value : sequence.items)
         {
@@ -142,26 +146,26 @@ int main(int argc, char* argv[])
     if (!saw_any_token)
     {
       std::cerr << "Input is empty" << std::endl;
-      return kExitEmptyInput;
+      return alekseev::kExitEmptyInput;
     }
 
     if (!saw_any_element)
     {
       std::cerr << "No elements provided" << std::endl;
-      return kExitNoElements;
+      return alekseev::kExitNoElements;
     }
 
     std::cout << total << std::endl;
-    return kExitOk;
+    return alekseev::kExitOk;
   }
   catch (const std::bad_alloc&)
   {
     std::cerr << "Failed to allocate memory" << std::endl;
-    return kExitNoMemory;
+    return alekseev::kExitNoMemory;
   }
 }
 
-namespace
+namespace alekseev
 {
 
 bool isKnownTrait(const char* trait)
@@ -233,49 +237,52 @@ bool isKnownTrait(const char* trait)
   return false;
 }
 
-Trait parseTrait(const char* trait)
+alekseev::Trait parseTrait(const char* trait)
 {
   if (std::strcmp(trait, "size") == 0)
   {
-    return Trait::kSize;
+    return alekseev::Trait::kSize;
   }
   if (std::strcmp(trait, "positive") == 0)
   {
-    return Trait::kPositive;
+    return alekseev::Trait::kPositive;
   }
   if (std::strcmp(trait, "negative") == 0)
   {
-    return Trait::kNegative;
+    return alekseev::Trait::kNegative;
   }
   if (std::strcmp(trait, "dobsov") == 0)
   {
-    return Trait::kDobsov;
+    return alekseev::Trait::kDobsov;
   }
-  return Trait::kNotSupported;
+  return alekseev::Trait::kNotSupported;
 }
 
-ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_token)
+alekseev::ReadStatus readSequence(
+    std::istream& input,
+    alekseev::Sequence& sequence,
+    bool& saw_any_token)
 {
   long long size_ll = 0;
   if (!(input >> size_ll))
   {
     if (input.eof())
     {
-      return ReadStatus::kEofBeforeSequence;
+      return alekseev::ReadStatus::kEofBeforeSequence;
     }
-    return ReadStatus::kParseError;
+    return alekseev::ReadStatus::kParseError;
   }
 
   saw_any_token = true;
 
   if (size_ll < 0)
   {
-    return ReadStatus::kParseError;
+    return alekseev::ReadStatus::kParseError;
   }
 
   if (size_ll > static_cast <long long>(std::numeric_limits <std::size_t>::max()))
   {
-    return ReadStatus::kParseError;
+    return alekseev::ReadStatus::kParseError;
   }
 
   const std::size_t size = static_cast <std::size_t>(size_ll);
@@ -290,14 +297,14 @@ ReadStatus readSequence(std::istream& input, Sequence& sequence, bool& saw_any_t
     {
       if (input.eof())
       {
-        return ReadStatus::kPrematureEof;
+        return alekseev::ReadStatus::kPrematureEof;
       }
-      return ReadStatus::kParseError;
+      return alekseev::ReadStatus::kParseError;
     }
     sequence.items.push_back(value);
   }
 
-  return ReadStatus::kOk;
+  return alekseev::ReadStatus::kOk;
 }
 
 }
