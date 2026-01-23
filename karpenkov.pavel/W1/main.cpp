@@ -16,15 +16,48 @@ int main(int argc, char **argv)
     std::cout << "<NOT SUPPORT>" << std::endl;
     return 5;
   }
-  size_t count;
-  if (!(std::cin >> count)) {
-    if (std::cin.eof()) {
-      std::cerr << "Ввод пуст" << std::endl;
-      return 6;
+
+  size_t ** sequences = nullptr;
+  size_t * sizes = nullptr;
+  size_t seq_count =0;
+  size_t capacity 10;
+
+  sequences = new size_t * [capacity];
+  sizes = new int[capacity];
+
+  size_t total_items = 0;
+
+  while (true) {
+    size_t count;
+    if (!(std::cin >> count)) {
+      if (std::cin.eof()) {
+        std::cerr << "Ввод пуст" << std::endl;
+        break;
+      }
+      for (int i = 0; i < seq_count; i++){
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] sizes;
+      return 2;
     }
-    std::cerr << "Ошибка чтения размера" << std::endl;
-    return 2;
+    size_t * seq = new size_t [count];
+
+    for (int i = 0; i < size; i++) {
+      if (!(std::cin >> seq[i])) {
+        delete[] seq;
+        for (int j = 0; j < seq_count; j++) delete[] sequences[j];
+        delete[] sequences;
+        delete[] sizes;
+        return 7;
+      }
+      total_elements++;
+    }
+    sequences[seq_count] = seq;
+    sizes[seq_count] = size;
+    seq_count++;
   }
+  std::cout << total_items << std::endl;
 
   return 0;
 }
