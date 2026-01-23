@@ -1,7 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <algorithm>
 
 namespace loseva
 {
@@ -64,19 +63,21 @@ namespace loseva
     {
       return 11;
     }
+    // Проверка на пустой файл
     file >> std::ws;
-    if (file.peek() == EOF)
+    if (file.peek() == std::ifstream::traits_type::eof())
     {
       return 12;
     }
-    int nInt;
+
+    int nInt = 0;
     while (file >> nInt)
     {
       if (nInt < 0)
       {
         return 2;
       }
-      size_t n = nInt;
+      size_t n = static_cast<size_t>(nInt);
       int* buf = nullptr;
       if (n > 0)
       {
@@ -102,7 +103,7 @@ namespace loseva
     return 0;
   }
 
-  int writeOutputFile(const std::string& filename, const Collection& col)
+  int writeOutput(const std::string& filename, const Collection& col)
   {
     std::ofstream out(filename);
     if (!out.is_open())
@@ -130,26 +131,34 @@ namespace loseva
     {
       std::cout << col.totalElements << std::endl;
     }
-    else if (trait == "minln")
+    else if (trait == "maxln")
     {
-      size_t res = col.items[0].size;
-      for (size_t i = 1; i < col.count; ++i)
+      size_t res = 0;
+      if (col.count > 0)
       {
-        if (col.items[i].size < res)
+        res = col.items[0].size;
+        for (size_t i = 1; i < col.count; ++i)
         {
-          res = col.items[i].size;
+          if (col.items[i].size > res)
+          {
+            res = col.items[i].size;
+          }
         }
       }
       std::cout << res << std::endl;
     }
-    else if (trait == "maxln")
+    else if (trait == "minln")
     {
-      size_t res = col.items[0].size;
-      for (size_t i = 1; i < col.count; ++i)
+      size_t res = 0;
+      if (col.count > 0)
       {
-        if (col.items[i].size > res)
+        res = col.items[0].size;
+        for (size_t i = 1; i < col.count; ++i)
         {
-          res = col.items[i].size;
+          if (col.items[i].size < res)
+          {
+            res = col.items[i].size;
+          }
         }
       }
       std::cout << res << std::endl;
@@ -167,9 +176,11 @@ int main(int argc, char* argv[])
   {
     return 4;
   }
+
   loseva::Collection col;
   std::string trait = argv[1];
   std::string outputName = argv[2];
+
   for (int i = 3; i < argc; ++i)
   {
     int status = loseva::readFile(argv[i], col);
@@ -178,16 +189,22 @@ int main(int argc, char* argv[])
       return status;
     }
   }
-  if (col.totalElements == 0 && col.count > 0)
+
+  // П. 3: Если во всех файлах только пустые последовательности
+  if (col.count > 0 && col.totalElements == 0)
   {
-    loseva::writeOutputFile(outputName, col);
+    loseva::writeOutput(outputName, col);
     return 3;
   }
-  int writeStatus = loseva::writeOutputFile(outputName, col);
+
+  // Запись выходного файла обязательна (п. 4)
+  int writeStatus = loseva::writeOutput(outputName, col);
   if (writeStatus != 0)
   {
     return writeStatus;
   }
+
   loseva::calculate(col, trait);
+
   return 0;
 }
