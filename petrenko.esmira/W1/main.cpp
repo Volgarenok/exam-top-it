@@ -22,7 +22,37 @@ namespace petrenko
   }
 
   int processInputAndCalculate(const char* trait, SequenceData* data);
-  void deleteSequenceData(SequenceData* data);
+  void deleteSequenceData(SequenceData* data)
+  {
+    if (data == nullptr)
+    {
+      return;
+    }
+
+    if (data->sequences != nullptr)
+    {
+      for (int i = 0; i < data->totalSequences; i++)
+      {
+        if (data->sequences[i] != nullptr)
+        {
+          delete[] data->sequences[i];
+        }
+      }
+      delete[] data->sequences;
+    }
+
+    if (data->seqSizes != nullptr)
+    {
+        delete[] data->seqSizes;
+    }
+
+    if (data->allElements != nullptr)
+    {
+        delete[] data->allElements;
+    }
+
+    delete data;
+  }
 }
 
 
