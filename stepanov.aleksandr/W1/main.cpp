@@ -1,5 +1,5 @@
-#include <iostream>
 #include <cstring>
+#include <iostream>
 
 namespace stepanov {
   struct Line {
@@ -35,8 +35,8 @@ namespace stepanov {
   void funcDobsov(Line* data, size_t size, std::ostream& out);
 
   const CharacteristicFunc characteristics[] = {
-    {"size", funcSize},
-    {"dobsov", funcDobsov},
+      {"size", funcSize},
+      {"dobsov", funcDobsov},
   };
   const size_t characteristicsSize = sizeof(characteristics) / sizeof(characteristics[0]);
 }
@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
       exitCode = 5;
     }
   }
-  
+
   stepanov::cleanup(inputs, lines);
   return exitCode;
 }
