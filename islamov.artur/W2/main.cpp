@@ -2,6 +2,7 @@
 #include <fstream>
 #include <vector>
 #include <string>
+#include <limits>
 
 int main(int argc, char* argv[]) {
   if (argc < 4) {
@@ -9,7 +10,7 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string tr = argv[1];
-  if (tr != "size") {
+  if (tr != "size" && tr != "maxln" && tr != "minln") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     std::ofstream out(argv[2]);
     if (out) out.close();
@@ -21,6 +22,8 @@ int main(int argc, char* argv[]) {
     return 11;
   }
   long tot = 0;
+  long max_len = 0;
+  long min_len = std::numeric_limits< long >::max();
   bool has_el = false;
   bool file_err = false;
   bool empty_file = false;
@@ -49,7 +52,13 @@ int main(int argc, char* argv[]) {
         file_err = true;
         break;
       }
-      std::vector<long> seq;
+      if (n > max_len) {
+        max_len = n;
+      }
+      if (n < min_len) {
+        min_len = n;
+      }
+      std::vector< long > seq;
       for (long j = 0; j < n; ++j) {
         long val = 0;
         if (not (in >> val)) {
@@ -81,6 +90,9 @@ int main(int argc, char* argv[]) {
     if (file_err) break;
   }
   out_f.close();
+  if (min_len == std::numeric_limits<long>::max()) {
+    min_len = 0;
+  }
   if (file_err) {
     if (incomplete) return 13;
     if (empty_file) return 12;
@@ -90,6 +102,12 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: no elements found" << std::endl;
     return 3;
   }
-  std::cout << tot << std::endl;
+  if (tr == "size") {
+    std::cout << tot << std::endl;
+  } else if (tr == "maxln") {
+    std::cout << max_len << std::endl;
+  } else if (tr == "minln") {
+    std::cout << min_len << std::endl;
+  }
   return 0;
 }
