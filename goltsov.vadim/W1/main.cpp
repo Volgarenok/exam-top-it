@@ -4,9 +4,12 @@
 
 namespace goltsov
 {
-  double my_abs(double x) {
-      return x < 0.0 ? -x : x;
+  double my_abs(double x)
+  {
+    return x < 0.0 ? -x : x;
   }
+
+  double sqrt_newton(double x);
 
   int* sort(int* a, size_t n)
   {
@@ -14,12 +17,12 @@ namespace goltsov
     {
       for (size_t j = i + 1; j < n; ++j)
       {
-          if (a[j] < a[i])
-          {
-              int temp = a[i];
-              a[i] = a[j];
-              a[j] = temp;
-          }
+        if (a[j] < a[i])
+        {
+          int temp = a[i];
+          a[i] = a[j];
+          a[j] = temp;
+        }
       }
     }
     return a;
@@ -27,94 +30,100 @@ namespace goltsov
 
   double median(int* a, size_t n)
   {
-      if (n % 2 == 0)
-      {
-        return (double)(a[n/2] + a[n/2 - 1]) / 2.0;
-      }
-      else
-      {
-        return (double)a[n/2];
-      }
+    if (n % 2 == 0)
+    {
+      return static_cast<double>(a[n/2] + a[n/2 - 1]) / 2.0;
+    }
+    else
+    {
+      return static_cast<double>(a[n/2]);
+    }
   }
 
   int* resize_with_copy(int* a, int* b, size_t old_n, size_t new_n)
   {
-      int* new_a = new int[new_n];
-      for (size_t i = 0; i < old_n; ++i)
-      {
-        new_a[i] = a[i];
-      }
-      for (size_t i = old_n; i < new_n; ++i)
-      {
-        new_a[i] = b[i - old_n];
-      }
-      return new_a;
+    int* new_a = new int[new_n];
+    for (size_t i = 0; i < old_n; ++i)
+    {
+      new_a[i] = a[i];
+    }
+    for (size_t i = old_n; i < new_n; ++i)
+    {
+      new_a[i] = b[i - old_n];
+    }
+    return new_a;
   }
 
   int sumMas(int* a, size_t n)
   {
-      int sum = 0;
-      for (size_t i = 0; i < n; ++i)
-      {
-        sum += a[i];
-      }
-      return sum;
+    int sum = 0;
+    for (size_t i = 0; i < n; ++i)
+    {
+      sum += a[i];
+    }
+    return sum;
   }
 
   double average(int* a, size_t n)
   {
     int sum = sumMas(a, n);
-    return (double)sum / (double)n;
+    return static_cast<double>(sum) / static_cast<double>(n);
   }
 
   double sigma(int* a, size_t n, double aver)
   {
-      double sum = 0.0;
-      for (size_t i = 0; i < n; ++i)
-      {
-        double diff = (double)a[i] - aver;
-        sum += diff * diff;
-      }
-      return sqrt_newton(sum / (double)n);
+    double sum = 0.0;
+    for (size_t i = 0; i < n; ++i)
+    {
+      double diff = static_cast<double>(a[i]) - aver;
+      sum += diff * diff;
+    }
+    return sqrt_newton(sum / static_cast<double>(n));
   }
 
   double sqrt_newton(double x)
   {
-      if (x < 0.0)
-      {
-        throw 1;
-      }
-      if (x == 0.0 || x == 1.0)
-      {
-        return x;
-      }
-      double guess = x / 2.0;
-      const double epsilon = 1e-10;
-      while (my_abs(guess * guess - x) > epsilon)
-      {
-        guess = (guess + x / guess) / 2.0;
-      }
-      return guess;
+    if (x < 0.0)
+    {
+      throw 1;
+    }
+    if (x == 0.0 || x == 1.0)
+    {
+      return x;
+    }
+    double guess = x / 2.0;
+    const double epsilon = 1e-10;
+    while (my_abs(guess * guess - x) > epsilon)
+    {
+      guess = (guess + x / guess) / 2.0;
+    }
+    return guess;
   }
 
   int count_positive(int* a, size_t n)
   {
-      int cnt = 0;
-      for (size_t i = 0; i < n; ++i)
+    int cnt = 0;
+    for (size_t i = 0; i < n; ++i)
+    {
+      if (a[i] > 0)
       {
-        if (a[i] > 0) ++cnt;
+        ++cnt;
       }
-      return cnt;
+    }
+    return cnt;
   }
 
   int count_negative(int* a, size_t n)
   {
-      int cnt = 0;
-      for (size_t i = 0; i < n; ++i)
+    int cnt = 0;
+    for (size_t i = 0; i < n; ++i)
+    {
+      if (a[i] < 0)
       {
-        if (a[i] < 0) ++cnt;
+        ++cnt;
       }
-      return cnt;
+    }
+    return cnt;
   }
 }
 
@@ -136,18 +145,18 @@ int main(int argc, char** argv)
     size_t n = 0;
     if (!(std::cin >> n))
     {
-        if (std::cin.eof())
+      if (std::cin.eof())
+      {
+        if (total_size == 0)
         {
-            if (total_size == 0)
-            {
-              return 6;
-            }
-            break;
+          return 6;
         }
-        else
-        {
-          return 2;
-        }
+        break;
+      }
+      else
+      {
+        return 2;
+      }
     }
     if (n == 0)
     {
@@ -161,7 +170,7 @@ int main(int argc, char** argv)
     }
     catch (...)
     {
-        return 1;
+      return 1;
     }
     for (size_t i = 0; i < n; ++i)
     {
@@ -241,7 +250,7 @@ int main(int argc, char** argv)
   }
   else
   {
-      std::cout << "<NOT SUPPORT>" << '\n';
+    std::cout << "<NOT SUPPORT>" << '\n';
   }
 
   delete[] all_el;
