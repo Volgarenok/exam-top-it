@@ -56,16 +56,50 @@ int main(int argc, char* argv[])
     cerr << "no elements in sequences" << endl;
     return 3; 
   }
-  
-  cout << "Read " << sequences.size() << " sequences" << endl;
-  for (size_t i = 0; i < sequences.size(); i++) 
-  {
-    cout << "Sequence " << i << " (" << sequences[i].size() << " elements): ";
-    for (int num : sequences[i]) 
-    {
-      cout << num << " ";
-    }
-    cout << endl;
+      
+  if (trait == "size") {
+      cout << total_elements << endl;
   }
+  else if (trait == "maxln") 
+  {
+    int max_len = 0;
+    for (const auto& seq : sequences) 
+    {
+      if (seq.size() > max_len) 
+      {
+        max_len = seq.size();
+      }
+    }
+    cout << max_len << endl;
+  }
+  else if (trait == "minln") 
+  {
+    int min_len = INT_MAX;
+    for (const auto& seq : sequences) 
+    {
+      if (seq.size() < min_len) 
+      {
+        min_len = seq.size();
+      }
+    }
+    cout << min_len << endl;
+  }
+  else if (trait == "empty") 
+  {
+    int empty_count = 0;
+    for (const auto& seq : sequences) 
+      {
+        if (seq.empty()) 
+        {
+          empty_count++;
+        }
+      }
+      cout << empty_count << endl;
+  }
+  else {
+      cerr << "unknown trait" << endl;
+      return 5;
+  }
+  
   return 0;
 }
