@@ -42,7 +42,6 @@ namespace gordejchik
     list.sequences[list.count].data = data;
     list.sequences[list.count].size = size;
     ++list.count;
-    return true;
   }
 
 int main(int argc, char *argv[]) {
@@ -59,5 +58,21 @@ int main(int argc, char *argv[]) {
     std::cerr << "Error: memory allocation failed\n";
     return 1;
   }
+  
+  bool hasInput = false;
+  bool hasElements = false;
+  while (std::cin) {
+    int size = 0;
+    if (!(std::cin >> size)) {
+      if (std::cin.eof()) {
+        break;
+      }
+      std::cerr << "Error: failed to read number\n";
+      gordejchik::freeSequenceList(list);
+      return 2;
+    }
+
+    hasInput = true;
+    
   return 0;
 }
