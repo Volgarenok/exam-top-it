@@ -126,7 +126,7 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
     lines++;
     try {
       line = stepanov::readLine(in);
-    } catch (const std::bad_alloc& e) {
+    } catch (...) {
       stepanov::cleanup(mem, lines);
       throw;
     }
