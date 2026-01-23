@@ -270,4 +270,55 @@ void freeSequences(SequencesData data)
   }
 }
 
+  int getSumPositive(const SequencesData& data)
+{
+  int sum = 0;
+  for (int i = 0; i < data.count; ++i) {
+    for (int j = 0; j < data.sizes[i]; ++j) {
+      if (data.data[i][j] > 0) {
+        sum += data.data[i][j];
+      }
+    }
+  }
+  return sum;
+}
+
+  void printSequenceInfo(const SequencesData& data, bool findMax)
+{
+  if (data.count == 0) return;
+  int targetIdx = 0;
+  for (int i = 1; i < data.count; ++i) {
+    bool cond = findMax ? (data.sizes[i] > data.sizes[targetIdx]) : (data.sizes[i] < data.sizes[targetIdx]);
+    if (cond) targetIdx = i;
+  }
+  std::cout << data.sizes[targetIdx];
+  for (int j = 0; j < data.sizes[targetIdx]; ++j) {
+    std::cout << " " << data.data[targetIdx][j];
+  }
+  std::cout << "\n";
+}
+
+  void writeOutputFile(const char* filename, const SequencesData& data)
+{
+  std::ofstream outFile(filename);
+  if (!outFile.is_open()) {
+    // Если не удалось создать выходной файл - это проблема, но стандартного кода нет.
+    // Можно вывести в cerr, но программа должна продолжить работу по коду возврата.
+    std::cerr << "Warning: Could not open output file for writing." << std::endl;
+    return;
+  }
+
+  for (int i = 0; i < data.count; ++i) {
+    // Каждая последовательность на отдельной строке
+    // Сначала размер
+    outFile << data.sizes[i];
+    // Затем элементы
+    for (int j = 0; j < data.sizes[i]; ++j) {
+      outFile << " " << data.data[i][j];
+    }
+    outFile << "\n";
+  }
+  outFile.close();
+}
+
 }
