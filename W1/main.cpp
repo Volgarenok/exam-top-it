@@ -5,7 +5,7 @@ void append(int* a, int b, size_t& size);
 void add(int* a, int*b, int& na, int nb);
 void get_maxln(int* a, size_t size);
 
-int main(std::string trait)
+int main(int trait)
 {
   int res_size = 0;
   size_t num = 0;
@@ -24,11 +24,11 @@ int main(std::string trait)
     delete [] temp_m;
     append(sizes,n,num);
   }
-  if (trait == "size")
+  if (trait == 1)
   {
     std::cout<<res_size<<"\n";
   }
-  if (trait=="maxln")
+  if (trait == 2)
   {
     get_maxln(sizes, num);
   }
