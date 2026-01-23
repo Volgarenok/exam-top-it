@@ -7,6 +7,7 @@ namespace chernov {
   void destroy(int *** numbers, size_t count);
   bool is_in_params(const char * params[], size_t count, const char * param);
   void calculate_characteristic(int ** numbers, size_t count, size_t * counts, const char * param);
+  size_t maxln(size_t * counts, size_t count);
 
   const char * params[] = {
     "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive",
@@ -146,8 +147,19 @@ void chernov::calculate_characteristic(int ** numbers, size_t count, size_t * co
     }
   } else if (strcmp(param, "size") == 0) {
     std::cout << count;
+  } else if (strcmp(param, "maxln") == 0) {
+    std::cout << maxln(counts, count);
   } else {
     std::cout << "<NOT SUPPORT>";
   }
   std::cout << "\n";
+}
+
+size_t chernov::maxln(size_t * counts, size_t count)
+{
+  size_t max = counts[0];
+  for (size_t i = 1; i < count; ++i) {
+    max = std::max(max, counts[1]);
+  }
+  return max;
 }
