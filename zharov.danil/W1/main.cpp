@@ -28,19 +28,21 @@ int main(int argc, char ** argv)
     std::cerr << e.what() << "\n";
     return 1;
   }
-  for (size_t i = 0; i < len; ++i) {
-    if (std::cin >> n) {
-      array[i] = n;
-    } else if (std::cin.eof()) {
-      std::cerr << "Not enought nums\n";
-      delete[] array;
-      return 7;
-    } else if (std::cin.fail()) {
-      std::cerr << "Bad enter\n";
-      delete[] array;
-      return 2;
-    }
+  size_t i = 0;
+  while (std::cin >> n) {
+    array[i] = n;
+    ++i;
   }
+  if (std::cin.eof() && i != len) {
+    std::cerr << "Not enought nums or more than needed\n";
+    delete[] array;
+    return 7;
+  } else if (std::cin.fail() && i != len) {
+    std::cerr << "Bad enter\n";
+    delete[] array;
+    return 2;
+  }
+
   for (size_t i = 0; i < len; ++i) {
     std::cout << array[i] << "\n";
   }
