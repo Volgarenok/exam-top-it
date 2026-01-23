@@ -117,6 +117,75 @@ int main(int argc, char* argv[])
         delete[] sequenceSizes;
         return 2;
       }
+
+       hasSequency = true;
+
+      if (sequencesCount >= sequenceValue)
+      {
+        int newCapacity = sequenceValue * 2;
+        int** newSequences = nullptr;
+        int* newSizes = nullptr;
+
+        try
+        {
+          newSequences = new int*[newCapacity];
+          newSizes = new int[newCapacity];
+        }
+        catch (const std::bad_alloc&)
+        {
+          std::cerr << "Memory allocation failed\n";
+          for (int i = 0; i < sequencesCount; ++i)
+          {
+            delete[] sequences[i];
+          }
+          delete[] sequences;
+          delete[] sequenceSizes;
+          return 1;
+        }
+
+        for (int i = 0; i < sequencesCount; ++i)
+        {
+          newSequences[i] = sequences[i];
+          newSizes[i] = sequenceSizes[i];
+        }
+
+        delete[] sequences;
+        delete[] sequenceSizes;
+
+        sequences = newSequences;
+        sequenceSizes = newSizes;
+        sequenceValue = newCapacity;
+      }
+
+      int* sequence = nullptr;
+      try
+      {
+        sequence = new int[size];
+      }
+      catch (const std::bad_alloc&)
+      {
+        std::cerr << "failed memory\n";
+        for (int i = 0; i < sequencesCount; ++i)
+        {
+          delete[] sequences[i];
+        }
+        delete[] sequences;
+        delete[] sequenceSizes;
+        return 1;
+      }
+
+      for (int i = 0; i < size; ++i)
+      {
+        int element;
+        luk::readInt(element);
+        sequence[i] = element;
+        totalElements++;
+        hasElements = true;
+      }
+
+      sequences[sequencesCount] = sequence;
+      sequenceSizes[sequencesCount] = size;
+      sequencesCount++;
     }
   }
   catch (const std::bad_alloc&)
