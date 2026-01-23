@@ -119,3 +119,26 @@ int main(int argc, char* argv[]) {
    free_all(sequences, lengths, seq_count);
    return yarmolinskaya::report(6, "Empty input");
   }
+
+  int total_size = 0;
+  int positive = 0;
+  int negative = 0;
+  int empty = 0;
+
+  for (int i = 0; i < seq_count; ++i) {
+   if (lengths[i] == 0) {
+    empty++;
+    continue;
+   }
+
+   for (int j = 0; j < lengths[i]; ++j) {
+    total_size++;
+    if (sequences[i][j] > 0) positive++;
+    if (sequences[i][j] < 0) negative++;
+   }
+  }
+
+  if (total_size == 0) {
+   free_all(sequences, lengths, seq_count);
+   return yarmolinskaya::report(3, "No elements in all sequences");
+  }
