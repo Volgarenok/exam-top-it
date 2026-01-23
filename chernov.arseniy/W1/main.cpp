@@ -1,8 +1,16 @@
 #include <iostream>
 
+namespace chernov {
+  void extend(int *** numbers, size_t n, int * line_numbers);
+  void extend(size_t ** counts, size_t n, size_t count);
+}
+
 int main()
 {
+  using namespace chernov;
   int ** numbers = nullptr;
+  size_t count = 0;
+  size_t * counts = nullptr;
   while (std::cin) {
     size_t line_count = 0;
     std::cin >> line_count;
@@ -12,5 +20,29 @@ int main()
       std::cin >> n;
       line_numbers[i] = n;
     }
+    extend(&numbers, count, line_numbers);
+    extend(&counts, count, line_count);
   }
+}
+
+void chernov::extend(int *** numbers, size_t n, int * line_numbers)
+{
+  int ** new_numbers = new int * [n + 1];
+  for (size_t i = 0; i < n; ++i) {
+    new_numbers[i] = (*numbers)[i];
+  }
+  new_numbers[n] = line_numbers;
+  delete [] (*numbers);
+  *numbers = new_numbers;
+}
+
+void chernov::extend(size_t ** counts, size_t n, size_t count)
+{
+  size_t * new_counts = new size_t[n + 1];
+  for (size_t i = 0; i < n; ++i) {
+    new_counts[i] = (*counts)[i];
+  }
+  new_counts[n] = count;
+  delete [] (*counts);
+  *counts = new_counts;
 }
