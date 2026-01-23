@@ -3,6 +3,8 @@
 
 namespace petrov
 {
+  int** extendSeq(int** old, size_t k);
+  int* extendLen(int* old, size_t k);
   size_t size();
 
 }
@@ -45,7 +47,9 @@ int main(int argc, char** argv)
     return 5;
   }
 
-
+  int** seqs = nullptr;
+  size_t* lens = nullptr;
+  size_t scounts = 0;
 
   return 0;
 }
