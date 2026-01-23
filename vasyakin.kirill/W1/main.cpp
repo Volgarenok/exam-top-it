@@ -95,50 +95,69 @@ int main(int argc, char ** argv)
       returnCode = 2;
       break;
     }
-  }
-  if (seqCount >= capacity) 
-  {
-    int newCapacity = (capacity == 0) ? 4 : capacity * 2;
-    int** newSequences = new int*[newCapacity];
-    for (int i = 0; i < seqCount; ++i)
+    if (seqCount >= capacity) 
     {
-      newSequences[i] = sequences[i];
+      int newCapacity = (capacity == 0) ? 4 : capacity * 2;
+      int** newSequences = new int*[newCapacity];
+      for (int i = 0; i < seqCount; ++i)
+      {
+        newSequences[i] = sequences[i];
+      }
+      if (sequences)
+      {
+        delete[] sequences;
+      }
+      sequences = newSequences;
+      
+      int* newSeqSizes = new int[newCapacity];
+      for (int i = 0; i < seqCount; ++i)
+      {
+        newSeqSizes[i] = seqSizes[i];
+      }
+      if (seqSizes)
+      {
+        delete[] seqSizes;
+      }
+      seqSizes = newSeqSizes;
+      capacity = newCapacity;
     }
-    if (sequences)
+    sequences[seqCount] = new int[count];
+    seqSizes[seqCount] = count;
+    if (count > 0)
     {
-      delete[] sequences;
+      hasElements = true;
     }
-    sequences = newSequences;
-    
-    int* newSeqSizes = new int[newCapacity];
-    for (int i = 0; i < seqCount; ++i)
+    bool seqError = false;
+    for (int i = 0; i < count; ++i)
     {
-      newSeqSizes[i] = seqSizes[i];
+      if (!(std::cin >> sequences[seqCount][i]))
+      {
+        std::cerr << "Failed to read element\n";
+        hasError = true;
+        seqError = true;
+        returnCode = 2;
+        break;
+      }
     }
-    if (seqSizes)
+    if (seqError)
     {
-      delete[] seqSizes;
-    }
-    seqSizes = newSeqSizes;
-    capacity = newCapacity;
-  }
-  sequences[seqCount] = new int[count];
-  seqSizes[seqCount] = count;
-  if (count > 0)
-  {
-    hasElements = true;
-  }
-  bool seqError = false;
-  for (int i = 0; i < count; ++i)
-  {
-    if (!(std::cin >> sequences[seqCount][i]))
-    {
-      std::cerr << "Failed to read element\n";
-      hasError = true;
-      seqError = true;
-      returnCode = 2;
       break;
     }
+    seqCount++;
+  }
+
+  if (!hasError && !std::cin.eof())
+  {
+    std::cerr << "Input error\n";
+    hasError = true;
+    returnCode = 2;
+  }
+
+  if (!hasError && !hasElements)
+  {
+    std::cerr << "No elements in input\n";
+    returnCode = 3;
+    hasError = true;
   }
 }
 
