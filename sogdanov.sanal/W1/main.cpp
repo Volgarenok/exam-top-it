@@ -15,6 +15,9 @@ int main(int argc, char * argv[])
     std::cerr << "Wrong number of arguments\n";
   }
   string trait = argv[1];
+  if (!isValidTrait(trait)) {
+    std::cout << "NOT SUPPORT\n";
+  }
   Sequence * sequences = nullptr;
   int seqCapacity = 0;
   int seqCount = 0;
@@ -62,6 +65,13 @@ int main(int argc, char * argv[])
      }
   }
   seqCount++;
+  }
+  if (strcmp(trait, "size") == 0) {
+    std::cout << totalElements << '\n';
+  } else if (strcmp(trait, "maxln") == 0) {
+    std::cout << maxSeqLen << '\n';
+  } else if (strcmp(trait, "minln") == 0) {
+    std::cout << minSeqLen << '\n';
   }
 }
 
