@@ -51,15 +51,16 @@ size_t minln(int **seq, size_t *leng, size_t cnt)
   return res;
 }
 
-bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
+bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &capacity)
 {
-  size_t new_size = size > 0 ? size * 2 : 1;
+  size_t new_capacity = (capacity == 0) ? 1 : capacity * 2;
+
   int **new_seq = nullptr;
   size_t *new_leng = nullptr;
 
   try {
-    new_seq = new int *[new_size];
-    new_leng = new size_t[new_size];
+    new_seq = new int *[new_capacity];
+    new_leng = new size_t[new_capacity];
   } catch (const std::bad_alloc &e) {
     return false;
   }
@@ -74,18 +75,24 @@ bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
 
   *seq = new_seq;
   *leng = new_leng;
-  size = new_size;
+  capacity = new_capacity;
+
   return true;
 }
 
-int **input_arrays(size_t &count, size_t **leng)
+int **input_arrays(size_t &count, size_t **leng_out)
 {
-  size_t size = 0, cnt = 0;
+  size_t capacity = 0;
+  size_t cnt = 0;
+
   int **seq = nullptr;
+  size_t *leng = nullptr;
+
+  *leng_out = nullptr;
 
   size_t n;
   while (true) {
-    if (!std::cin >> n) {
+    if (!(std::cin >> n)) {
       if (std::cin.eof()) {
         if (cnt == 0) {
           throw std::logic_error("no input");
@@ -97,42 +104,39 @@ int **input_arrays(size_t &count, size_t **leng)
       }
     }
 
-    if (n < 0) {
-      throw std::logic_error("negative leng");
-    }
-
-    if (cnt == size) {
-      if (!resize_seq(&seq, leng, cnt, size)) {
+    if (cnt == capacity) {
+      if (!resize_seq(&seq, &leng, cnt, capacity)) {
         for (size_t i = 0; i < cnt; ++i) {
           delete[] seq[i];
         }
         delete[] seq;
-        delete[] *leng;
-        return nullptr;
+        delete[] leng;
+        throw std::bad_alloc{};
       }
+      *leng_out = leng;
     }
 
-    int *current_seq = nullptr;
+    int *arr = nullptr;
     if (n > 0) {
       try {
-        current_seq = new int[n];
-      } catch (const std::bad_alloc &) {
+        arr = new int[n];
+      } catch (...) {
         for (size_t i = 0; i < cnt; ++i) {
           delete[] seq[i];
         }
         delete[] seq;
-        delete[] *leng;
-        return nullptr;
+        delete[] leng;
+        throw std::bad_alloc{};
       }
 
       for (size_t i = 0; i < n; ++i) {
-        if (!(std::cin >> current_seq[i])) {
-          delete[] current_seq;
+        if (!(std::cin >> arr[i])) {
+          delete[] arr;
           for (size_t i = 0; i < cnt; ++i) {
             delete[] seq[i];
           }
           delete[] seq;
-          delete[] *leng;
+          delete[] leng;
           if (std::cin.eof()) {
             throw std::logic_error("not enough elem");
           } else {
@@ -141,12 +145,14 @@ int **input_arrays(size_t &count, size_t **leng)
         }
       }
     }
-    seq[cnt] = current_seq;
-    (*leng)[cnt] = n;
+
+    seq[cnt] = arr;
+    leng[cnt] = n;
     ++cnt;
   }
 
   count = cnt;
+  *leng_out = leng;
   return seq;
 }
 
