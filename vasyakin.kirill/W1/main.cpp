@@ -70,5 +70,11 @@ int main(int argc, char ** argv)
     std::cerr << "Invalid arguments\n";
     return 4;
   }
+  const char * trait = argv[1];
+  if (!vasyakin::strEqual(trait, "size") && !vasyakin::strEqual(trait, "negative") && !vasyakin::strEqual(trait, "positive"))
+  {
+    std::cerr << "NOT SUPPORT\n";
+    return 5;
+  }
 }
 
