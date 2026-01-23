@@ -1,5 +1,6 @@
 #include <cstring>
 #include <iostream>
+#include <stdexcept>
 
 namespace kitserov
 {
@@ -22,27 +23,46 @@ int main(int argc, char* argv[])
   size_t* lineSizes = nullptr;
   size_t countLine = 0;
   std::cin >> countLine;
-  if (std::cin.fail()) {
+  if (std::cin.fail() && !std::cin.eof()) {
     std::cerr << "unsucces read count line\n";
     return 2;
   }
+  
   int* line = nullptr;
+  bool insufficientElements = false;
   while (!std::cin.eof()) {
+    if (countLine == 0) {
+      insufficientElements = true;
+    }
     try {
       line = new int[countLine];
     } catch (...) {
       std::cerr << "bad allocation memory\n";
       dataDelete(data, dataSize);
+      delete[] lineSizes;
       return 1;
     }
+    size_t actuallyRead = 0;
     for (size_t i = 0; i < countLine; i++) {
       std::cin >> line[i];
       if (std::cin.fail()) {
-        std::cerr << "unsucces read number\n";
-        delete[] line;
-        dataDelete(data, dataSize);
-        return 2;
+        if (std::cin.eof()) {
+          insufficientElements = true;
+          delete[] line;
+          break;
+        } else {
+          std::cerr << "unsucces read number\n";
+          delete[] line;
+          dataDelete(data, dataSize);
+          return 2;
+        }
       }
+      actuallyRead++;
+    }
+    if (actuallyRead != countLine) {
+      insufficientElements = true;
+      delete[] line;
+      break;
     }
     try {
       int** temp = new int*[dataSize + 1];
@@ -69,6 +89,16 @@ int main(int argc, char* argv[])
       return 1;
     }
     std::cin >> countLine;
+    if (std::cin.fail() && !std::cin.eof()) {
+      std::cerr << "unsucces read count line\n";
+      return 2;
+    }
+  }
+  if (insufficientElements) {
+    std::cerr << "insufficient elements in sequence\n";
+    dataDelete(data, dataSize);
+    delete[] lineSizes;
+    return 7;
   }
   if (dataSize == 0) {
     std::cerr << "input emty\n";
