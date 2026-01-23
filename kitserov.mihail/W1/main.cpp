@@ -71,7 +71,11 @@ int main(int argc, char* argv[])
     std::cin >> countLine;
   }
   if (dataSize == 0) {
-    std::cerr << "no one element";
+    std::cerr << "input emty\n";
+    return 6;
+  }
+  if (totalSize(lineSizes, dataSize) == 0) {
+    std::cerr << "no data\n";
     return 3;
   }
   int indexReturn = traitOutput(argv[1], data, lineSizes, dataSize);
@@ -105,8 +109,13 @@ int kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t data
     return 0;
   }
   if (strcmp(argv, "average") == 0) {
-    int sum = dataSum(data, lineSizes, dataSize);
-    std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
+    int sum = 0;
+    try {
+      sum = dataSum(data, lineSizes, dataSize);
+      std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
+    } catch (...) {
+      std::cout << "Average impossible";
+    }
     return 0;
   }
   if (strcmp(argv, "all") == 0) {
@@ -118,7 +127,13 @@ int kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t data
       std::cout << " " << line[i];
     }
     std::cout << '\n';
-    std::cout << "Average: " << dataSum(data, lineSizes, dataSize) / totalSize(lineSizes, dataSize) << '\n';
+    int sum = 0;
+    try {
+      sum = dataSum(data, lineSizes, dataSize);
+      std::cout << "Average: " << sum / totalSize(lineSizes, dataSize) << '\n';
+    } catch (...) {
+      std::cout << "Average impossible";
+    }
     return 0;
   }
   std::cout << "<NOT SUPPORT>";
@@ -156,7 +171,13 @@ int* kitserov::minseq(int** data, size_t* lineSizes, size_t dataSize, size_t& li
 int kitserov::dataSum(int** data, size_t* lineSizes, size_t dataSize)
 {
   int result = 0;
+  if (!data || !lineSizes || dataSize == 0) {
+    throw std::invalid_argument("Empty data or null pointers");
+  }
   for (size_t i = 0; i < dataSize; i++) {
+    if (!data[i]) {
+      continue;
+    }
     for (size_t j = 0; j < lineSizes[i]; j++) {
       result += data[i][j];
     }
