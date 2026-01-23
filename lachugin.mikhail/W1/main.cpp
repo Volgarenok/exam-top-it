@@ -10,16 +10,14 @@ bool readSequence(Sequence &sequence)
 {
   std::size_t length = 0;
 
-  if (!(std::cin >> length))
-  {
+  if (!(std::cin >> length)) {
     return false;
   }
 
   sequence.length = length;
   sequence.data = nullptr;
 
-  if (length == 0)
-  {
+  if (length == 0) {
     return true;
   }
 
@@ -27,21 +25,21 @@ bool readSequence(Sequence &sequence)
 
   for (std::size_t index = 0; index < length; ++index)
   {
-    if (!(std::cin >> sequence.data[index]))
-    {
+    if (!(std::cin >> sequence.data[index])) {
       std::exit(6);
     }
   }
+
   return true;
 }
 
 int main(int argc, char *argv[])
 {
-  if (argc != 2)
-  {
+  if (argc != 2) {
     std::cerr << "Invalid command line arguments\n";
     return 4;
   }
+
   Sequence *sequences = nullptr;
   std::size_t sequenceCount = 0;
 
@@ -67,5 +65,11 @@ int main(int argc, char *argv[])
 
     ++sequenceCount;
   }
-}
 
+  for (std::size_t index = 0; index < sequenceCount; ++index)
+  {
+    delete[] sequences[index].data;
+  }
+
+  delete[] sequences;
+}
