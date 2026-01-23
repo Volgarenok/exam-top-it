@@ -4,6 +4,9 @@
 #include <cmath>
 #include <new>
 
+namespace samarin
+{
+
 const int ERR_MEMORY = 1;
 const int ERR_BAD_NUM = 2;
 const int ERR_ONLY_EMPTY = 3;
@@ -12,15 +15,26 @@ const int ERR_BAD_TRAIT = 5;
 const int ERR_EMPTY_INPUT = 6;
 const int ERR_INCOMPLETE = 7;
 
-SequencesData readAllSequences()
-
-struct SequencesData {
+struct SequencesData
+{
   int** data;
   int* sizes;
   int count;
 };
 
-int main(int argc, char* argv[]) {
+// Function declarations
+void exitWithError(int code);
+SequencesData readAllSequences();
+void freeSequences(SequencesData data);
+int getSumPositive(const SequencesData& data);
+void checkOnlyEmpty(const SequencesData& data);
+
+} // namespace samarin
+
+int main(int argc, char* argv[])
+{
+  using namespace samarin;
+
   if (argc != 2) {
     std::cerr << "Error: Invalid command line arguments" << std::endl;
     return ERR_ARGS;
@@ -30,25 +44,70 @@ int main(int argc, char* argv[]) {
 
   SequencesData data = readAllSequences();
   checkOnlyEmpty(data);
-  bool is_supported = (strcmp(trait, "size") == 0 || strcmp(trait, "minseq") == 0 || strcmp(trait,"sum-positive") == 0);
+
+  bool is_supported = (strcmp(trait, "size") == 0 ||
+                       strcmp(trait, "maxln") == 0 ||
+                       strcmp(trait, "sum-positive") == 0);
 
   if (!is_supported) {
     std::cerr << "Error: Trait not supported" << std::endl;
     std::cout << "<NOT SUPPORT>" << std::endl;
+    freeSequences(data);
     return ERR_BAD_TRAIT;
   }
+
+  int maxLen = 0;
+  int totalSize = 0;
+  int sumPos = getSumPositive(data);
+
+  for (int i = 0; i < data.count; ++i) {
+    int len = data.sizes[i];
+    totalSize += len;
+    if (len > maxLen) {
+      maxLen = len;
+    }
+  }
+
+  if (strcmp(trait, "maxln") == 0) {
+    std::cout << maxLen << "\n";
+  } else if (strcmp(trait, "size") == 0) {
+    std::cout << totalSize << "\n";
+  } else if (strcmp(trait, "sum-positive") == 0) {
+    std::cout << sumPos << "\n";
+  }
+
+  freeSequences(data);
+  return 0;
 }
 
-void exitWithError(int code) {
+namespace samarin
+{
+
+void exitWithError(int code)
+{
   const char* msg = nullptr;
   switch (code) {
-    case ERR_MEMORY: msg = "Error: Failed to allocate memory"; break;
-    case ERR_BAD_NUM: msg = "Error: Failed to recognize number"; break;
-    case ERR_ONLY_EMPTY: msg = "Error: No elements (only empty sequences)"; break;
-    case ERR_ARGS: msg = "Error: Invalid command line arguments"; break;
-    case ERR_BAD_TRAIT: msg = "Error: Trait not supported"; break;
-    case ERR_EMPTY_INPUT: msg = "Error: Empty input"; break;
-    case ERR_INCOMPLETE: msg = "Error: Incomplete sequence (not enough elements)"; break;
+  case ERR_MEMORY:
+    msg = "Error: Failed to allocate memory";
+    break;
+  case ERR_BAD_NUM:
+    msg = "Error: Failed to recognize number";
+    break;
+  case ERR_ONLY_EMPTY:
+    msg = "Error: No elements (only empty sequences)";
+    break;
+  case ERR_ARGS:
+    msg = "Error: Invalid command line arguments";
+    break;
+  case ERR_BAD_TRAIT:
+    msg = "Error: Trait not supported";
+    break;
+  case ERR_EMPTY_INPUT:
+    msg = "Error: Empty input";
+    break;
+  case ERR_INCOMPLETE:
+    msg = "Error: Incomplete sequence (not enough elements)";
+    break;
   }
   if (msg) {
     std::cerr << msg << std::endl;
@@ -56,7 +115,8 @@ void exitWithError(int code) {
   exit(code);
 }
 
-SequencesData readAllSequences() {
+SequencesData readAllSequences()
+{
   int capacity = 0;
   int count = 0;
   int** sequences = nullptr;
@@ -69,34 +129,26 @@ SequencesData readAllSequences() {
     std::cin >> n;
 
     if (std::cin.fail()) {
-
       if (std::cin.eof()) {
         if (!read_anything) {
-
-          delete[] sequences;
-          delete[] sizes;
           exitWithError(ERR_EMPTY_INPUT);
         } else {
           break;
         }
       } else {
-        delete[] sequences;
-        delete[] sizes;
         exitWithError(ERR_BAD_NUM);
       }
     }
     read_anything = true;
 
     if (n < 0) {
-        delete[] sequences;
-        delete[] sizes;
-        exitWithError(ERR_BAD_NUM);
+      exitWithError(ERR_BAD_NUM);
     }
 
     if (count == capacity) {
       int new_capacity = (capacity == 0) ? 1 : capacity * 2;
-      int** new_sequences = new (std::nothrow) int*[new_capacity];
-      int* new_sizes = new (std::nothrow) int[new_capacity];
+      int** new_sequences = new (std::nothrow) int* [new_capacity];
+      int* new_sizes = new (std::nothrow) int [new_capacity];
       if (!new_sequences || !new_sizes) {
         delete[] sequences;
         delete[] sizes;
@@ -120,9 +172,7 @@ SequencesData readAllSequences() {
 
     int* current_sequence = new (std::nothrow) int[n];
     if (n > 0 && !current_sequence) {
-       delete[] sequences;
-       delete[] sizes;
-       exitWithError(ERR_MEMORY);
+      exitWithError(ERR_MEMORY);
     }
 
     // Чтение элементов
@@ -130,12 +180,10 @@ SequencesData readAllSequences() {
       std::cin >> current_sequence[i];
       if (std::cin.fail()) {
         delete[] current_sequence;
-        delete[] sequences;
-        delete[] sizes;
         if (std::cin.eof()) {
-            exitWithError(ERR_INCOMPLETE);
+          exitWithError(ERR_INCOMPLETE);
         } else {
-            exitWithError(ERR_BAD_NUM);
+          exitWithError(ERR_BAD_NUM);
         }
       }
     }
@@ -152,27 +200,34 @@ SequencesData readAllSequences() {
   return result;
 }
 
-void freeSequences(SequencesData data) {
+void freeSequences(SequencesData data)
+{
   if (data.data) {
     for (int i = 0; i < data.count; ++i) {
       delete[] data.data[i];
     }
     delete[] data.data;
   }
-  if (data.sizes) delete[] data.sizes;
+  if (data.sizes) {
+    delete[] data.sizes;
+  }
 }
 
-int getSumPositive(const SequencesData& data) {
+int getSumPositive(const SequencesData& data)
+{
   int sum = 0;
   for (int i = 0; i < data.count; ++i) {
     for (int j = 0; j < data.sizes[i]; ++j) {
-      if (data.data[i][j] > 0) sum += data.data[i][j];
+      if (data.data[i][j] > 0) {
+        sum += data.data[i][j];
+      }
     }
   }
   return sum;
 }
 
-void checkOnlyEmpty(const SequencesData& data) {
+void checkOnlyEmpty(const SequencesData& data)
+{
   if (data.count > 0) {
     bool has_elements = false;
     for (int i = 0; i < data.count; ++i) {
@@ -186,3 +241,5 @@ void checkOnlyEmpty(const SequencesData& data) {
     }
   }
 }
+
+} // namespace samarin
