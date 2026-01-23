@@ -164,6 +164,30 @@ int main(int argc, char **argv)
     delete[] lengths;
     return 3;
   }
+
+  std::ofstream out(argv[2]);
+  if (!out.is_open())
+  {
+    std::cerr << "Failed to open output file\n";
+    for (size_t i = 0; i < size; ++i)
+    {
+      delete[] sequences[i];
+    }
+    delete[] sequences;
+    delete[] lengths;
+    return 11;
+  }
+
+  for (size_t i = 0; i < size; ++i)
+  {
+    for (size_t j = 0; j < lengths[i]; ++j)
+    {
+      out << sequences[i][j];
+      if (j < lengths[i] - 1)
+        out << " ";
+    }
+    out << "\n";
+  }
   if (std::strcmp(argv[1], "size") == 0)
   {
     std::cout << totalElements << "\n";
