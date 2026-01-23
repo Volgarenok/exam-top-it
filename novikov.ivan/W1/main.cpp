@@ -1,3 +1,4 @@
+#include <cstring>
 #include <iostream>
 #include <new>
 
@@ -94,5 +95,9 @@ int main(int argc, char ** argv)
     std::cerr << "Sequences are empty\n";
     rm(sequences, size);
     return 3;
+  }
+  if (std::strcmp(argv[1], "size") == 0)
+  {
+    std::cout << total << "\n";
   }
 }
