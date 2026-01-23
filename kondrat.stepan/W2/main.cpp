@@ -89,6 +89,31 @@ namespace kondrat
     return 0;
   }
 
+  int * grow_array(int * data, size_t * cap, size_t need, size_t size)
+  {
+    if (need <= *cap)
+    {
+      return data;
+    }
+
+    size_t new_cap = (*cap == 0) ? 16 : *cap;
+    while (new_cap < need)
+    {
+      new_cap *= 2;
+    }
+
+    int * new_data = new int[new_cap];
+
+    for (size_t i = 0; i < size; ++i)
+    {
+      new_data[i] = data[i];
+    }
+
+    delete[] data;
+    *cap = new_cap;
+    return new_data;
+  }
+
   bool open_output(std::ofstream & fout, const char * name)
   {
     fout.open(name);
@@ -115,8 +140,104 @@ namespace kondrat
     }
     fout << "\n";
   }
+
+  int process_input_file(const char * name, std::ofstream & fout, int ** data, size_t & size, size_t & cap, size_t & total, 
+  size_t & negative, size_t & positive, bool & has_any_element)
+{
+  std::ifstream fin(name);
+  if (!fin)
+  {
+    std::cerr << "Cannot open input file\n";
+    return 11;
+  }
+
+  size_t len = 0;
+  if (!(fin >> len))
+  {
+    if (fin.eof())
+    {
+      std::cerr << "Empty file\n";
+      return 12;
+    }
+    std::cerr << "Cannot parse number\n";
+    return 2;
+  }
+
+  while (true)
+  {
+    int * seq = nullptr;
+
+    if (len > 0)
+    {
+      seq = new int[len];
+      for (size_t i = 0; i < len; ++i)
+      {
+        if (!(fin >> seq[i]))
+        {
+          delete[] seq;
+          if (fin.eof())
+          {
+            std::cerr << "Not enough elements\n";
+            return 13;
+          }
+          std::cerr << "Cannot parse number\n";
+          return 2;
+        }
+      }
+    }
+
+    write_sequence_line(fout, seq, len);
+
+    for (size_t i = 0; i < len; ++i)
+    {
+      int x = seq[i];
+
+      *data = grow_array(*data, &cap, size + 1, size);
+      (*data)[size] = x;
+      ++size;
+
+      ++total;
+      has_any_element = true;
+
+      if (x < 0)
+      {
+        ++negative;
+      }
+      else if (x > 0)
+      {
+        ++positive;
+      }
+    }
+
+    delete[] seq;
+
+    if (!(fin >> len))
+    {
+      if (fin.eof())
+      {
+        break;
+      }
+      std::cerr << "Cannot parse number\n";
+      return 2;
+    }
+  }
+
+  return 0;
+}
 }
 
 
 int main(int argc, char ** argv)
-{}
+{
+  int * data = nullptr;
+  size_t size = 0;
+  size_t cap = 0;
+
+  size_t total = 0;
+  size_t negative = 0;
+  size_t positive = 0;
+
+  bool has_any_element = false;
+
+  int code = 0;
+}
