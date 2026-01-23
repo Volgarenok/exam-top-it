@@ -92,7 +92,92 @@ namespace kondrat
     *cap = new_cap;
     return new_data;
   }
+
+  int read_all(std::istream & input,
+    int ** out_data, size_t & out_size, size_t & out_cap,
+    size_t & out_total, size_t & out_negative, size_t & out_positive)
+  {
+    int * data = nullptr;
+    size_t size = 0;
+    size_t cap = 0;
+
+    size_t total = 0;
+    size_t negative = 0;
+    size_t positive = 0;
+
+    size_t len = 0;
+    if (!(input >> len))
+    {
+      if (input.eof())
+      {
+        return 6;
+      }
+      return 2;
+    }
+
+    bool has_any_element = false;
+
+    while (true)
+    {
+      for (size_t i = 0; i < len; ++i)
+      {
+        int x = 0;
+        if (!(input >> x))
+        {
+          delete[] data;
+          if (input.eof())
+          {
+            return 7;
+          }
+          return 2;
+        }
+
+        data = grow_array(data, &cap, size + 1, size);
+        data[size] = x;
+        ++size;
+
+        ++total;
+        has_any_element = true;
+
+        if (x < 0)
+        {
+          ++negative;
+        }
+        else if (x > 0)
+        {
+          ++positive;
+        }
+      }
+
+      if (!(input >> len))
+      {
+        if (input.eof())
+        {
+          break;
+        }
+        delete[] data;
+        return 2;
+      }
+    }
+
+    if (!has_any_element)
+    {
+      delete[] data;
+      return 3;
+    }
+
+    *out_data = data;
+    out_size = size;
+    out_cap = cap;
+
+    out_total = total;
+    out_negative = negative;
+    out_positive = positive;
+
+    return 0;
+  }
 }
+
 
 int main(int argc, char ** argv)
 {
@@ -116,4 +201,12 @@ int main(int argc, char ** argv)
     std::cout << "<NOT SUPPORT>\n";
     return 0;
   }
+
+  int * data = nullptr;
+  size_t size = 0;
+  size_t cap = 0;
+  size_t total = 0;
+  size_t negative = 0;
+  size_t positive = 0;
+  int code = 0;
 }
