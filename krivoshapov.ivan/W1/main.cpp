@@ -141,6 +141,50 @@ namespace krivoshapov
     return total;
   }
 
+  size_t countNegative(const Sequence *sequences, size_t count)
+  {
+    if (sequences == nullptr)
+    {
+      return 0;
+    }
+
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i)
+    {
+      const Sequence &seq = sequences[i];
+      for (size_t j = 0; j < seq.size; ++j)
+      {
+        if (seq.data[j] < 0)
+        {
+          total++;
+        }
+      }
+    }
+    return total;
+  }
+
+  size_t countPositive(const Sequence *sequences, size_t count)
+  {
+    if (sequences == nullptr)
+    {
+      return 0;
+    }
+
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i)
+    {
+      const Sequence &seq = sequences[i];
+      for (size_t j = 0; j < seq.size; ++j)
+      {
+        if (seq.data[j] > 0)
+        {
+          total++;
+        }
+      }
+    }
+    return total;
+  }
+
   void freeSequences(Sequence *sequences, size_t count)
   {
     if (sequences == nullptr)
@@ -196,8 +240,22 @@ int main(int argc, char *argv[])
 
   if (std::strcmp(trait, "size") == 0)
   {
-    size_t totalSize = krivoshapov::calculateTotalSize(sequences, seqCount);
+    const size_t totalSize = krivoshapov::calculateTotalSize(sequences, seqCount);
     std::cout << totalSize << std::endl;
+  }
+  else if (std::strcmp(trait, "negative") == 0)
+  {
+    const size_t negativeCount = krivoshapov::countNegative(sequences, seqCount);
+    std::cout << negativeCount << std::endl;
+  }
+  else if (std::strcmp(trait, "positive") == 0)
+  {
+    const size_t positiveCount = krivoshapov::countPositive(sequences, seqCount);
+    std::cout << positiveCount << std::endl;
+  }
+  else
+  {
+    std::cout << "NOT SUPPORT" << std::endl;
   }
 
   krivoshapov::freeSequences(sequences, seqCount);
