@@ -175,6 +175,8 @@ int main(int argc, char** argv)
     lens = petrov::extendLen(lens, scount);
     if (!lens)
     {
+      delete[] lens;
+      delete[] seqs;
       std::cerr << "memory failed\n";
       return 1;
     }
@@ -182,6 +184,8 @@ int main(int argc, char** argv)
     seqs = petrov::extendSeq(seqs, scount);
     if (!seqs)
     {
+      delete[] lens;
+      delete[] seqs;
       std::cerr << "memory failed\n";
       return 1;
     }
@@ -197,6 +201,8 @@ int main(int argc, char** argv)
       }
       catch(...)
       {
+        delete[] lens;
+        delete[] seqs;
         std::cerr << "bad memory\n";
         return 1;
       }
@@ -205,6 +211,9 @@ int main(int argc, char** argv)
       {
         if (!(std::cin >> arr[i]))
         {
+          delete[] lens;
+          delete[] seqs;
+          delete[] arr;
           std::cerr << "not enough elements\n";
           return 7;
         }
@@ -216,12 +225,16 @@ int main(int argc, char** argv)
 
   if (!flag)
   {
+    delete[] lens;
+    delete[] seqs;
     std::cerr << "Input is empty\n";
     return 6;
   }
 
   if (!petrov::checkElements(lens, scount))
   {
+    delete[] lens;
+    delete[] seqs;
     std::cerr << "No elements in input\n";
     return 3;
   }
@@ -243,6 +256,13 @@ int main(int argc, char** argv)
   {
     std::cerr << "<NOT SUPPORT>\n";
   }
+
+  for (size_t i = 0; i < scount; ++i)
+  {
+    delete[] seqs[i];
+  }
+  delete[] seqs;
+  delete[] lens;
 
   return 0;
 }
