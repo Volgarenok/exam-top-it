@@ -5,9 +5,9 @@ namespace donkeev
 {
   bool isCorrectTrait(const char*);
   std::istream& reading(std::istream& input, int& target);
-  int* readingSinglSeq();
+  int* readingSinglSeq(size_t&);
   int** resize(int**, size_t&);
-  int** readingFullSeq(int**, size_t&);
+  void readingFullSeq(int**, size_t&, size_t&);
 }
 
 bool donkeev::isCorrectTrait(const char* trait)
@@ -37,11 +37,9 @@ std::istream& donkeev::reading(std::istream& input, int& target)
   return input >> target;
 }
 
-int* donkeev::readingSinglSeq()
+int* donkeev::readingSinglSeq(size_t& errorCode)
 {
   int size = 0;
-  size_t errorCode = 0;
-  std::cin >> size;
   if (!(std::cin >> size))
   {
     if (std::cin.eof()) 
@@ -54,7 +52,7 @@ int* donkeev::readingSinglSeq()
       return nullptr;
     }
   }
-  else if (size == 0)
+  if (size == 0)
   {
     errorCode = 3;
     return nullptr;
@@ -69,15 +67,23 @@ int* donkeev::readingSinglSeq()
     seq = new int[size];
   } 
   catch (const std::bad_alloc&) {
-    throw std::bad_alloc();
+    errorCode = 1;
+    return nullptr;
   }
-  for (size_t i = 0; i < size; ++i)
+  for (int i = 0; i < size; ++i)
   {
-    std::cin >> seq[i];
-    if (!std::cin)
+    if (!(std::cin >> seq[i]))
     {
-      delete [] seq;
-      errorCode = 2;
+      delete[] seq;      
+      if (std::cin.eof())
+      {
+        errorCode = 7;
+      }
+      else
+      {
+        errorCode = 2;
+      }     
+      return nullptr;
     }
   }
   return seq;
@@ -95,19 +101,16 @@ int** donkeev::resize(int** data, size_t& size)
   {
     temp[i] = data[i];
   }
-  for (size_t i = 0; i < size; ++i)
-  {
-    delete [] data[i];
-  }
   delete [] data;
   ++size;
   data = temp;
   return data;
 }
-int** donkeev::readingFullSeq(int** seq, size_t& size)
+void donkeev::readingFullSeq(int** seq, size_t& size, size_t& errorCode)
 {
   size_t i = 0;
-  seq[i] = readingSinglSeq();
+  size_t error = 0;
+  seq[i] = readingSinglSeq(error);
   while (seq[i] != nullptr)
   {
     try
@@ -116,10 +119,19 @@ int** donkeev::readingFullSeq(int** seq, size_t& size)
     }
     catch(...)
     {
+      errorCode = 1;
       throw;
     }
     ++i;
-    seq[i] = readingSinglSeq();
+    seq[i] = readingSinglSeq(error);
+  }
+  if (errorCode != 0)
+  {
+    for (size_t i = 0; i < size; ++i)
+    {
+      delete [] seq[i];
+    }
+    delete [] seq;
   }
   delete [] seq[i];
 }
@@ -143,6 +155,7 @@ int main(int argc, char** argv)
   }
   int** data = nullptr;
   size_t size = 0;
+  size_t errorCode = 0;
   try {
     data = new int*[1];
   } 
@@ -151,5 +164,28 @@ int main(int argc, char** argv)
     return 1;
   }
   ++size;
-  donkeev::readingFullSeq(data, size);
+  try
+  {
+    donkeev::readingFullSeq(data, size, errorCode);
+  }
+  catch (...)
+  {
+    std::cerr << "Memory error\n";
+    return 1;
+  }
+  if (errorCode)
+  {
+    switch (errorCode)
+    {
+    case 1:
+      std::cerr << "Memory fail\n";
+      return 1;
+    case 2:
+      std::cerr << "Input fail\n";
+      return 2;
+    case 7:
+      std::cerr << "Not enough elements\n";
+      return 7;
+    }
+  }
 }
