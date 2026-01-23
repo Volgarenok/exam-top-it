@@ -155,5 +155,30 @@ int main(int argc, char *argv[])
     return 0;
   }
 
+  size_t seqCount = 0;
+  bool hasEmpty = false;
+  bool hasError = false;
+
+  krivoshapov::Sequence *sequences = krivoshapov::readSequences(&seqCount, &hasEmpty, &hasError);
+
+  if (hasError)
+  {
+    krivoshapov::freeSequences(sequences, seqCount);
+    krivoshapov::printError("Error reading input", 2);
+  }
+
+  if (seqCount == 0 && !hasEmpty)
+  {
+    krivoshapov::freeSequences(sequences, seqCount);
+    krivoshapov::printError("No input data", 6);
+  }
+
+  if (seqCount == 0 && hasEmpty)
+  {
+    krivoshapov::freeSequences(sequences, seqCount);
+    krivoshapov::printError("No elements in sequences", 3);
+  }
+
+  krivoshapov::freeSequences(sequences, seqCount);
   return 0;
 }
