@@ -9,6 +9,7 @@ namespace bukreev
   int readAll(std::istream& in, int*** sequences, size_t** lenghts, size_t& count);
   void growAll(int*** seqs, size_t** lens, size_t& capacity);
   int readSequence(std::istream& in, int** seq, size_t& len);
+  size_t size(size_t* lens, size_t count);
 }
 
 int main(int argc, char* argv[])
@@ -39,6 +40,28 @@ int main(int argc, char* argv[])
   {
     return 6;
   }
+
+  switch(trait)
+  {
+  case 1:
+    std::cout << bukreev::size(lens, count) << '\n';
+    break;
+    
+  default:
+    std::cout << "<NOT SUPPORT>\n";
+    break;
+  }
+}
+
+size_t bukreev::size(size_t* lens, size_t count)
+{
+  size_t res = 0;
+  for (size_t i = 0; i < count; i++)
+  {
+    res += lens[i];
+  }
+
+  return res;
 }
 
 int bukreev::getTrait(std::string traitName)
