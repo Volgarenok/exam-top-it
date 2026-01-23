@@ -1,11 +1,15 @@
 #include <iostream>
 
 namespace losev {
-
+  bool readSequence(int**& seqData, size_t*& seqSizes, size_t& seqCount, size_t& capacity);
+  size_t calculateSize(const size_t* seqSizes, size_t seqCount);
+  size_t calculateMaxLen(const size_t* seqSizes, size_t seqCount);
+  double calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount);
 }
 
 int main (int argc, char **argv)
 {
+
   if (argc != 2) {
     std::cerr << "Invalid command line arguments\n";
     return 4;
@@ -62,15 +66,12 @@ int main (int argc, char **argv)
   if (isSize) {
     supported = true;
     traitType = 1;
-    std::cout << "Characteristic: size\n";
   } else if (isMedian) {
     supported = true;
     traitType = 2;
-    std::cout << "Characteristic: median\n";
   } else if (isMaxlen) {
     supported = true;
     traitType = 3;
-    std::cout << "Characteristic: maxlen\n";
   }
   if (!supported) {
     std::cout << "<NOT SUPPORT>\n";
@@ -83,12 +84,72 @@ int main (int argc, char **argv)
   size_t capacity = initialCapacity;
   seqData = new int*[initialCapacity];
   seqSizes = new size_t[initialCapacity];
-  if (seqData == nullptr || seqSizes == nullptr) {
-    std::cerr << "Failed to allocate memory\n";
-    if (seqData != nullptr) delete[] seqData;
-    if (seqSizes != nullptr) delete[] seqSizes;
-    return 1;
+  std::cout << initialCapacity << " sequences\n";
+  bool readResult = losev::readSequence(seqData, seqSizes, seqCount, capacity);
+  if (!readResult && !std::cin.eof()) {
+    std::cerr << "Failed to read number\n";
+    delete[] seqData;
+    delete[] seqSizes;
+    return 2;
   }
-  std::cout << "Memory allocated for " << initialCapacity << " sequences\n";
+  std::cout << seqCount << " sequence(s)\n";
+  for (size_t i = 0; i < seqCount; ++i) {
+    delete[] seqData[i];
+  }
+  delete[] seqData;
+  delete[] seqSizes;
+  
   return 0;
+}
+
+bool losev::readSequence(int**& seqData, size_t*& seqSizes, size_t& seqCount, size_t& capacity) {
+  int length = 0;
+  if (!(std::cin >> length)) {
+    if (std::cin.eof()) {
+      return false;
+    }
+    return false;
+  }
+  if (length < 0) {
+    return false;
+  }
+  if (seqCount >= capacity) {
+    size_t newCapacity = capacity * 2;
+    int** newData = new int*[newCapacity];
+    size_t* newSizes = new size_t[newCapacity];
+    for (size_t i = 0; i < seqCount; ++i) {
+      newData[i] = seqData[i];
+      newSizes[i] = seqSizes[i];
+    }
+    delete[] seqData;
+    delete[] seqSizes;
+    seqData = newData;
+    seqSizes = newSizes;
+    capacity = newCapacity;
+  }
+  int* currentSeq = nullptr;
+  if (length > 0) {
+    currentSeq = new int[length];
+    for (int i = 0; i < length; ++i) {
+      if (!(std::cin >> currentSeq[i])) {
+        delete[] currentSeq;
+        return false;
+      }
+    }
+  } else {
+    currentSeq = new int[0];
+  }
+  seqData[seqCount] = currentSeq;
+  seqSizes[seqCount] = static_cast<size_t>(length);
+  seqCount++;
+  return true;
+}
+size_t losev::calculateSize(const size_t* seqSizes, size_t seqCount) {
+  return 0;
+}
+size_t losev::calculateMaxLen(const size_t* seqSizes, size_t seqCount) {
+  return 0;
+}
+double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) {
+  return 0.0;
 }
