@@ -134,6 +134,7 @@ stepanov::Line* stepanov::readInputs(std::istream& in, size_t& lines)
     throw stepanov::ExitCodeException("input empty", 6);
   }
 
+  delete[] line.data;
   return mem;
 }
 
