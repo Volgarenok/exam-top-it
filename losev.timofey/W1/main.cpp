@@ -5,6 +5,7 @@ namespace losev {
   size_t calculateSize(const size_t* seqSizes, size_t seqCount);
   size_t calculateMaxLen(const size_t* seqSizes, size_t seqCount);
   double calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount);
+  size_t calculateEmpty(const size_t* seqSizes, size_t seqCount);
 }
 
 int main (int argc, char **argv)
@@ -23,6 +24,7 @@ int main (int argc, char **argv)
   const char* sizeStr = "size";
   const char* medianStr = "median";
   const char* maxlenStr = "maxlen";
+  const char* emptyStr = "empty"; 
   int i = 0;
   while (true) {
     if (traitStr[i] == '\0' || sizeStr[i] == '\0') {
@@ -63,6 +65,19 @@ int main (int argc, char **argv)
     }
     i++;
   }
+  i = 0;
+  bool isEmpty = true;
+  while (true) {
+    if (traitStr[i] == '\0' || emptyStr[i] == '\0') {
+      if (traitStr[i] != emptyStr[i]) isEmpty = false;
+      break;
+    }
+    if (traitStr[i] != emptyStr[i]) {
+      isEmpty = false;
+      break;
+    }
+    i++;
+  }
   if (isSize) {
     supported = true;
     traitType = 1;
@@ -72,6 +87,9 @@ int main (int argc, char **argv)
   } else if (isMaxlen) {
     supported = true;
     traitType = 3;
+  } else if (isEmpty) {
+    supported = true;
+    traitType = 4;
   }
   if (!supported) {
     std::cerr << "<NOT SUPPORT>\n";
@@ -123,6 +141,8 @@ int main (int argc, char **argv)
     std::cout << losev::calculateMedian(seqData, seqSizes, seqCount) << "\n";
   } else if (traitType == 3) {
     std::cout << losev::calculateMaxLen(seqSizes, seqCount) << "\n";
+  } else if (traitType == 4) {  // ДОБАВИТЬ ЭТОТ БЛОК
+    std::cout << losev::calculateEmpty(seqSizes, seqCount) << "\n";
   }
   for (size_t i = 0; i < seqCount; ++i) {
     delete[] seqData[i];
@@ -224,4 +244,13 @@ double losev::calculateMedian(int** seqData, size_t* seqSizes, size_t seqCount) 
   }
   delete[] allElements;
   return median;
+}
+size_t losev::calculateEmpty(const size_t* seqSizes, size_t seqCount) {
+  size_t emptyCount = 0;
+  for (size_t i = 0; i < seqCount; ++i) {
+    if (seqSizes[i] == 0) {
+      emptyCount++;
+    }
+  }
+  return emptyCount;
 }
