@@ -505,9 +505,14 @@ int shaykhraziev::parse_input(
     for (size_t i = 0; i < n; ++i) {
       long long xll = 0;
       if (!(std::cin >> xll)) {
+        delete[] s.data;
+        if (std::cin.fail() && !std::cin.eof()) {
+          return 2;
+        }
         return 7;
       }
       if (xll < INT32_MIN || xll > INT32_MAX) {
+        delete[] s.data;
         return 2;
       }
 
@@ -569,6 +574,10 @@ int shaykhraziev::parse_input(
     if (s.len == st.min_len) {
       st.min_seq = &seqs.a[seqs.n - 1];
     }
+  }
+
+  if (std::cin.fail() && !std::cin.eof()) {
+    return 2;
   }
 
   if (first) {
