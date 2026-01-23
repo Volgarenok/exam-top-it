@@ -154,6 +154,40 @@ namespace krivoshapov
     delete[] all;
     return median;
   }
+
+  const Sequence *findMaxSequence(Node *head)
+  {
+    const Sequence *maxSeq = nullptr;
+    int maxSize = -1;
+    Node *cur = head;
+
+    while (cur != nullptr)
+    {
+      if (cur->seq.size > maxSize)
+      {
+        maxSize = cur->seq.size;
+        maxSeq = &cur->seq;
+      }
+      cur = cur->next;
+    }
+    return maxSeq;
+  }
+
+  void outputMaxSequence(std::ostream &out, const Sequence *seq)
+  {
+    if (seq == nullptr || seq->size <= 0)
+    {
+      out << 0 << std::endl;
+      return;
+    }
+
+    out << seq->size;
+    for (int i = 0; i < seq->size; ++i)
+    {
+      out << ' ' << seq->data[i];
+    }
+    out << std::endl;
+  }
 }
 
 int main(int argc, char *argv[])
@@ -202,6 +236,10 @@ int main(int argc, char *argv[])
   else if (std::strcmp(trait, "median") == 0)
   {
     std::cout << krivoshapov::calculateMedian(sequences) << std::endl;
+  }
+  else if (std::strcmp(trait, "maxseq") == 0)
+  {
+    krivoshapov::outputMaxSequence(std::cout, krivoshapov::findMaxSequence(sequences));
   }
   else
   {
