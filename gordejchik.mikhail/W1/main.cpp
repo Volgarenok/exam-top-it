@@ -1,5 +1,5 @@
 #include <iostream>
-
+#include <cstring>
 namespace gordejchik
 {
   struct Sequence
@@ -74,7 +74,41 @@ namespace gordejchik
     }
     return minLen;
   }
-    
+   
+  void printMaxSequence(const SequenceList &list)
+  {
+    int maxLen = 0;
+    int maxIdx = 0;
+    for (int i = 0; i < list.count; ++i) {
+      if (list.sequences[i].size > maxLen) {
+        maxLen = list.sequences[i].size;
+        maxIdx = i;
+      }
+    }
+    std::cout << maxLen;
+    for (int i = 0; i < maxLen; ++i) {
+      std::cout << " " << list.sequences[maxIdx].data[i];
+    }
+    std::cout << "\n";
+  }
+  
+  void printMinSequence(const SequenceList &list)
+  {
+    int minLen = list.sequences[0].size;
+    int minIdx = 0;
+    for (int i = 1; i < list.count; ++i) {
+      if (list.sequences[i].size < minLen) {
+        minLen = list.sequences[i].size;
+        minIdx = i;
+      }
+    }
+    std::cout << minLen;
+    for (int i = 0; i < minLen; ++i) {
+      std::cout << " " << list.sequences[minIdx].data[i];
+    }
+    std::cout << "\n";
+  }
+  
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
   if (std::strcmp(trait, "size") == 0) {
@@ -83,6 +117,10 @@ namespace gordejchik
       std::cout << getMaxLength(list) << "\n";
     }  else if (std::strcmp(trait, "minln") == 0) {
        std::cout << getMinLength(list) << "\n";
+    } else if (std::strcmp(trait, "maxseq") == 0) {
+          printMaxSequence(list);
+    } else if (std::strcmp(trait, "minseq") == 0) {
+          printMinSequence(list);
     } else {
         std::cout << "<NOT SUPPORT>\n";
     }
