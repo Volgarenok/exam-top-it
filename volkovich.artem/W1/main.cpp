@@ -2,6 +2,7 @@
 #include <cstring>
 #include <limits>
 #include <algorithm>
+#include <fstream>
 
 
 namespace volkovich {
@@ -19,11 +20,12 @@ double volkovich::median(int* seq, size_t seq_size) {
 }
 
 int main(int argc, char* argv[]) {
-  if (argc != 2) {
+  if (argc < 4) {
     std::cerr<<"Should be 1 arg";
     return 4;
   }
   char* par_type = argv[1];
+  char* output_file = argv[2];
 
   int** sequences = nullptr;
   size_t* lengths = nullptr;
@@ -50,8 +52,6 @@ int main(int argc, char* argv[]) {
       if (!(std::cin>>seq[i])) {
         std::cerr<<"Bad file";
         delete[] seq;
-        delete[] tmp;
-        delete[] tmp_lengths;
         for (size_t i =0;i<seq_count;i++) {
           delete[] sequences[i];
         }
@@ -91,7 +91,7 @@ int main(int argc, char* argv[]) {
     seq_count++;
   }
   if(seq_count == 0) {
-    std::cout<<"Null sequence";
+    std::cerr<<"Null sequence";
     for (size_t i =0;i<seq_count;i++) {
       delete[] sequences[i];
     }
@@ -211,6 +211,8 @@ int main(int argc, char* argv[]) {
     std::cout<<"<NOT SUPPORT>";
     return 5;
   }
+
+
   for (size_t i =0;i<seq_count;i++) {
     delete[] sequences[i];
   }
