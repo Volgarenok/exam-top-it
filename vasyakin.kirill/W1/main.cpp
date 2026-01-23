@@ -20,7 +20,7 @@ namespace vasyakin
     }
     return (str1[i] == '\0' && str2[i] == '\0');
   }
-  
+
   int calcSize(int ** a, int * b, int c)
   {
     int size = 0;
@@ -65,6 +65,10 @@ namespace vasyakin
 
 int main(int argc, char ** argv)
 {
-
+  if (argc != 2)
+  {
+    std::cerr << "Invalid arguments\n";
+    return 4;
+  }
 }
 
