@@ -18,4 +18,8 @@ int main(int argc, char **argv)
       break;
     }
   }
+  if (!valid) {
+    std::cerr << "Invalid trait" << std::endl;
+    return 5;
+  }
 }
