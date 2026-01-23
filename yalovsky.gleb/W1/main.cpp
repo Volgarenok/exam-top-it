@@ -119,7 +119,7 @@ namespace yalovsky
     }
   }
 
-	void FreeSequences(Sequence** sequences, int total_sequences)
+  void FreeSequences(Sequence** sequences, int total_sequences)
 	{
 		if (sequences != nullptr)
 		{
@@ -203,7 +203,6 @@ namespace yalovsky
   {
     std::cout << "<NOT SUPPORT>" << std::endl;
   }
-
 }
 
 int main(int argc, char* argv[])
