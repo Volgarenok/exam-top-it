@@ -103,8 +103,8 @@ namespace malashenklo {
   {
   for (size_t i = 0; i < len; ++i)
   {
-    bool matching = std::strlen(trait) == std::strlen(allTraits[i]);
-    matching = matching && !std::strcmp(trait, allTraits[i]);
+    bool matching = strlen(trait) == strlen(allTraits[i]);
+    matching = matching && !strcmp(trait, allTraits[i]);
     if (matching)
     {
       return i;
