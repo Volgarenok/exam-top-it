@@ -100,12 +100,12 @@ int main(int argc, char* argv[])
         saw_any_element = true;
       }
 
-      switch (trait)
+      if (trait == Trait::kSize)
       {
-      case Trait::kSize:
         total += sequence.items.size();
-        break;
-      case Trait::kPositive:
+      }
+      else if (trait == Trait::kPositive)
+      {
         for (const int value : sequence.items)
         {
           if (value > 0)
@@ -113,8 +113,9 @@ int main(int argc, char* argv[])
             ++total;
           }
         }
-        break;
-      case Trait::kNegative:
+      }
+      else if (trait == Trait::kNegative)
+      {
         for (const int value : sequence.items)
         {
           if (value < 0)
@@ -122,8 +123,8 @@ int main(int argc, char* argv[])
             ++total;
           }
         }
-        break;
-      case Trait::kDobsov:
+      }
+      else
       {
         long long sum = 0;
         for (const int value : sequence.items)
@@ -134,8 +135,6 @@ int main(int argc, char* argv[])
         {
           ++total;
         }
-        break;
-      }
       }
 
     }
