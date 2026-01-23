@@ -95,7 +95,7 @@ int parsov::run(int argc, char* argv[])
     has_any_input = true;
     if (n < 0)
     {
-      return 2; 
+      return 2;
     }
 
     for (int i = 0; i < n; ++i)
@@ -114,16 +114,21 @@ int parsov::run(int argc, char* argv[])
 
   if (!has_any_input)
   {
-    if (!std::cin.eof())
-    {
-      return 2;
-    }
-    return 6;
+    return std::cin.eof() ? 6 : 2;
   }
 
-  if (trait != "size")
+  if (storage.getCount() == 0)
   {
-    std::cout << "<NOT SUPPORT>\n";
+    return 3;
+  }
+
+  if (trait == "size")
+  {
+    std::cout << storage.getCount() << std::endl;
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
     return 5;
   }
 
