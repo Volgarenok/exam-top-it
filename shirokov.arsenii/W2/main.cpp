@@ -1,6 +1,7 @@
 #include <iostream>
 #include <new>
 #include <cstring>
+#include <fstream>
 
 void expand_lengths(size_t **lengths, size_t s, size_t &cap)
 {
@@ -36,7 +37,7 @@ void expand(int ***massive, size_t s, size_t &cap)
 
 int main(int argc, char **argv)
 {
-  if (argc != 2)
+  if (argc < 4)
   {
     std::cerr << "Invalid number of arguments\n";
     return 4;
@@ -48,12 +49,25 @@ int main(int argc, char **argv)
   size_t capacity = 0;
   bool hasInput = false;
 
-  while (std::cin >> n)
+  for (size_t k = 3; k < static_cast< size_t >(argc); ++k)
   {
     hasInput = true;
-    if (std::cin.fail())
+    std::ifstream in(argv[k]);
+    if (!in.is_open())
     {
-      std::cerr << "Failed to read sequence size\n";
+      std::cerr << "Failed to open file\n";
+      for (size_t i = 0; i < size; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 11;
+    }
+    in >> n;
+    if (in.fail())
+    {
+      std::cerr << "Failed to read file\n";
       for (size_t i = 0; i < size; ++i)
       {
         delete[] sequences[i];
@@ -78,10 +92,9 @@ int main(int argc, char **argv)
       delete[] lengths;
       return 1;
     }
-    size_t i = 0;
-    for (; i < n; ++i)
+    for (size_t i = 0; i < n; ++i)
     {
-      if (!(std::cin >> sqn[i]))
+      if (!(in >> sqn[i]))
       {
         delete[] sqn;
         for (size_t j = 0; j < size; ++j)
@@ -90,7 +103,7 @@ int main(int argc, char **argv)
         }
         delete[] sequences;
         delete[] lengths;
-        if (std::cin.eof())
+        if (in.eof())
         {
           std::cerr << "Insufficient elements in sequence\n";
           return 7;
