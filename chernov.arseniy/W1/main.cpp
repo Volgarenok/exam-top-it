@@ -13,18 +13,30 @@ int main()
   size_t count = 0;
   size_t * counts = nullptr;
   int result = 0;
-  char * error = nullptr;
+  const char * error = nullptr;
   try {
     while (std::cin) {
       size_t line_count = 0;
       std::cin >> line_count;
+      if (!std::cin) {
+        if (std::cin.eof()) {
+          if (count == 0) {
+            result = 6;
+            error = "empty enter";
+          }
+        } else {
+          result = 2;
+          error = "couldn't find the number";
+        }
+        break;
+      }
       int * line_numbers = new int[line_count];
       for (size_t i = 0; std::cin && (i < line_count); ++i) {
         int n = 0;
         std::cin >> n;
         line_numbers[i] = n;
       }
-      if (!std::cin) {
+      if (!std::cin && line_count != 0) {
         if (std::cin.eof()) {
           result = 7;
           error = "missing elements";
@@ -39,10 +51,7 @@ int main()
       extend(&counts, count, line_count);
       ++count;
     }
-    if (count == 0) {
-      result = 6;
-      error = "empty enter";
-    } else {
+    if (!result) {
       bool is_empty = true;
       for (size_t i = 0; i < count; ++i) {
         if (counts[i] != 0) {
