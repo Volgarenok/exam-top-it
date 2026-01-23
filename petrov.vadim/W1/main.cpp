@@ -1,26 +1,23 @@
 #include <iostream>
 #include <cstddef>
 
+namespace petrov
+{
+  size_t size();
+
+}
+
+
 int main(int argc, char** argv)
 {
-  if(argc != 1)
+  if(argc != 2)
   {
     std::cerr << "Only one argument\n";
     return 4;
   }
-
-  char** trait = nullptr;
-  try
-  {
-    trait = argv;
-  }
-  catch(const std::exception& e)
-  {
-    std::cerr << e.what() << '\n';
-  }
+  char* trait = argv[1];
 
   const char* h[16];
-
   h[0]="size";
   h[1]="median";
   h[2]="maxln";
@@ -40,13 +37,15 @@ int main(int argc, char** argv)
 
   for(size_t i = 0; i < 12; ++i)
   {
-    if(*trait == h[i])
+    if(trait == h[i])
     {
       break;
     }
     std::cerr << "bad haracteristic\n";
     return 5;
   }
+
+
 
   return 0;
 }
