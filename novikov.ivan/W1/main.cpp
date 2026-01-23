@@ -96,8 +96,15 @@ int main(int argc, char ** argv)
     rm(sequences, size);
     return 3;
   }
-  if (std::strcmp(argv[1], "size") == 0)
-  {
+  if (std::strcmp(argv[1], "size") == 0) {
     std::cout << total << "\n";
+  } else if (std::strcmp(argv[1], "maxln") == 0) {
+    size_t maxln = 0;
+    for (size_t i = 0; i < size; ++i) {
+      if (sequences[i][0] > maxln) {
+        maxln = sequences[i][0];
+      }
+    }
+    std::cout << maxln << "\n";
   }
 }
