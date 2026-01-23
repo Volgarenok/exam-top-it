@@ -43,24 +43,20 @@ int main(int argc, char *argv[])
       ++emptySeq;
       continue;
     }
+    int **tmp_vec = nullptr;
     try {
-      int **tmp = new int *[size + 1]();
+      tmp_vec = new int *[size + 1]();
       for (size_t i = 0; i < size; ++i) {
-        tmp[i] = sequense_vec[i];
+        tmp_vec[i] = sequense_vec[i];
       }
+      int *tmp = new int[len]();
+      tmp_vec[size - 1] = tmp;
       ++size;
       delete[] sequense_vec;
-      sequense_vec = tmp;
+      sequense_vec = tmp_vec;
     } catch (...) {
       std::cerr << "bad alloc\n";
-      clear(sequense_vec, size);
-      return 1;
-    }
-    try {
-      int *tmp = new int[len]();
-      sequense_vec[size - 1] = tmp;
-    } catch (...) {
-      std::cerr << "bad alloc\n";
+      clear(tmp_vec, size + 1);
       clear(sequense_vec, size);
       return 1;
     }
