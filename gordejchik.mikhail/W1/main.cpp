@@ -52,6 +52,7 @@ namespace gordejchik
     }
     return total;
   }
+  
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
     if (std::strcmp(trait, "size") == 0) {
@@ -149,6 +150,10 @@ int main(int argc, char *argv[]) {
     std::cerr << "Error: no elements\n";
     gordejchik::freeSequenceList(list);
     return 3;
-  }  
+  }
+  
+  gordejchik::processCharacteristic(argv[1], list);
+
+  gordejchik::freeSequenceList(list);
   return 0;
 }
