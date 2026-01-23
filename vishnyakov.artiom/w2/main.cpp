@@ -229,6 +229,18 @@ public:
       std::cout << allElements[n / 2] << std::endl;
     }
   }
+  void printMaxLength() const
+  {
+    size_t maxLen = 0;
+    for (const auto& seq : sequences)
+    {
+      if (seq.size() > maxLen)
+      {
+        maxLen = seq.size();
+      }
+    }
+    std::cout << maxLen << std::endl;
+  }
 };
 int main(int argc, char* argv[])
 {
@@ -296,7 +308,10 @@ int main(int argc, char* argv[])
     {
       processor.printMedian();
     }
-
+    else if (trait == "maxln")
+    {
+      processor.printMaxLength();
+    }
     else
     {
       std::cout << "<NOT SUPPORT>" << std::endl;
