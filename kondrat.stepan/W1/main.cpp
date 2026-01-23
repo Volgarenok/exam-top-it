@@ -187,8 +187,7 @@ int main(int argc, char ** argv)
     return 4;
   }
 
-    const char * trait = argv[1];
-
+  const char * trait = argv[1];
 
   if (!kondrat::is_trait_in_list(trait))
   {
@@ -205,8 +204,44 @@ int main(int argc, char ** argv)
   int * data = nullptr;
   size_t size = 0;
   size_t cap = 0;
+
   size_t total = 0;
   size_t negative = 0;
   size_t positive = 0;
+
   int code = 0;
+
+  try
+  {
+    code = kondrat::read_all(std::cin, &data, size, cap, total, negative, positive);
+  }
+  catch (const std::bad_alloc &)
+  {
+    delete[] data;
+    std::cerr << "Cannot allocate memory\n";
+    return 1;
+  }
+
+  if (code != 0)
+  {
+    std::cerr << "Input error\n";
+    delete[] data;
+    return code;
+  }
+
+  if (kondrat::streq(trait, "size"))
+  {
+    std::cout << total << "\n";
+  }
+  else if (kondrat::streq(trait, "negative"))
+  {
+    std::cout << negative << "\n";
+  }
+  else if (kondrat::streq(trait, "positive"))
+  {
+    std::cout << positive << "\n";
+  }
+
+  delete[] data;
+  return 0;
 }
