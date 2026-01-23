@@ -74,7 +74,7 @@ int main (int argc, char **argv)
     traitType = 3;
   }
   if (!supported) {
-    std::cout << "<NOT SUPPORT>\n";
+    std::cerr << "<NOT SUPPORT>\n";
     return 5;
   }
   const size_t initialCapacity = 10;
