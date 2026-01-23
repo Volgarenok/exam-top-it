@@ -1,5 +1,5 @@
 #include "sequence.hpp"
-#include <algorithm> 
+#include <algorithm>
 
 namespace zubarev {
   void freeSequences(Sequence* seqs, size_t count)
@@ -53,5 +53,4 @@ namespace zubarev {
     }
     return countOfEm;
   }
-
 }
