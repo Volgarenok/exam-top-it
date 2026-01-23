@@ -98,7 +98,7 @@ int main(int argc, char **argv)
         if (sequences[i][j] < 0) count_neg++;
       }
     }
-    std::cout << count << std::endl;
+    std::cout << count_neg << std::endl;
   } else if (trait == "average") {
     double sum = 0;
     for (int i = 0; i < seq_count; i++) {
