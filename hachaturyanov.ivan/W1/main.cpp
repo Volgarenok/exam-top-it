@@ -5,10 +5,18 @@ namespace hachaturyanov {
   int get_sequences(int** ses, size_t* ls);
   void extendInt(int** a);
   void extendSizeT(size_t* a);
-  void deleteSeqs(int**a);
+  void deleteSeqs(int** a, size_t l);
   void cutInt(int** ses, size_t before, size_t after);
   void cutSizeT(size_t* a, size_t before, size_t after);
   size_t MAX_BUFFER_SIZE = 10000;
+}
+
+void hachaturyanov::deleteSeqs(int** a, size_t l)
+{
+  for (size_t i = 0; i < l; i++) {
+    delete[] a[i];
+  }
+  delete[] a;
 }
 
 int hachaturyanov::get_sequences(int** ses, size_t* ls)
@@ -95,17 +103,17 @@ int main(int argc, char** argv)
     len = hachaturyanov::get_sequences(seqs, lens);
   } catch (std::length_error &e) {
     std::cerr << e.what();
-    hachaturyanov::deleteSeqs(seqs);
+    hachaturyanov::deleteSeqs(seqs, MAX_BUFFER_SIZE);
     delete[] lens;
     return 7;
   } catch (std::logic_error &e) {
     std::cerr << e.what();
-    hachaturyanov::deleteSeqs(seqs);
+    hachaturyanov::deleteSeqs(seqs, MAX_BUFFER_SIZE);
     delete[] lens;
     return 2;
   } catch (std::out_of_range &e) {
     std::cerr << e.what();
-    hachaturyanov::deleteSeqs(seqs);
+    hachaturyanov::deleteSeqs(seqs, MAX_BUFFER_SIZE);
     delete[] lens;
     return 6;
   }
