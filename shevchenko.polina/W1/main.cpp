@@ -8,6 +8,7 @@ void size();
 void negative();
 void positive();
 void average();
+void sum_negative();
 int process_trait();
 }
 
@@ -130,6 +131,22 @@ void average()
     }
   }
   std::cout << sum / total << "\n";
+}
+
+void sum_negative()
+{
+  int sum = 0;
+  for (int i = 0; i < count; i++)
+  {
+    for (int j = 0; j < sizes[i]; j++)
+    {
+      if (seq[i][j] < 0)
+      {
+        sum += seq[i][j];
+      }
+    }
+  }
+  std::cout << sum << "\n";
 }
 
 int process_trait(const char* trait)
