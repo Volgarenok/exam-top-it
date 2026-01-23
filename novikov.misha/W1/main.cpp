@@ -1,13 +1,8 @@
 #include <iostream>
-#include <cstdlib>
-#include <algorithm>
+#include <string>
 #include <vector>
-#include <climits>
-
-struct Sequence {
-    int size;
-    int* data;
-};
+#include <algorithm>
+#include <cmath>
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
@@ -16,11 +11,13 @@ int main(int argc, char* argv[]) {
     }
 
     std::string trait = argv[1];
-    std::vector<Sequence> sequences;
+    std::vector<std::vector<int>> sequences;
     std::vector<int> all_elements;
-    int max_len = 0;
-    int min_len = INT_MAX;
+    int total_elements = 0;
     int empty_count = 0;
+    int max_len = 0;
+    int min_len = 0;
+    bool first_seq = true;
 
     while (std::cin) {
         int size = 0;
@@ -29,41 +26,45 @@ int main(int argc, char* argv[]) {
         }
 
         if (size == 0) {
-            sequences.push_back({0, nullptr});
             empty_count++;
+            sequences.push_back({});
             continue;
         }
 
-        int* arr = new int[size];
+        std::vector<int> seq;
         for (int i = 0; i < size; ++i) {
-            if (!(std::cin >> arr[i])) {
+            int value = 0;
+            if (!(std::cin >> value)) {
                 std::cerr << "Error reading element" << std::endl;
-                delete[] arr;
-                for (auto& seq : sequences) delete[] seq.data;
                 return 2;
             }
-            all_elements.push_back(arr[i]);
+            seq.push_back(value);
+            all_elements.push_back(value);
+            total_elements++;
         }
 
-        sequences.push_back({size, arr});
-        if (size > max_len) max_len = size;
-        if (size < min_len) min_len = size;
+        sequences.push_back(seq);
+        if (first_seq || size > max_len) {
+            max_len = size;
+        }
+        if (first_seq || size < min_len) {
+            min_len = size;
+        }
+        first_seq = false;
     }
 
-    if (all_elements.empty() && empty_count == 0) {
+    if (total_elements == 0 && empty_count == 0) {
         std::cerr << "Empty input" << std::endl;
-        for (auto& seq : sequences) delete[] seq.data;
         return 6;
     }
 
-    if (all_elements.empty()) {
+    if (total_elements == 0) {
         std::cerr << "No elements" << std::endl;
-        for (auto& seq : sequences) delete[] seq.data;
         return 3;
     }
 
     if (trait == "size") {
-        std::cout << all_elements.size() << std::endl;
+        std::cout << total_elements << std::endl;
     } else if (trait == "median") {
         std::sort(all_elements.begin(), all_elements.end());
         size_t n = all_elements.size();
@@ -75,31 +76,53 @@ int main(int argc, char* argv[]) {
     } else if (trait == "maxln") {
         std::cout << max_len << std::endl;
     } else if (trait == "minln") {
-        std::cout << (min_len == INT_MAX ? 0 : min_len) << std::endl;
+        std::cout << min_len << std::endl;
     } else if (trait == "empty") {
         std::cout << empty_count << std::endl;
     } else if (trait == "negative") {
         int count = 0;
-        for (int val : all_elements) if (val < 0) count++;
+        for (int val : all_elements) {
+            if (val < 0) {
+                count++;
+            }
+        }
         std::cout << count << std::endl;
     } else if (trait == "positive") {
         int count = 0;
-        for (int val : all_elements) if (val > 0) count++;
+        for (int val : all_elements) {
+            if (val > 0) {
+                count++;
+            }
+        }
         std::cout << count << std::endl;
     } else if (trait == "sum-negative") {
         int sum = 0;
-        for (int val : all_elements) if (val < 0) sum += val;
+        for (int val : all_elements) {
+            if (val < 0) {
+                sum += val;
+            }
+        }
         std::cout << sum << std::endl;
     } else if (trait == "sum-positive") {
         int sum = 0;
-        for (int val : all_elements) if (val > 0) sum += val;
+        for (int val : all_elements) {
+            if (val > 0) {
+                sum += val;
+            }
+        }
         std::cout << sum << std::endl;
+    } else if (trait == "average") {
+        double sum = 0;
+        for (int val : all_elements) {
+            sum += val;
+        }
+        std::cout << sum / all_elements.size() << std::endl;
+    } else if (trait == "dobsov") {
+        std::cout << sequences.size() << std::endl;
     } else {
         std::cout << "NOT SUPPORTED" << std::endl;
-        for (auto& seq : sequences) delete[] seq.data;
         return 5;
     }
 
-    for (auto& seq : sequences) delete[] seq.data;
     return 0;
 }
