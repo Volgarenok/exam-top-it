@@ -59,6 +59,9 @@ int main(int argc, char* args[])
     do {
       size_t len = 0;
       std::cin >> len;
+      if (std::cin.eof() && count) {
+        break;
+      }
       if (std::cin.eof()) {
         kuznetsov::deleting(sequences, count);
         delete[] lensOfSeq;
@@ -203,7 +206,7 @@ namespace kuznetsov {
       total += lens[i];
     }
     if (total == 0) {
-      std::cout << "undefined\n";
+      std::cout << "0\n";
       return;
     }
 
@@ -384,7 +387,7 @@ namespace kuznetsov {
       }
     }
     if (total_count == 0) {
-      std::cout << "undefined\n";
+      std::cout << "0\n";
       return;
     }
     std::cout << total / static_cast<long long>(total_count) << '\n';
