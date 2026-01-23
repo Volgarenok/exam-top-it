@@ -70,6 +70,17 @@ namespace krivoshapov
         *hasError = true;
         return sequences;
       }
+
+      int *data = static_cast<int *>(std::malloc(currentSize * sizeof(int)));
+      if (data == nullptr)
+      {
+        for (size_t i = 0; i < *count; ++i)
+        {
+          std::free(sequences[i].data);
+        }
+        std::free(sequences);
+        printError("Memory allocation failed", 1);
+      }
     }
 
     return sequences;
