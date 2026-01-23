@@ -1,5 +1,42 @@
 #include <iostream>
 #include <cstring>
+#include <new>
+#include <cstddef>
+
+struct Sequence
+{
+  long long *data = nullptr;
+  std::size_t size = 0;
+};
+
+struct Store
+{
+  Sequence *seqs = nullptr;
+  std::size_t count = 0;
+  std::size_t capacity = 0;
+  std::size_t totalElements = 0;
+};
+
+static void initStore(Store &st)
+{
+  st.seqs = nullptr;
+  st.count = 0;
+  st.capacity = 0;
+  st.totalElements = 0;
+}
+
+static void freeStore(Store &st)
+{
+  if (st.seqs)
+  {
+    for (std::size_t i = 0; i < st.count; ++i)
+    {
+      delete[] st.seqs[i].data;
+    }
+    delete[] st.seqs;
+  }
+  initStore(st);
+}
 
 static bool isTraitInAllowedList(const std::string &t)
 {
@@ -22,6 +59,10 @@ int main(int argc, char **argv)
     return 5;
   }
 
+  Store st;
+  initStore(st);
+
   std::cout << "<NOT SUPPORT>\n";
+  initStore(st);
   return 0;
 }
