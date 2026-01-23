@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 
 bool is_supported(const char * trait)
 {
