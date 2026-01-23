@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
         tmp_vec[i] = sequense_vec[i];
       }
       int *tmp = new int[len]();
-      tmp_vec[size - 1] = tmp;
+      tmp_vec[size] = tmp;
       ++size;
       delete[] sequense_vec;
       sequense_vec = tmp_vec;
