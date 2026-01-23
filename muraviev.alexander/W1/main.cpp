@@ -20,21 +20,27 @@ int main(int argc, char* argv[]) {
     return 5;
   }
 
+  long long totalSize = 0;
+  long long negativeCount = 0;
+  long long positiveCount = 0;
+
   bool anyInput = false;
 
   while (true) {
     int n;
+    bool is_first = true;
 
-    if (!(std::cin >> n)) {
+    if (!(std::cin >> n) && is_first) {
       if (!anyInput) {
         std::cerr << "Empty input\n";
         return 6;
       }
+      is_first = false;
       break;
     }
 
     anyInput = true;
-  
+
     if (n < 0) {
       std::cerr << "Invalid size";
       return 2;
@@ -53,6 +59,27 @@ int main(int argc, char* argv[]) {
     if (!stack) {
       return 1;
     }
+
+    for (size_t i = 0; i < n; ++i) {
+      if (!(std::cin >> stack[i])) {
+        delete[] stack;
+        return 7;
+      }
+      ++totalSize;
+
+      if (stack[i] < 0) {
+        ++negativeCount;
+      }
+      if (stack[i] > 0) {
+        ++positiveCount;
+      }
+    }
+    delete[] stack;
   }
+
+  std::cout << totalSize << std::endl;
+  std::cout << negativeCount << std::endl;
+  std::cout << positiveCount << std::endl;
+
   return 0;
 }
