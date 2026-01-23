@@ -1,8 +1,8 @@
 #include <iostream>
 #include <cstring>
-#include <fstream>
 #include <cctype>
 #include <cstdlib>
+
 namespace karpovich
 {
   int readInt(std::istream &input, int &value);
@@ -15,14 +15,15 @@ namespace karpovich
 int main(int argc, char **argv)
 {
   if (argc != 2) {
+    std::cerr << "Invalid number of arguments\n";
     return 4;
   }
   const char *trait = argv[1];
   int capS = 16;
   int capD = 64;
-  int *sizes = new int[capS];
-  int *starts = new int[capS];
-  int *data = new int[capD];
+  int *sizes = new int[capS]();
+  int *starts = new int[capS]();
+  int *data = new int[capD]();
   int total = 0;
   int seqs = 0;
   bool error = false;
@@ -37,8 +38,8 @@ int main(int argc, char **argv)
     }
     if (seqs >= capS) {
       int newCap = capS * 2;
-      int *ns = new int[newCap];
-      int *nt = new int[newCap];
+      int *ns = new int[newCap]();
+      int *nt = new int[newCap]();
       if (!ns || !nt) {
         delete[] ns;
         delete[] nt;
@@ -61,7 +62,7 @@ int main(int argc, char **argv)
       if (total + n > capD) {
         while (capD < total + n)
           capD *= 2;
-        int *nd = new int[capD];
+        int *nd = new int[capD]();
         if (!nd) {
           error = true;
           break;
@@ -84,7 +85,9 @@ int main(int argc, char **argv)
     total += n;
     ++seqs;
   }
+
   if (error) {
+    std::cerr << "Input format error\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -92,6 +95,7 @@ int main(int argc, char **argv)
   }
 
   if (seqs == 0) {
+    std::cerr << "No input sequences\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -99,6 +103,7 @@ int main(int argc, char **argv)
   }
 
   if (total == 0) {
+    std::cerr << "Total data size is zero\n";
     delete[] sizes;
     delete[] starts;
     delete[] data;
@@ -109,7 +114,9 @@ int main(int argc, char **argv)
   delete[] sizes;
   delete[] starts;
   delete[] data;
+
   if (!ok) {
+    std::cerr << "Unsupported trait\n";
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
@@ -118,11 +125,12 @@ int main(int argc, char **argv)
 
 int karpovich::readInt(std::istream &input, int &value)
 {
-    if (!(input >> value)) {
-        return 0;
-    }
-    return 1;
+  if (!(input >> value)) {
+    return 0;
+  }
+  return 1;
 }
+
 void karpovich::printSize(int total)
 {
   std::cout << total << '\n';
@@ -152,22 +160,22 @@ void karpovich::printPositive(int *data, int n)
 
 int karpovich::process(const char *trait, int *data, int total)
 {
-  if (!total) {
+  if (total == 0) {
     return 0;
   }
-  if (std::strcmp(trait, "size")) {
+  if (std::strcmp(trait, "size") == 0) {
     printSize(total);
     return 1;
   }
-  if (std::strcmp(trait, "negative")) {
+  if (std::strcmp(trait, "negative") == 0) {
     printNegative(data, total);
     return 1;
   }
-  if (std::strcmp(trait, "positive")) {
+  if (std::strcmp(trait, "positive") == 0) {
     printPositive(data, total);
     return 1;
   }
-  if (std::strcmp(trait, "all")) {
+  if (std::strcmp(trait, "all") == 0) {
     printNegative(data, total);
     printPositive(data, total);
     printSize(total);
