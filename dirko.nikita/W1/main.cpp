@@ -15,12 +15,12 @@ const char *const *find(const char *const *start, const char *const *end, const 
 int main(int argc, char *argv[])
 {
   constexpr size_t cmdsSize = 3;
-  const char *cmds[]{"size", "maxln", "empty"};
+  const char *cmds[cmdsSize]{"size", "maxln", "empty"};
   if (argc != 2) {
     std::cerr << "not enought args";
     return 4;
   }
-  if (find(cmds, cmds + 3, argv[1]) == cmds + 3) {
+  if (find(cmds, cmds + cmdsSize, argv[1]) == cmds + cmdsSize) {
     std::cerr << "<NOT SUPPORT>\n";
     return 4;
   }
