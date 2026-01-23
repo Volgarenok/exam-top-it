@@ -1,15 +1,26 @@
-#include <algorithm>
+#include <cstring>
 #include <iostream>
 #include <cstddef>
 
+const char *const *find(const char *const *start, const char *const *end, const char *target)
+{
+  for (const char *const *str = start; str < end; ++str) {
+    if (std::strcmp(*str, target) == 0) {
+      return str;
+    }
+  }
+  return end;
+}
+
 int main(int argc, char *argv[])
 {
+  constexpr size_t cmdsSize = 3;
   const char *cmds[]{"size", "maxln", "empty"};
   if (argc != 2) {
     std::cerr << "not enought args";
     return 4;
   }
-  if (std::find(cmds, cmds + 3, argv[1]) == cmds + 3) {
+  if (find(cmds, cmds + 3, argv[1]) == cmds + 3) {
     std::cerr << "<NOT SUPPORT>\n";
     return 4;
   }
