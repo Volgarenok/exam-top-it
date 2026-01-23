@@ -1,5 +1,6 @@
 #include <iostream>
 #include <new>
+#include <cstring>
 
 void expand(int ***massive, size_t s, size_t &cap)
 {
@@ -16,8 +17,9 @@ void expand(int ***massive, size_t s, size_t &cap)
 
 int main(int argc, char **argv)
 {
-  (void) argc;
-  (void) argv;
+  if (argc != 2)
+  {
+  }
   size_t n = 0;
   int **sequences = nullptr;
   size_t size = 0;
@@ -39,11 +41,27 @@ int main(int argc, char **argv)
       delete[] sequences;
       return 1;
     }
-
-    for (size_t i = 0; i < n; ++i)
+    size_t i = 0;
+    for (; i < n; ++i)
     {
       std::cin >> sqn[i];
+      if (std::cin.fail())
+      {
+        break;
+      }
     }
+    if (i < n)
+    {
+      delete[] sqn;
+      for (size_t j = 0; j < size; ++j)
+      {
+        delete[] sequences[j];
+      }
+      delete[] sequences;
+      std::cerr << "\n";
+      return 7;
+    }
+
     if (size >= capacity)
     {
       try
@@ -62,6 +80,20 @@ int main(int argc, char **argv)
       }
     }
     sequences[size++] = sqn;
+  }
+  if (std::strcmp(argv[1], "size") == 0)
+  {
+    std::cout << size << "\n";
+  }
+  else if (std::strcmp(argv[1], "maxln") == 0)
+  {
+  }
+  else if (std::strcmp(argv[1], "empty") == 0)
+  {
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>\n";
   }
 
   for (size_t i = 0; i < size; ++i)
