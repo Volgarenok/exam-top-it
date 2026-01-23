@@ -14,7 +14,7 @@ namespace petrov {
     return result;
   }
 
-  size_t positive(const int** arr, size_t r, size_t* cols)
+  size_t positive(const int* const* arr, size_t r, size_t* cols)
   {
     size_t result = 0;
     for (size_t i = 0; i < r; ++i) {
@@ -25,7 +25,7 @@ namespace petrov {
     return result;
   }
 
-  size_t negative(const int** arr, size_t r, size_t* cols)
+  size_t negative(const int* const* arr, size_t r, size_t* cols)
   {
     size_t result = 0;
     for (size_t i = 0; i < r; ++i) {
@@ -136,9 +136,9 @@ int main(int argc, char** argv) {
   if (trait == "size") {
     std::cout << petrov::size(sequenceCount, sequenceLengths) - sequenceCount << '\n';
   } else if (trait == "positive") {
-    std::cout << petrov::positive((const int**)sequences, sequenceCount, sequenceLengths) << '\n';
+    std::cout << petrov::positive(sequences, sequenceCount, sequenceLengths) << '\n';
   } else if (trait == "negative") {
-    std::cout << petrov::negative((const int**)sequences, sequenceCount, sequenceLengths) << '\n';
+    std::cout << petrov::negative(sequences, sequenceCount, sequenceLengths) << '\n';
   }
   petrov::rm(sequences, sequenceCount);
   delete[] sequenceLengths;
