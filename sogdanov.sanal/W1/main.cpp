@@ -1,10 +1,14 @@
 #include <iostream>
 #include <string>
+#include <cstring>
 
 struct Sequence {
   int * data;
   int size;
 };
+bool isValidTrait(const char* trait) {
+    return strcmp(trait, "size") == 0 || strcmp(trait, "maxln") == 0 || strcmp(trait, "minln") == 0;
+}
 int main(int argc, char * argv[])
 {
   if (argc != 2) {
