@@ -119,6 +119,24 @@ int main(int argc, char ** argv)
     freeSequences(allSequences, seqSizes, seqCount);
     return 3;
   }
+
+  int result = 0;
+  if (strcmp(trait, "size") == 0)
+  {
+    result = calculateSize(allSequences, seqSizes, seqCount);
+  }
+  else if (strcmp(trait, "negative") == 0)
+  {
+    result = calculateNegative(allSequences, seqSizes, seqCount);
+  }
+  else if (strcmp(trait, "positive") == 0)
+  {
+    result = calculatePositive(allSequences, seqSizes, seqCount);
+  }
+
+  std::cout << result << "\n";
+  freeSequences(allSequences, seqSizes, seqCount);
+  return 0;
 }
 
 bool sedov::strEqual(const char * a, const char * b)
