@@ -84,21 +84,44 @@ int main (int argc, char **argv)
   size_t capacity = initialCapacity;
   seqData = new int*[initialCapacity];
   seqSizes = new size_t[initialCapacity];
-  std::cout << initialCapacity << " sequences\n";
-  bool readResult = losev::readSequence(seqData, seqSizes, seqCount, capacity);
-  if (!readResult && !std::cin.eof()) {
-    std::cerr << "Failed to read number\n";
+  bool anyElements = false;
+  bool readSuccess = true;
+  while (readSuccess) {
+    readSuccess = losev::readSequence(seqData, seqSizes, seqCount, capacity);
+    
+    if (readSuccess && seqCount > 0 && seqSizes[seqCount - 1] > 0) {
+      anyElements = true;
+    }
+  }
+  if (!std::cin.eof() && std::cin.fail()) {
+    for (size_t i = 0; i < seqCount; ++i) {
+      delete[] seqData[i];
+    }
     delete[] seqData;
     delete[] seqSizes;
+    std::cerr << "Failed to read number\n";
     return 2;
   }
-  std::cout << seqCount << " sequence(s)\n";
+  if (seqCount == 0) {
+    delete[] seqData;
+    delete[] seqSizes;
+    std::cerr << "No data\n";
+    return 6;
+  }
+  if (!anyElements) {
+    for (size_t i = 0; i < seqCount; ++i) {
+      delete[] seqData[i];
+    }
+    delete[] seqData;
+    delete[] seqSizes;
+    std::cerr << "No elements\n";
+    return 3;
+  }
   for (size_t i = 0; i < seqCount; ++i) {
     delete[] seqData[i];
   }
   delete[] seqData;
   delete[] seqSizes;
-  
   return 0;
 }
 
