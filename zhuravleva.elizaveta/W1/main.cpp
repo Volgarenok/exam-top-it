@@ -131,6 +131,15 @@ int main(int argc, char* argv[])
     std::cerr << "Incorrect command line arguments\n";
     return 4;
   }
+
+  if (!zhuravleva::stringsEqual(argv[1], "size") &&
+      !zhuravleva::stringsEqual(argv[1], "negative") &&
+      !zhuravleva::stringsEqual(argv[1], "positive"))
+  {
+    std::cerr << "<NOT SUPPORT>\n";
+    return 5;
+  }
+
   if (std::cin.eof())
   {
     std::cerr << "Empty input\n";
@@ -188,13 +197,6 @@ int main(int argc, char* argv[])
   {
     std::cout << zhuravleva::positive(data) << "\n";
   }
-  else
-  {
-    std::cout << "<NOT SUPPORT>\n";
-    zhuravleva::freeData(data);
-    return 5;
-  }
-
   zhuravleva::freeData(data);
   return 0;
 }
