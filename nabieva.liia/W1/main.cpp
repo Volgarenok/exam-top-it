@@ -178,6 +178,15 @@ namespace nabieva
     }
     return static_cast<double>(sum) / seqs.totalElements;
   }
+  void printAllCharacteristics(const Sequences& seqs) {
+    std::cout << calculateSize(seqs) << std::endl;
+    std::cout << calculateMaxLength(seqs) << std::endl;
+    std::cout << calculateMinLength(seqs) << std::endl;
+    std::cout << countNegative(seqs) << std::endl;
+    std::cout << countPositive(seqs) << std::endl;
+    std::cout << countEmptySequences(seqs) << std::endl;
+    std::cout << calculateAverage(seqs) << std::endl;
+  }
 }
 
 
@@ -187,12 +196,12 @@ int main(int argc, char* argv[])
   using namespace nabieva;
 
   if (argc != 2) {
-    std::cerr << "incorrect count arg" << std::endl;
+    std::cerr << "incorrect count arg\n";
     return 4;
   }
 
   if (std::cin.eof()) {
-    std::cerr << "empty input" << std::endl;
+    std::cerr << "empty input\n";
     return 6;
   }
 
@@ -202,20 +211,23 @@ int main(int argc, char* argv[])
   if (!readSequences(seqs)) {
     freeSequences(seqs);
     if (std::cin.eof() && !std::cin.fail()) {
-      std::cerr << "not enought elements" << std::endl;
+      std::cerr << "not enought elements\n";
       return 7;
     }
-    std::cerr << "error input" << std::endl;
+    std::cerr << "error input\n";
     return 2;
   }
 
   if (seqs.count == 0 || seqs.totalElements == 0) {
     freeSequences(seqs);
-    std::cerr << "no elements" << std::endl;
+    std::cerr << "no elements\n";
     return 3;
   }
 
-  
+  if (!processTrait(seqs, trait)) {
+    std::cout << "not support trait\n";
+    return 5;
+  }
   freeSequences(seqs);
   return 0;
 }
