@@ -96,5 +96,31 @@ int main(int argc, char ** argv)
       break;
     }
   }
+  if (seqCount >= capacity) 
+  {
+    int newCapacity = (capacity == 0) ? 4 : capacity * 2;
+    int** newSequences = new int*[newCapacity];
+    for (int i = 0; i < seqCount; ++i)
+    {
+      newSequences[i] = sequences[i];
+    }
+    if (sequences)
+    {
+      delete[] sequences;
+    }
+    sequences = newSequences;
+    
+    int* newSeqSizes = new int[newCapacity];
+    for (int i = 0; i < seqCount; ++i)
+    {
+      newSeqSizes[i] = seqSizes[i];
+    }
+    if (seqSizes)
+    {
+      delete[] seqSizes;
+    }
+    seqSizes = newSeqSizes;
+    capacity = newCapacity;
+  }
 }
 
