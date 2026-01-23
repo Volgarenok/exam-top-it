@@ -93,6 +93,17 @@ namespace nabieva
     return seqs.totalElements;
   }
 
+  size_t calculateMaxLength(const Sequences& seqs) {
+    if (seqs.count == 0) return 0;
+    size_t maxLen = seqs.sequences[0].size;
+    for (size_t i = 1; i < seqs.count; i++) {
+      if (seqs.sequences[i].size > maxLen) {
+        maxLen = seqs.sequences[i].size;
+      }
+    }
+    return maxLen;
+  }
+
 }
 
 
