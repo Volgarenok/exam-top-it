@@ -3,7 +3,7 @@
 #include <fstream>
 namespace karpovich
 {
-  int readInt(std::ifstream &input, int &value);
+  int readInt(std::istream &input, int &value);
   void printNegative(int *data, int n);
   void printSize(size_t total);
   int process(const char *trait, int *data, int *size, int *starts, size_t total, size_t seqs);
@@ -23,11 +23,69 @@ int main(int argc, char **argv)
   int *data = new int[capD];
   size_t total = 0;
   size_t seqs = 0;
-  while (true) {
+  bool error = false;
+
+  while (!error) {
+    int n;
+    if (!karpovich::readInt(std::cin, n)) {
+      if (std::cin.eof())
+        break;
+      error = true;
+      break;
+    }
+    if (seqs >= capS) {
+      int newCap = capS * 2;
+      int *ns = new int[newCap];
+      int *nt = new int[newCap];
+      if (!ns || !nt) {
+        delete[] ns;
+        delete[] nt;
+        error = true;
+        break;
+      }
+      for (size_t i = 0; i < seqs; ++i) {
+        ns[i] = sizes[i];
+        nt[i] = starts[i];
+      }
+      delete[] sizes;
+      delete[] starts;
+      sizes = ns;
+      starts = nt;
+      capS = newCap;
+    }
+    sizes[seqs] = n;
+    starts[seqs] = total;
+    if (n > 0) {
+      if (total + n > capD) {
+        while (capD < total + n)
+          capD *= 2;
+        int *nd = new int[capD];
+        if (!nd) {
+          error = true;
+          break;
+        }
+        for (size_t i = 0; i < total; ++i) {
+          nd[i] = data[i];
+        }
+        delete[] data;
+        data = nd;
+      }
+      for (size_t i = 0; i < n; ++i) {
+        if (!karpovich::readInt(std::cin, data[total + i])) {
+          error = true;
+          break;
+        }
+      }
+      if (error)
+        break;
+    }
+
+    total += n;
+    ++seqs;
   }
 }
 
-int karpovich::readInt(std::ifstream &input, int &value)
+int karpovich::readInt(std::istream &input, int &value)
 {
   if (input.eof()) {
     return 0;
@@ -115,7 +173,6 @@ void karpovich::printPositive(int *data, int n)
   }
   std::cout << cnt << '\n';
 }
-
 
 int karpovich::process(const char *trait, int *data, int *size, int *starts, size_t total, size_t seqs)
 {
