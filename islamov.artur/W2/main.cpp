@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
     return 4;
   }
   std::string tr = argv[1];
-  if (tr != "size" && tr != "maxln" && tr != "minln") {
+  if (tr != "size" && tr != "maxln" && tr != "minln" && tr != "positive" && tr != "negative") {
     std::cerr << "<NOT SUPPORTED>" << std::endl;
     std::ofstream out(argv[2]);
     if (out) out.close();
@@ -24,6 +24,8 @@ int main(int argc, char* argv[]) {
   long tot = 0;
   long max_len = 0;
   long min_len = std::numeric_limits< long >::max();
+  long pos_cnt = 0;
+  long neg_cnt = 0;
   bool has_el = false;
   bool file_err = false;
   bool empty_file = false;
@@ -73,6 +75,11 @@ int main(int argc, char* argv[]) {
           break;
         }
         seq.push_back(val);
+        if (val > 0) {
+          ++pos_cnt;
+        } else if (val < 0) {
+          ++neg_cnt;
+        }
       }
       if (file_err) break;
       tot += n;
@@ -90,7 +97,7 @@ int main(int argc, char* argv[]) {
     if (file_err) break;
   }
   out_f.close();
-  if (min_len == std::numeric_limits<long>::max()) {
+  if (min_len == std::numeric_limits< long >::max()) {
     min_len = 0;
   }
   if (file_err) {
@@ -108,6 +115,10 @@ int main(int argc, char* argv[]) {
     std::cout << max_len << std::endl;
   } else if (tr == "minln") {
     std::cout << min_len << std::endl;
+  } else if (tr == "positive") {
+    std::cout << pos_cnt << std::endl;
+  } else if (tr == "negative") {
+    std::cout << neg_cnt << std::endl;
   }
   return 0;
 }
