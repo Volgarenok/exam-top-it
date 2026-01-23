@@ -51,7 +51,6 @@ int main(int argc, char* argv[])
 
   if (!is_supported) {
     std::cerr << "Error: Trait not supported" << std::endl;
-    std::cout << "<NOT SUPPORT>" << std::endl;
     freeSequences(data);
     return ERR_BAD_TRAIT;
   }
