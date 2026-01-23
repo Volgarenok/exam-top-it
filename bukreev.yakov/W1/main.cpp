@@ -61,6 +61,9 @@ int main(int argc, char* argv[])
     std::cout << "<NOT SUPPORT>\n";
     break;
   }
+
+  delete[] seqs;
+  delete[] lens;
 }
 
 size_t bukreev::size(size_t* lens, size_t count)
