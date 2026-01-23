@@ -48,13 +48,51 @@ int main(int argc, char* argv[])
       return alekseev::kExitFileOpenFailed;
     }
 
+    for (int arg_index = 3; arg_index < argc; ++arg_index)
+    {
+      const std::string input_path = argv[arg_index];
+      std::ifstream input(input_path.c_str());
+
+      if (!input)
+      {
+        std::cerr << "Failed to open input file" << std::endl;
+        return alekseev::kExitFileOpenFailed;
+      }
+
+      bool file_saw_any_token = false;
+
+      while (true)
+      {
+        alekseev::Sequence sequence;
+        const alekseev::ReadStatus status =
+            alekseev::readSequenceWithSize(input, sequence, file_saw_any_token);
+
+        if (status == alekseev::ReadStatus::kEofBeforeSequence)
+        {
+          break;
+        }
+
+        if (status == alekseev::ReadStatus::kParseError)
+        {
+          std::cerr << "Failed to parse input number" << std::endl;
+          return alekseev::kExitParseError;
+        }
+
+        if (status == alekseev::ReadStatus::kPrematureEof)
+        {
+          std::cerr << "Unexpected EOF while reading sequence" << std::endl;
+          return alekseev::kExitFilePrematureEof;
+        }
+
+        output << alekseev::formatSequenceLine(sequence) << '\n';
+      }
+    }
+
     if (trait == alekseev::Trait::kNotSupported)
     {
       std::cout << "<NOT SUPPORT>" << std::endl;
       return alekseev::kExitOk;
     }
-
-    (void)argv;
 
     std::cout << 0 << std::endl;
     return alekseev::kExitOk;
