@@ -176,15 +176,15 @@ int main(int argc, char* argv[])
     return 3;
   }
 
-  if (stringsEqual(argv[1], "size"))
+  if (zhuravleva::stringsEqual(argv[1], "size"))
   {
     std::cout << zhuravleva::size(data) << "\n";
   }
-  else if (stringsEqual(argv[1], "negative"))
+  else if (zhuravleva::stringsEqual(argv[1], "negative"))
   {
     std::cout << zhuravleva::negative(data) << "\n";
   }
-  else if (stringsEqual(argv[1], "positive"))
+  else if (zhuravleva::stringsEqual(argv[1], "positive"))
   {
     std::cout << zhuravleva::positive(data) << "\n";
   }
