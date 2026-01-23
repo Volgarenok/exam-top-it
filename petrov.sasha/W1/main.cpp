@@ -60,6 +60,7 @@ int main(int argc, char** argv) {
   std::string trait = argv[1];
   if (trait != "size" && trait != "positive" && trait != "negative") {
     std::cout << "<NOT SUPPORT>";
+		std::cerr << "Unsupported trait\n";
     return 5;
   }
   int** sequences = nullptr;
