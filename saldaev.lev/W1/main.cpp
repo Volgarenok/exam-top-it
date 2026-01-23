@@ -48,9 +48,9 @@ int main(int argc, char **argv)
     return 4;
   }
 
-  if (mode > 0) {
+  if (mode > 1) {
     std::cout << "<NOT SUPPORT>\n";
-    return 8;
+    return 0;
   }
 
   long long **subsequences = nullptr;
@@ -131,7 +131,15 @@ int main(int argc, char **argv)
       std::cerr << "all empty\n";
       return 3;
     }
-    return 0;
+
+    if (mode == 1) {
+      size_t res = 0;
+      for (size_t i = 0; i < size; i++) {
+        res += lengths[i];
+      }
+      std::cout << res;
+      return 0;
+    }
   }
   std::cerr << "bad simbol\n";
   return 2;
