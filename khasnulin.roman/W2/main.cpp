@@ -168,10 +168,11 @@ void khasnulin::printSeqs(std::ostream &out, seq **seqs, size_t size)
 {
   for (size_t i = 0; i < size; i++)
   {
-    out << seqs[i]->size << " ";
+    out << seqs[i]->size;
     for (size_t j = 0; j < seqs[i]->size; j++)
     {
-      out << seqs[i]->nums[j] << " ";
+
+      out << " " << seqs[i]->nums[j];
     }
     out << "\n";
   }
