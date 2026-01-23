@@ -1,0 +1,136 @@
+#include <iostream>
+#include <cstring>
+
+
+namespace volkovich {
+  double median(int* seq, size_t n);
+}
+
+double volkovich::median() {
+
+}
+
+int main(int argc, char* argv[]) {
+  if (argc != 2) {
+    std::cerr<<"Should be 1 arg";
+    return 4;
+  }
+  char* par_type = argv[1];
+
+  int** sequences = nullptr;
+  size_t* lengths = nullptr;
+  size_t seq_count = 0;
+  size_t seq_capacity = 0;
+  int x;
+  int n;
+  int**tmp{};
+  size_t* tmp_lengths;
+  int* seq;
+  while (std::cin>> x) {
+    size_t n = x;
+    try {
+      seq = new int[n];
+    } catch (const std::bad_alloc&) {
+      std::cerr<< "Bad alloc";
+      for (size_t i =0;i<seq_count;i++) {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 1;
+    }
+      for (size_t i=0;i<n;i++) {
+      if (!(std::cin>>seq[i])) {
+        std::cerr<<"Bad file";
+        delete[] seq;
+        delete[] tmp;
+        delete[] tmp_lengths;
+        for (size_t i =0;i<seq_count;i++) {
+          delete[] sequences[i];
+        }
+        delete[] sequences;
+        delete[] lengths;
+        return 2;
+      }
+    }
+    if (seq_count >= seq_capacity) {
+      size_t new_capacity = seq_capacity == 0 ? 1 : seq_capacity + 1;
+      try {
+        tmp = new int*[new_capacity];
+        tmp_lengths = new size_t[new_capacity];
+      } catch (const std::bad_alloc&) {
+        std::cerr << "Bad alloc";
+        delete[] tmp;
+        delete[] tmp_lengths;
+        for (size_t i =0;i<seq_count;i++) {
+          delete[] sequences[i];
+        }
+        delete[] sequences;
+        delete[] lengths;
+        return 1;
+      }
+      for (size_t i = 0; i < seq_count; i++) {
+          tmp[i] = sequences[i];
+          tmp_lengths[i] = lengths[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      sequences = tmp;
+      lengths = tmp_lengths;
+      seq_capacity = new_capacity;
+    }
+    sequences[seq_count] = seq;
+    lengths[seq_count] = n;
+    seq_count++;
+  }
+  if(seq_count == 0) {
+    std::cout<<"Null sequence";
+    for (size_t i =0;i<seq_count;i++) {
+      delete[] sequences[i];
+    }
+    delete[] sequences;
+    delete[] lengths;
+    return 6;
+  }
+  if (strcmp(par_type, "size")==0) {
+    int s = 0;
+    for (size_t i = 0;i<seq_count;i++) {
+      s += lengths[i];
+    }
+    std::cout << s;
+  } else if (strcmp(par_type, "median")==0) {
+
+  } else if (strcmp(par_type, "maxln")==0){
+    size_t max_len = 0;
+    for (size_t i = 0;i<seq_count;i++) {
+      if (lengths[i] > max_len) {
+        max_len = lengths[i];
+      }
+    }
+    std::cout<< max_len;
+  } else if (strcmp(par_type, "maxseq")==0) {
+    size_t max_len = 0;
+    size_t max_ind = 0;
+    for (size_t i = 0;i<seq_count;i++) {
+      if (lengths[i] > max_len) {
+        max_len = lengths[i];
+        max_ind = i;
+      }
+    }
+    std::cout << max_len<<'\n';
+    for (int i = 0; i < lengths[max_ind];i++) {
+      std::cout << sequences[max_ind][i] << ' ';
+    }
+  }
+  else {
+    std::cout<<"<NOT SUPPORT>";
+    return 5;
+  }
+  for (size_t i =0;i<seq_count;i++) {
+    delete[] sequences[i];
+  }
+  delete[] sequences;
+  delete[] lengths;
+  std:;cout <<'\n'
+  return 0;
+}
