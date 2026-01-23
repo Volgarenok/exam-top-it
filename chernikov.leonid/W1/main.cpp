@@ -67,5 +67,53 @@ int main(int argc, char *argv[])
       sequences = new_sequences;
       sequences_capacity = new_capacity;
     }
-    return 0;
+    Sequence *current_seq = &sequences[sequences_count];
+    current_seq->size = count;
+    current_seq->capacity = count;
+
+    if (count > 0) {
+      current_seq->elements = (int *)malloc(count * sizeof(int));
+      if (!current_seq->elements) {
+        std::cerr << "Memory allocation failed" << std::endl;
+        return 1;
+      }
+    } else {
+      current_seq->elements = nullptr;
+    }
+
+    for (int i = 0; i < count; i++) {
+      int num;
+      if (!(std::cin >> num)) {
+        if (std::cin.eof()) {
+          std::cerr << "Not enough elements" << std::endl;
+          return 7;
+        }
+        std::cerr << "Failed to read number" << std::endl;
+        return 2;
+      }
+
+      current_seq->elements[i] = num;
+
+      if (all_elements_count >= all_elements_capacity) {
+        int new_capacity = all_elements_capacity == 0 ? 16 : all_elements_capacity * 2;
+        int *new_all_elements = (int *)realloc(all_elements, new_capacity * sizeof(int));
+        if (!new_all_elements) {
+          std::cerr << "Memory allocation failed" << std::endl;
+          return 1;
+        }
+        all_elements = new_all_elements;
+        all_elements_capacity = new_capacity;
+      }
+
+      all_elements[all_elements_count++] = num;
+      has_elements = true;
+    }
+
+    if (count > max_seq_size) {
+      max_seq_size = count;
+    }
+
+    sequences_count++;
   }
+  return 0;
+}
