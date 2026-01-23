@@ -34,7 +34,25 @@ int main(int argc, char* argv[]) {
     }
 
     anyInput = true;
-  }
+  
+    if (n < 0) {
+      std::cerr << "Invalid size";
+      return 2;
+    }
 
+    int* stack = nullptr;
+    if (n > 0) {
+      try {
+        stack = new int[n];
+      } catch (const std::bad_alloc& err) {
+        std::cerr << "Bad alloc: " << err.what();
+        return 1;
+      }
+    }
+
+    if (!stack) {
+      return 1;
+    }
+  }
   return 0;
 }
