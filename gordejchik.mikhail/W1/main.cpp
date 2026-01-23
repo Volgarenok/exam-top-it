@@ -165,7 +165,7 @@ namespace gordejchik
 
     } else if (std::strcmp(trait, "negative") == 0) {
       std::cout << countNegative(list) << "\n";
-      
+
     } else {
       std::cout << getTotalSize(list) << "\n";
     }
