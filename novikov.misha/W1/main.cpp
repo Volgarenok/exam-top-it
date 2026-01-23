@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <algorithm>
 #include <vector>
+#include <climits>
 
 struct Sequence {
     int size;
@@ -17,6 +18,9 @@ int main(int argc, char* argv[]) {
     std::string trait = argv[1];
     std::vector<Sequence> sequences;
     std::vector<int> all_elements;
+    int max_len = 0;
+    int min_len = INT_MAX;
+    int empty_count = 0;
 
     while (std::cin) {
         int size = 0;
@@ -26,6 +30,7 @@ int main(int argc, char* argv[]) {
 
         if (size == 0) {
             sequences.push_back({0, nullptr});
+            empty_count++;
             continue;
         }
 
@@ -41,6 +46,14 @@ int main(int argc, char* argv[]) {
         }
 
         sequences.push_back({size, arr});
+        if (size > max_len) max_len = size;
+        if (size < min_len) min_len = size;
+    }
+
+    if (all_elements.empty() && empty_count == 0) {
+        std::cerr << "Empty input" << std::endl;
+        for (auto& seq : sequences) delete[] seq.data;
+        return 6;
     }
 
     if (all_elements.empty()) {
@@ -59,6 +72,12 @@ int main(int argc, char* argv[]) {
         } else {
             std::cout << all_elements[n/2] << std::endl;
         }
+    } else if (trait == "maxln") {
+        std::cout << max_len << std::endl;
+    } else if (trait == "minln") {
+        std::cout << (min_len == INT_MAX ? 0 : min_len) << std::endl;
+    } else if (trait == "empty") {
+        std::cout << empty_count << std::endl;
     } else {
         std::cout << "NOT SUPPORTED" << std::endl;
         for (auto& seq : sequences) delete[] seq.data;
