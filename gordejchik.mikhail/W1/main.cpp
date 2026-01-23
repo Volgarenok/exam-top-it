@@ -24,10 +24,40 @@ namespace gordejchik
   }	
 }
 
+  bool addSequence(SequenceList &list, int *data, int size)
+  {
+    if (list.count >= list.capacity) {
+      int newCapacity = list.capacity * 2;
+      Sequence *newSequences = new (std::nothrow) Sequence[newCapacity];
+      if (!newSequences) {
+        return false;
+      }
+      for (int i = 0; i < list.count; ++i) {
+        newSequences[i] = list.sequences[i];
+      }
+      delete[] list.sequences;
+      list.sequences = newSequences;
+      list.capacity = newCapacity;
+    }
+    list.sequences[list.count].data = data;
+    list.sequences[list.count].size = size;
+    ++list.count;
+    return true;
+  }
+
 int main(int argc, char *argv[]) {
   if (argc != 2) {
   	std::cerr << "Error - incorrect number of arguments\n";
   	return 4;
+  }
+
+  gordejchik::SequenceList list;
+  list.capacity = 4;
+  list.count = 0;
+  list.sequences = new (std::nothrow) gordejchik::Sequence[list.capacity];
+  if (!list.sequences) {
+    std::cerr << "Error: memory allocation failed\n";
+    return 1;
   }
   return 0;
 }
