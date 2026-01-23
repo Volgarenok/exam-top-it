@@ -81,35 +81,6 @@ namespace nabieva
     return true;
   }
 
-  bool processTrait(const Sequences& seqs, const std::string& trait) {
-    if (trait == "size") {
-      std::cout << calculateSize(seqs) << std::endl;
-      return true;
-    } else if (trait == "maxln") {
-      std::cout << calculateMaxLength(seqs) << std::endl;
-      return true;
-    } else if (trait == "minln") {
-      std::cout << calculateMinLength(seqs) << std::endl;
-      return true;
-    } else if (trait == "negative") {
-      std::cout << countNegative(seqs) << std::endl;
-      return true;
-    } else if (trait == "positive") {
-      std::cout << countPositive(seqs) << std::endl;
-      return true;
-    } else if (trait == "empty") {
-      std::cout << countEmptySequences(seqs) << std::endl;
-      return true;
-    } else if (trait == "average") {
-      std::cout << calculateAverage(seqs) << std::endl;
-      return true;
-    } else if (trait == "all") {
-      printAllCharacteristics(seqs);
-      return true;
-    }
-    return false;
-  }
-
   size_t calculateSize(const Sequences& seqs) {
     return seqs.totalElements;
   }
@@ -186,6 +157,41 @@ namespace nabieva
     std::cout << countPositive(seqs) << std::endl;
     std::cout << countEmptySequences(seqs) << std::endl;
     std::cout << calculateAverage(seqs) << std::endl;
+  }
+  bool processTrait(const Sequences& seqs, const std::string& trait) {
+    if (trait == "size") {
+      std::cout << calculateSize(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "maxln") {
+      std::cout << calculateMaxLength(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "minln") {
+      std::cout << calculateMinLength(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "negative") {
+      std::cout << countNegative(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "positive") {
+      std::cout << countPositive(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "empty") {
+      std::cout << countEmptySequences(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "average") {
+      std::cout << calculateAverage(seqs) << std::endl;
+      return true;
+    }
+    else if (trait == "all") {
+      printAllCharacteristics(seqs);
+      return true;
+    }
+    return false;
   }
 }
 
