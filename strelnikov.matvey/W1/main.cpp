@@ -4,30 +4,83 @@
 
 bool check_trait(char *trait);
 
-int *input_array(size_t &count)
+bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
 {
-  int *arr = nullptr;
+  size_t new_size = size > 0 ? size * 2 : 1;
+  int **new_seq = nullptr;
+  size_t *new_leng = nullptr;
+
+  try {
+    new_seq = new int *[new_size];
+    new_leng = new size_t[new_size];
+  } catch (const std::bad_alloc &e) {
+    return false;
+  }
+
+  for (size_t i = 0; i < cnt; ++i) {
+    new_seq[i] = (*seq)[i];
+    new_leng[i] = (*leng)[i];
+  }
+
+  delete[] *seq;
+  delete[] *leng;
+
+  *seq = new_seq;
+  *leng = new_leng;
+  size = new_size;
+  return true;
+}
+
+int **input_arrays(size_t &count, size_t *leng)
+{
   size_t size = 0, cnt = 0;
-  int val;
-  while (std::cin >> val) {
+  int **seq = nullptr;
+
+  size_t n;
+  while (std::cin >> n) {
     if (cnt == size) {
-      size = size > 0 ? size * 2 : 1;
-      int *newArr = nullptr;
-      try {
-        newArr = new int[size];
-      } catch (const std::bad_alloc &e) {
-        delete[] arr;
-        throw;
-      }
-      for (size_t i = 0; i < cnt; ++i) {
-        newArr[i] = arr[i];
+      if (!resize_seq(&seq, &leng, cnt, size)) {
+        for (size_t i = 0; i < cnt; ++i) {
+          delete[] seq[i];
+        }
+        delete[] seq;
+        delete[] leng;
+        return nullptr;
       }
     }
-    arr[cnt] = val;
+
+    int *current_seq = nullptr;
+    if (n > 0) {
+      try {
+        current_seq = new int[n];
+      } catch (const std::bad_alloc &) {
+        for (size_t i = 0; i < cnt; ++i) {
+          delete[] seq[i];
+        }
+        delete[] seq;
+        delete[] leng;
+        return nullptr;
+      }
+
+      for (size_t i = 0; i < n; ++i) {
+        if (!(std::cin >> current_seq[i])) {
+          delete[] current_seq;
+          for (size_t i = 0; i < cnt; ++i) {
+            delete[] seq[i];
+          }
+          delete[] seq;
+          delete[] leng;
+          return nullptr;
+        }
+      }
+    }
+
+    seq[cnt] = current_seq;
+    leng[cnt] = n;
     ++cnt;
   }
-  count = cnt;
-  return arr;
+
+  return seq;
 }
 
 int main(int argc, char **argv)
@@ -39,11 +92,20 @@ int main(int argc, char **argv)
     std::cout << "Not support\n";
     return 5;
   }
-  size_t count = 0;
-  int *arr = nullptr;
-  try {
-    arr = input_array(count);
-  } catch (const std::bad_alloc &e) {
+
+  size_t cnt = 0;
+  size_t *leng = nullptr;
+  int **seq = input_arrays(cnt, leng);
+
+  if (seq == nullptr) {
     return 1;
   }
+
+  for (size_t i = 0; i < cnt; ++i) {
+    delete[] seq[i];
+  }
+  delete[] seq;
+  delete[] leng;
+
+  return 0;
 }
