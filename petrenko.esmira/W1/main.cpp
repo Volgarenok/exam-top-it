@@ -89,7 +89,7 @@ namespace petrenko
 
       if (size < 0)
       {
-          return 2;
+        return 2;
       }
 
       int* newSeq = new int[size];
@@ -172,50 +172,53 @@ namespace petrenko
 
 
 int main(int argc, char* argv[]) {
-    if (argc != 2) {
-        std::cerr << "Неверное количество аргументов" << '\n';
-        return 4;
+    if (argc != 2)
+    {
+      std::cerr << "Неверное количество аргументов" << '\n';
+      return 4;
     }
 
     char* trait = argv[1];
 
-    if (std::cin.eof()) {
-        std::cerr << "Ввод пуст" << '\n';
-        return 6;
+    if (std::cin.eof())
+    {
+      std::cerr << "Ввод пуст" << '\n';
+      return 6;
     }
 
 
     petrenko::SequenceData* data = petrenko::createSequenceData();
-    if (data == nullptr) {
-        std::cerr << "Ошибка выделения памяти" << '\n';
-        return 1;
+    if (data == nullptr)
+    {
+      std::cerr << "Ошибка выделения памяти" << '\n';
+      return 1;
     }
 
     int result = petrenko::processInputAndCalculate(trait, data);
 
     if (result != 0) {
-        if (result == 1)
-        {
-          std::cerr << "Ошибка выделения памяти" << '\n';
-        }
-        else if (result == 2)
-        {
-          std::cerr << "Ошибка при чтении числа" << '\n';
-        }
-        else if (result == 3)
-        {
-          std::cerr << "Нет ни одного элемента" << '\n';
-        }
-        else if (result == 5)
-        {
-          std::cout << "<NOT SUPPORT>" << '\n';
-        }
-        else if (result == 6)
-        {
-          std::cerr << "Ввод пуст" << '\n';
-        }
-        petrenko::deleteSequenceData(data);
-        return result;
+      if (result == 1)
+      {
+        std::cerr << "Ошибка выделения памяти" << '\n';
+      }
+      else if (result == 2)
+      {
+        std::cerr << "Ошибка при чтении числа" << '\n';
+      }
+      else if (result == 3)
+      {
+        std::cerr << "Нет ни одного элемента" << '\n';
+      }
+      else if (result == 5)
+      {
+        std::cout << "<NOT SUPPORT>" << '\n';
+      }
+      else if (result == 6)
+      {
+        std::cerr << "Ввод пуст" << '\n';
+      }
+      petrenko::deleteSequenceData(data);
+      return result;
     }
     petrenko::deleteSequenceData(data);
     return 0;
