@@ -7,6 +7,13 @@ int main(int argc, char ** argv)
   }
   size_t len = 0;
   std::cin >> len;
+  if (std::cin.eof()) {
+    std::cerr << "Empty enter\n";
+    return 6;
+  }
+  if (std::cin.bad()) {
+    std::cerr << "Bad enter\n";
+  }
   if (len == 0) {
     std::cerr << "Empty array\n";
     return 3;
@@ -27,7 +34,7 @@ int main(int argc, char ** argv)
       delete[] array;
       return 7;
     } else if (std::cin.bad()) {
-      std::cerr << "Not a num\n";
+      std::cerr << "Bad enter\n";
       delete[] array;
       return 2;
     }
