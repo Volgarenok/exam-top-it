@@ -5,6 +5,15 @@ int main(int argc, char* argv[]) {
   size_t poz = 0;
   size_t a;
   while (std::cin >> a && !std::cin.eof()) {
+    if (std::cin.fail()) {
+      std::cerr << "err, its not a number/digit/chislo\n";
+      return 2;
+    }
+    if (!a) {
+      std::cerr << "too small number\n";
+      return 3;
+    }
+    
     int* massive_sub = new int[a + 1];
     massive_sub[0] = a;
     for (size_t i = 1; i < a + 1; ++i) {
@@ -12,6 +21,10 @@ int main(int argc, char* argv[]) {
     }
     massive_rezults[poz] = massive_sub;
     poz++;
+    if (poz == 10000) {
+      std::cerr << "err, not enough memory\n";
+      return 1;
+    }
   }
   if (argv[1][0] == 's' && argv[1][1] == 'i' && argv[1][2] == 'z' && argv[1][3] == 'e') {
     for (size_t i = 0; i < poz; ++i) {
@@ -38,4 +51,5 @@ int main(int argc, char* argv[]) {
       std::cout << 0;
     }
   }
+  return 0;
 }
