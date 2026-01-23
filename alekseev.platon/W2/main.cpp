@@ -50,8 +50,9 @@ int main(int argc, char* argv[])
 
     std::size_t total = 0;
     bool has_any_elements = false;
-    bool all_files_only_empty_sequences = true;
+    bool saw_any_token = false;
     bool has_empty_file = false;
+    bool all_files_only_empty_sequences = true;
 
     for (int arg_index = 3; arg_index < argc; ++arg_index)
     {
@@ -142,6 +143,10 @@ int main(int argc, char* argv[])
       {
         has_empty_file = true;
       }
+      else
+      {
+        saw_any_token = true;
+      }
 
       if (file_has_non_empty_sequence)
       {
@@ -155,6 +160,12 @@ int main(int argc, char* argv[])
       return alekseev::kExitFileEmpty;
     }
 
+    if (!saw_any_token)
+    {
+      std::cerr << "Input is empty" << std::endl;
+      return alekseev::kExitEmptyInput;
+    }
+
     if (!has_any_elements)
     {
       if (all_files_only_empty_sequences)
@@ -163,8 +174,8 @@ int main(int argc, char* argv[])
         return alekseev::kExitNoElements;
       }
 
-      std::cerr << "Input is empty" << std::endl;
-      return alekseev::kExitEmptyInput;
+      std::cerr << "No elements provided" << std::endl;
+      return alekseev::kExitNoElements;
     }
 
     if (trait == alekseev::Trait::kNotSupported)
