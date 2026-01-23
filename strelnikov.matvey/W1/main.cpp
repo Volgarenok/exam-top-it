@@ -27,7 +27,20 @@ size_t negative(int **seq, size_t *leng, size_t cnt)
   return res;
 }
 
-size_t minln(int **seq, size_t *leng, size_t cnt);
+size_t minln(int **seq, size_t *leng, size_t cnt)
+{
+  if (cnt == 0) {
+    std::cout << 0 << "\n";
+    return 0;
+  }
+  size_t res = leng[0];
+  for (size_t i = 1; i < cnt; ++i) {
+    if (leng[i] < res) {
+      res = leng[i];
+    }
+  }
+  return res;
+}
 
 bool resize_seq(int ***seq, size_t **leng, size_t cnt, size_t &size)
 {
@@ -133,13 +146,12 @@ int main(int argc, char **argv)
   } else if (std::strcmp(argv[1], "size") == 0) {
     size(seq, leng, cnt);
   }
-}
 
-for (size_t i = 0; i < cnt; ++i) {
-  delete[] seq[i];
-}
-delete[] seq;
-delete[] leng;
+  for (size_t i = 0; i < cnt; ++i) {
+    delete[] seq[i];
+  }
+  delete[] seq;
+  delete[] leng;
 
-return 0;
+  return 0;
 }
