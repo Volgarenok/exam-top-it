@@ -56,13 +56,7 @@ int main(int argc, char* argv[])
     return kExitOk;
   }
 
-  if ((trait != Trait::kSize) && (trait != Trait::kPositive))
-  {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    return kExitOk;
-  }
-
-  bool saw_any_token = false;
+    bool saw_any_token = false;
   bool saw_any_element = false;
   std::size_t total = 0;
 
@@ -101,9 +95,19 @@ int main(int argc, char* argv[])
     {
       for (const int value : sequence.items)
       {
-        if (value > 0)
+        if (trait == Trait::kPositive)
         {
-          ++total;
+          if (value > 0)
+          {
+            ++total;
+          }
+        }
+        else
+        {
+          if (value < 0)
+          {
+            ++total;
+          }
         }
       }
     }
