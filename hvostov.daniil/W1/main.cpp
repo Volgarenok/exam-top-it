@@ -1,2 +1,185 @@
-int main()
-{}
+#include <iostream>
+
+namespace hvostov {
+  void deleteArr(int ** arr, size_t & size);
+  int * copyArr(int * arr, size_t len);
+  void extendArr(int *** arr, size_t & size);
+  void resizeArr(int *** arr, size_t & size, size_t new_size);
+  void printArrays(int ** arrays, size_t size);
+}
+
+void hvostov::printArrays(int ** arrays, size_t size)
+{
+  std::cout << "\n";
+  for (size_t i = 0; i < size; i++) {
+    for (size_t j = 1; j < (size_t)arrays[i][0]; j++) {
+      std::cout << arrays[i][j] << " ";
+    }
+    std::cout << "\n";
+  }
+}
+
+void hvostov::deleteArr(int ** arr, size_t & size)
+{
+  for (size_t i = 0; i < size; i++) {
+    delete[] arr[i];
+  }
+  delete[] arr;
+  size = 0;
+}
+
+void hvostov::resizeArr(int *** arr, size_t & size, size_t new_size)
+{
+  int ** new_arr = new int*[new_size];
+  size_t copy_size = size < new_size ? size : new_size;
+  
+  for (size_t i = 0; i < copy_size; i++) {
+    int * copy = nullptr;
+    try {
+      copy = hvostov::copyArr((*arr)[i], (size_t)(*arr)[i][0]);
+    } catch (const std::bad_alloc &) {
+      for (size_t j = 0; j < i; j++) {
+        delete[] new_arr[j];
+      }
+      delete[] new_arr;
+      throw;
+    }
+    new_arr[i] = copy;
+  }
+  
+  for (size_t i = copy_size; i < new_size; i++) {
+    new_arr[i] = nullptr;
+  }
+  
+  hvostov::deleteArr(*arr, size);
+  size = new_size;
+  *arr = new_arr;
+}
+
+int * hvostov::copyArr(int * arr, size_t len)
+{
+  int * copy = new int[len];
+  for (size_t i = 0; i < len; i++) {
+    copy[i] = arr[i];
+  }
+  return copy;
+}
+
+void hvostov::extendArr(int *** arr, size_t & size)
+{
+  size_t new_size = size == 0 ? 2 : size * 2;
+  int ** new_arr = new int*[new_size];
+  for (size_t i = 0; i < size; i++) {
+    int * new_p = nullptr;
+    try {
+      new_p = hvostov::copyArr((*arr)[i], (size_t)(*arr)[i][0]);
+    } catch (const std::bad_alloc & e) {
+      for (size_t j = 0; j < i; j++) {
+        delete[] new_arr[j];
+      }
+      delete[] new_arr;
+      throw;
+    }
+    new_arr[i] = new_p;
+  }
+  for (size_t i = size; i < new_size; i++) {
+    new_arr[i] = nullptr;
+  }
+  size_t old_size = size;
+  hvostov::deleteArr(*arr, old_size);
+  size = new_size;
+  *arr = new_arr;
+}
+
+int main(int argc, char ** argv)
+{
+  if (argc > 2) {
+    std::cerr << "Too many arguments!\n";
+    return 1;
+  } else if (argc < 2) {
+    std::cerr << "Not enough arguments!\n";
+    return 1;
+  }
+  
+  size_t n = 2;
+  int ** arrays = nullptr;
+  size_t index = 0;
+  size_t arrays_size = n;
+  try {
+    arrays = new int*[n];
+    for (size_t i = 0; i < n; i++) {
+      arrays[i] = nullptr;
+    }
+  } catch (const std::bad_alloc & e) {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+
+  while (!std::cin.eof()) {
+    size_t size = 0;
+    std::cin >> size;
+    if (size == 0) {
+      continue;
+    }
+    if (std::cin.eof()) {
+      break;
+    }
+    if (!std::cin) {
+      std::cerr << "Not correct size!\n";
+      hvostov::deleteArr(arrays, arrays_size);
+      return 2;
+    }
+    size++;
+    int * arr = nullptr;
+    try {
+      arr = new int[size];
+    } catch (const std::bad_alloc & e) {
+      std::cerr << e.what() << "\n";
+      hvostov::deleteArr(arrays, arrays_size);
+      return 1;
+    }
+    arr[0] = (int)size;
+    bool error_reading = false;
+    for (size_t i = 1; i < size; i++) {
+      std::cin >> arr[i];
+      if (!std::cin) {
+        error_reading = true;
+        break;
+      }
+    }
+    
+    if (error_reading) {
+      std::cerr << "Not correct number!\n";
+      delete[] arr;
+      hvostov::deleteArr(arrays, arrays_size);
+      return 2;
+    }
+    
+    arrays[index++] = arr;
+    
+    if (index == arrays_size) {
+      try {
+        hvostov::extendArr(&arrays, arrays_size);
+      } catch (const std::bad_alloc & e) {
+        hvostov::deleteArr(arrays, arrays_size);
+        std::cerr << e.what() << "\n";
+        return 1;
+      }
+    }
+  }
+  
+  if (index > 0) {
+    try {
+      hvostov::resizeArr(&arrays, arrays_size, index);
+    } catch (const std::bad_alloc & e) {
+      hvostov::deleteArr(arrays, arrays_size);
+      std::cerr << e.what() << "\n";
+      return 1;
+    }
+  }
+  hvostov::printArrays(arrays, index);
+   
+  hvostov::deleteArr(arrays, arrays_size);
+  
+  return 0;
+}
