@@ -76,5 +76,25 @@ int main(int argc, char ** argv)
     std::cerr << "NOT SUPPORT\n";
     return 5;
   }
+  int ** sequences = nullptr;
+  int * seqSizes = nullptr;
+  int seqCount = 0;
+  int capacity = 0;
+
+  bool hasError = false;
+  bool hasElements = false;
+  int returnCode = 0;
+
+  int count = 0;
+  while (std::cin >> count)
+  {
+    if (count < 0) 
+    {
+      std::cerr << "Invalid sequence size\n";
+      hasError = true;
+      returnCode = 2;
+      break;
+    }
+  }
 }
 
