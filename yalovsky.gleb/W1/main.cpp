@@ -120,12 +120,17 @@ namespace yalovsky
     }
   }
 
-  bool IsTraitSupported(const char* trait)
+	void FreeSequences(Sequence** sequences, int total_sequences)
   {
-    return (trait != nullptr) &&
-           ((trait[0] == 's' && trait[1] == 'i' && trait[2] == 'z' && trait[3] == 'e' && trait[4] == '\0') ||
-            (trait[0] == 'p' && trait[1] == 'o' && trait[2] == 's' && trait[3] == 'i' && trait[4] == 't' && trait[5] == 'i' && trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0') ||
-            (trait[0] == 'n' && trait[1] == 'e' && trait[2] == 'g' && trait[3] == 'a' && trait[4] == 't' && trait[5] == 'i' && trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0'));
+    for (int i = 0; i < total_sequences; ++i)
+    {
+      if (sequences[i]->elements != nullptr)
+      {
+        delete[] sequences[i]->elements;
+      }
+      delete sequences[i];
+    }
+    delete[] sequences;
   }
 
 }
