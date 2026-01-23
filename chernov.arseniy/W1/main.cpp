@@ -12,18 +12,28 @@ int main()
   int ** numbers = nullptr;
   size_t count = 0;
   size_t * counts = nullptr;
-  while (std::cin) {
-    size_t line_count = 0;
-    std::cin >> line_count;
-    int * line_numbers = new int[line_count];
-    for (size_t i = 0; i < line_count; ++i) {
-      int n = 0;
-      std::cin >> n;
-      line_numbers[i] = n;
+  int result = 0;
+  try {
+    while (std::cin) {
+      size_t line_count = 0;
+      std::cin >> line_count;
+      int * line_numbers = new int[line_count];
+      for (size_t i = 0; i < line_count; ++i) {
+        int n = 0;
+        std::cin >> n;
+        line_numbers[i] = n;
+      }
+      extend(&numbers, count, line_numbers);
+      extend(&counts, count, line_count);
+      ++count;
     }
-    extend(&numbers, count, line_numbers);
-    extend(&counts, count, line_count);
+  } catch (const std::bad_alloc & e) {
+    std::cerr << "bad alloc error\n";
+    result = 1;
   }
+  destroy(&numbers, count);
+  delete [] counts;
+  return result;
 }
 
 void chernov::extend(int *** numbers, size_t n, int * line_numbers)
