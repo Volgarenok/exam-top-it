@@ -21,6 +21,11 @@ bool is_supported(const char * trait)
 int main(int argc, char ** argv)
 {
   const char * trait = argv[1];
+  if (!is_supported(trait))
+  {
+    std::cout << "<NOT SUPPORT>\n";
+    return 5;
+  }
   if (argc != 2)
   {
     std::cerr << "incorrect arguments\n";
@@ -85,9 +90,14 @@ int main(int argc, char ** argv)
     for (size_t i = 0; i < cur_count; ++i)
     {
       int current = 0;
-      if(!(std::cin >> current))
+      if((std::cin >> current).eof())
       {
-        std::cerr << "incorrect input\n";
+        std::cerr << "unexpected eof\n";
+        return 7;
+      }
+      if (std::cin.fail())
+      {
+        std::cout << "incorrect input\n";
         return 2;
       }
       if (current < 0)
