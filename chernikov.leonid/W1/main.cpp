@@ -42,5 +42,30 @@ int main(int argc, char *argv[])
   bool has_elements = false;
   bool input_empty = true;
   int max_seq_size = 0;
-  return 0;
-}
+  while (true) {
+    int count;
+    if (!(std::cin >> count)) {
+      if (std::cin.eof())
+        break;
+      std::cerr << "Failed to read number" << std::endl;
+      return 2;
+    }
+    if (count < 0) {
+      std::cerr << "Invalid sequence size" << std::endl;
+      return 2;
+    }
+
+    input_empty = false;
+
+    if (sequences_count >= sequences_capacity) {
+      int new_capacity = sequences_capacity == 0 ? 4 : sequences_capacity * 2;
+      Sequence *new_sequences = (Sequence *)realloc(sequences, new_capacity * sizeof(Sequence));
+      if (!new_sequences) {
+        std::cerr << "Memory allocation failed" << std::endl;
+        return 1;
+      }
+      sequences = new_sequences;
+      sequences_capacity = new_capacity;
+    }
+    return 0;
+  }
