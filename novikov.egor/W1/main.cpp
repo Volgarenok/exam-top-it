@@ -19,9 +19,11 @@ int main(int argc, char *argv[])
 
   int value;
   bool inputEmpty = true;
+  bool hasAnyElements = false;
   bool expectingSize = true;
   int expectedElements = 0;
   int elementsReadInCurrent = 0;
+  int totalElements = 0;
   
   while (std::cin >> value) {
     inputEmpty = false;
@@ -34,8 +36,13 @@ int main(int argc, char *argv[])
       expectedElements = value;
       elementsReadInCurrent = 0;
       expectingSize = false;
+      if (expectedElements == 0) {
+        expectingSize = true;
+      }
     } else {
       elementsReadInCurrent++;
+      totalElements++;
+      hasAnyElements = true;
       if (elementsReadInCurrent >= expectedElements) {
         expectingSize = true;
       }
@@ -55,6 +62,15 @@ int main(int argc, char *argv[])
   if (!expectingSize && elementsReadInCurrent < expectedElements) {
     std::cerr << "Incomplete sequence" << std::endl;
     return 7;
+  }
+
+  if (!hasAnyElements && totalElements == 0) {
+    std::cerr << "No elements" << std::endl;
+    return 3;
+  }
+
+  if (strcmp(trait, "size") == 0) {
+    std::cout << totalElements << std::endl;
   }
 
   return 0;
