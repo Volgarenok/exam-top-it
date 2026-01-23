@@ -16,7 +16,7 @@ size_t petrov::size(size_t* lens, size_t k)
   size_t res = 0;
   for(size_t i = 0; i < k; ++i)
   {
-    k += lens[i];
+    res += lens[i];
   }
   return res;
 }
@@ -155,8 +155,10 @@ int main(int argc, char** argv)
   size_t scount = 0;
 
   int n;
+  bool flag = false;
   while (std::cin >> n)
   {
+    flag = true;
     if (n < 0)
     {
       std::cerr << "bad size\n";
@@ -202,9 +204,16 @@ int main(int argc, char** argv)
     scount++;
   }
 
-  if (!petrov::checkElements) {
-      std::cerr << "No elements in input\n";
-      return 3;
+  if (!flag)
+  {
+    std::cerr << "Input is empty\n";
+    return 6;
+  }
+
+  if (!petrov::checkElements(lens, scount))
+  {
+    std::cerr << "No elements in input\n";
+    return 3;
   }
 
   return 0;
