@@ -162,7 +162,7 @@ int main(int argc, char* argv[])
 {
   if (argc != 2)
   {
-    std::cerr << "Error: Invalid command line arguments." << std::endl;
+    std::cerr << "Invalid command line arguments\n";
     return 4;
   }
 
@@ -180,7 +180,7 @@ int main(int argc, char* argv[])
 
     if (!tempArr)
     {
-      std::cerr << "Error: Memory allocation failed." << std::endl;
+      std::cerr << "Memory allocation failed\n";
       pozdnyakov::clear(store);
       return 1;
     }
@@ -194,12 +194,12 @@ int main(int argc, char* argv[])
 
         if (std::cin.eof())
         {
-          std::cerr << "Error: Unexpected end of file." << std::endl;
+          std::cerr << "Unexpected end of file\n";
           return 7;
         }
         else
         {
-          std::cerr << "Error: Invalid input (not a number)." << std::endl;
+          std::cerr << "Invalid input (not a number)\n";
           return 2;
         }
       }
@@ -207,7 +207,7 @@ int main(int argc, char* argv[])
 
     if (!pozdnyakov::addSequence(store, length, tempArr))
     {
-      std::cerr << "Error: Memory allocation failed during add." << std::endl;
+      std::cerr << "Memory allocation failed during add\n";
       delete[] tempArr;
       pozdnyakov::clear(store);
       return 1;
@@ -218,14 +218,14 @@ int main(int argc, char* argv[])
 
   if (!std::cin.eof())
   {
-    std::cerr << "Error: Invalid input (failed to read length)." << std::endl;
+    std::cerr << "Invalid input (failed to read length)\n";
     pozdnyakov::clear(store);
     return 2;
   }
 
   if (!anyInput)
   {
-    std::cerr << "Error: Input is empty." << std::endl;
+    std::cerr << "Input is empty\n";
     pozdnyakov::clear(store);
     return 6;
   }
@@ -235,14 +235,13 @@ int main(int argc, char* argv[])
 
   if (traitStatus == 0)
   {
-    std::cout << resultValue << std::endl;
+    std::cout << resultValue << '\n';
     pozdnyakov::clear(store);
     return 0;
   }
   else
   {
-    std::cout << "<NOT SUPPORT>" << std::endl;
-    std::cerr << "Error: Trait not supported." << std::endl;
+    std::cout << "<NOT SUPPORT>\n";
     pozdnyakov::clear(store);
     return 5;
   }
