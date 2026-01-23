@@ -14,7 +14,18 @@ bool check_trait(const char *trait)
 
 size_t size(int **seq, size_t *leng, size_t cnt);
 
-size_t negative(int **seq, size_t *leng, size_t cnt);
+size_t negative(int **seq, size_t *leng, size_t cnt)
+{
+  size_t res = 0;
+  for (size_t i = 0; i < cnt; ++i) {
+    for (size_t j = 0; j < leng[i]; ++j) {
+      if (seq[i][j] < 0) {
+        ++res;
+      }
+    }
+  }
+  return res;
+}
 
 size_t minln(int **seq, size_t *leng, size_t cnt);
 
