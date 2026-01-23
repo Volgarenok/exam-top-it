@@ -22,7 +22,7 @@ namespace gordejchik
     }
     delete[] list.sequences;
   }
-  
+
   bool addSequence(SequenceList &list, int *data, int size)
   {
     if (list.count >= list.capacity) {
@@ -43,7 +43,7 @@ namespace gordejchik
     ++list.count;
     return true;
   }
-  
+
   int getTotalSize(const SequenceList &list)
   {
     int total = 0;
@@ -52,7 +52,7 @@ namespace gordejchik
     }
     return total;
   }
-  
+
   int getMaxLength(const SequenceList &list)
   {
     int maxLen = 0;
@@ -63,7 +63,7 @@ namespace gordejchik
     }
     return maxLen;
   }
-  
+
   int getMinLength(const SequenceList &list)
   {
     int minLen = list.sequences[0].size;
@@ -74,7 +74,7 @@ namespace gordejchik
     }
     return minLen;
   }
-   
+
   void printMaxSequence(const SequenceList &list)
   {
     int maxLen = 0;
@@ -91,7 +91,7 @@ namespace gordejchik
     }
     std::cout << "\n";
   }
-  
+
   void printMinSequence(const SequenceList &list)
   {
     int minLen = list.sequences[0].size;
@@ -108,7 +108,7 @@ namespace gordejchik
     }
     std::cout << "\n";
   }
-  
+
   int countNegative(const SequenceList &list)
   {
     int count = 0;
@@ -121,7 +121,7 @@ namespace gordejchik
     }
     return count;
   }
-  
+
   void processCharacteristic(const char *trait, const SequenceList &list)
   {
     if (std::strcmp(trait, "size") == 0) {
@@ -142,7 +142,7 @@ namespace gordejchik
   }
 }
 
-int main(int argc, char *argv[]) 
+int main(int argc, char *argv[])
   {
   if (argc != 2) {
   	std::cerr << "Error - incorrect number of arguments\n";
@@ -157,7 +157,7 @@ int main(int argc, char *argv[])
     std::cerr << "Error: memory allocation failed\n";
     return 1;
   }
-  
+
   bool hasInput = false;
   bool hasElements = false;
   while (std::cin) {
@@ -217,7 +217,7 @@ int main(int argc, char *argv[])
       delete[] data;
       gordejchik::freeSequenceList(list);
       return 1;
-    }    
+    }
   }
 
   if (!hasInput) {
@@ -231,7 +231,7 @@ int main(int argc, char *argv[])
     gordejchik::freeSequenceList(list);
     return 3;
   }
-  
+
   gordejchik::processCharacteristic(argv[1], list);
 
   gordejchik::freeSequenceList(list);
