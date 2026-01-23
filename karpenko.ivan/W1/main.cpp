@@ -42,6 +42,21 @@ namespace karpenko
     return false;
   }
 
+  void cleanupOnError(Sequence* sequences, long long sequenceCount)
+  {
+    if (sequences != nullptr)
+    {
+      for (long long i = 0; i < sequenceCount; ++i)
+      {
+        if (sequences[i].elements != nullptr)
+        {
+          delete[] sequences[i].elements;
+        }
+      }
+      delete[] sequences;
+    }
+  }
+
   Sequence* readAllSequences(long long& sequenceCount, long long& totalElements)
   {
     const long long INITIAL_CAPACITY = 4;
@@ -68,7 +83,7 @@ namespace karpenko
       {
         if (std::cin.eof() && sequenceCount == 0)
         {
-          delete[] sequences;
+          cleanupOnError(sequences, sequenceCount);
           printErrorAndExit("Input is empty", 6);
         }
         else if (std::cin.eof())
@@ -77,14 +92,14 @@ namespace karpenko
         }
         else
         {
-          delete[] sequences;
+          cleanupOnError(sequences, sequenceCount);
           printErrorAndExit("Failed to parse number", 2);
         }
       }
 
       if (count < 0)
       {
-        delete[] sequences;
+        cleanupOnError(sequences, sequenceCount);
         printErrorAndExit("Failed to parse number", 2);
       }
 
@@ -99,7 +114,7 @@ namespace karpenko
         }
         catch (const std::bad_alloc&)
         {
-          delete[] sequences;
+          cleanupOnError(sequences, sequenceCount);
           printErrorAndExit("Memory allocation failed", 1);
         }
 
@@ -124,7 +139,7 @@ namespace karpenko
         }
         catch (const std::bad_alloc&)
         {
-          delete[] sequences;
+          cleanupOnError(sequences, sequenceCount);
           printErrorAndExit("Memory allocation failed", 1);
         }
 
@@ -134,12 +149,12 @@ namespace karpenko
           {
             if (std::cin.eof())
             {
-              delete[] sequences;
+              cleanupOnError(sequences, sequenceCount + 1);
               printErrorAndExit("Insufficient elements in sequence", 7);
             }
             else
             {
-              delete[] sequences;
+              cleanupOnError(sequences, sequenceCount + 1);
               printErrorAndExit("Failed to parse number", 2);
             }
           }
@@ -151,7 +166,7 @@ namespace karpenko
 
     if (!hasAnyElements && sequenceCount > 0)
     {
-      delete[] sequences;
+      cleanupOnError(sequences, sequenceCount);
       printErrorAndExit("No elements found", 3);
     }
 
@@ -247,9 +262,17 @@ int main(int argc, char* argv[])
   long long sequenceCount = 0;
   long long totalElements = 0;
 
-  karpenko::Sequence* sequences = karpenko::readAllSequences(sequenceCount, totalElements);
-
-  karpenko::calculateAndPrint(trait, sequences, sequenceCount, totalElements);
+  karpenko::Sequence* sequences = nullptr;
+  try
+  {
+    sequences = karpenko::readAllSequences(sequenceCount, totalElements);
+    karpenko::calculateAndPrint(trait, sequences, sequenceCount, totalElements);
+  }
+  catch (...)
+  {
+    karpenko::freeSequences(sequences, sequenceCount);
+    throw;
+  }
 
   karpenko::freeSequences(sequences, sequenceCount);
 
