@@ -103,7 +103,7 @@ int main(int argc, char ** argv)
       returnCode = 2;
       break;
     }
-    if (seqCount >= capacity) 
+    if (seqCount >= capacity)
     {
       int newCapacity = (capacity == 0) ? 4 : capacity * 2;
       int ** newSequences = new int * [newCapacity];
@@ -133,7 +133,7 @@ int main(int argc, char ** argv)
     {
       sequences[seqCount] = new int[count];
     }
-    catch (const std::bad_alloc&)
+    catch (const std::bad_alloc & e)
     {
       std::cerr << "Memory allocation failed\n";
       hasError = true;
