@@ -58,7 +58,7 @@ int main(int argc, char **argv)
       std::cerr << "Ошибка выделения памяти" << std::endl;
       return 1;
     }
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < count; i++) {
       if (!(std::cin >> seq[i])) {
         delete[] seq;
         for (size_t j = 0; j < seq_count; j++) delete[] sequences[j];
@@ -69,7 +69,7 @@ int main(int argc, char **argv)
       total_elements++;
     }
     sequences[seq_count] = seq;
-    sizes[seq_count] = size;
+    sizes[seq_count] = count;
     seq_count++;
   }
   if (trait == "size") {
