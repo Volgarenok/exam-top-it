@@ -81,6 +81,21 @@ namespace krivoshapov
         std::free(sequences);
         printError("Memory allocation failed", 1);
       }
+
+      for (int i = 0; i < currentSize; ++i)
+      {
+        if (!(std::cin >> data[i]))
+        {
+          std::free(data);
+          for (size_t j = 0; j < *count; ++j)
+          {
+            std::free(sequences[j].data);
+          }
+          std::free(sequences);
+          *hasError = true;
+          return nullptr;
+        }
+      }
     }
 
     return sequences;
