@@ -1,0 +1,324 @@
+#include "allMethods.hpp"
+#include <iostream>
+#include <cstdlib>
+#include <cmath>
+#include <cstring>
+
+namespace kuznetsov {
+
+  void append(int*** array, int** element, size_t capacity)
+  {
+    int** newSeq = new int*[capacity + 1];
+    for (size_t i = 0; i < capacity; ++i) {
+      newSeq[i] = (*array)[i];
+    }
+    newSeq[capacity] = *element;
+    delete[] *array;
+    *array = newSeq;
+  }
+
+  void append(size_t** array, size_t element, size_t capacity)
+  {
+    size_t* newArr = new size_t[capacity + 1];
+    for (size_t i = 0; i < capacity; ++i) {
+      newArr[i] = (*array)[i];
+    }
+    newArr[capacity] = element;
+    delete[] *array;
+    *array = newArr;
+  }
+
+  void deleting(int** array, size_t count)
+  {
+    for (size_t i = 0; i < count; ++i) {
+      delete[] array[i];
+    }
+    delete[] array;
+  }
+
+  int match(const char* const* commands, const char* enter, size_t count)
+  {
+    for (size_t i = 0; i < count; ++i) {
+      if (strcmp(commands[i], enter) == 0) {
+        return static_cast<int>(i);
+      }
+    }
+    return -1;
+  }
+
+  int cmpInt(const void* a, const void* b)
+  {
+    int ia = *static_cast<const int*>(a);
+    int ib = *static_cast<const int*>(b);
+    return (ia > ib) - (ia < ib);
+  }
+
+  int cmpSize(const void* a, const void* b)
+  {
+    size_t sa = *static_cast<const size_t*>(a);
+    size_t sb = *static_cast<const size_t*>(b);
+    if (sa < sb) {
+      return -1;
+    }
+    if (sa > sb) {
+      return 1;
+    }
+    return 0;
+  }
+
+  void size(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    (void)seqs;
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i) {
+      total += lens[i];
+    }
+    out << total << '\n';
+  }
+
+  void median(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i) {
+      total += lens[i];
+    }
+    if (total == 0) {
+      out << "0\n";
+      return;
+    }
+
+    int* all = new int[total];
+    size_t idx = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        all[idx++] = seqs[i][j];
+      }
+    }
+
+    qsort(all, total, sizeof(int), cmpInt);
+
+    if (total % 2 == 1) {
+      out << all[total / 2] << '\n';
+    } else {
+      out << (all[total / 2 - 1] + all[total / 2]) / 2 << '\n';
+    }
+
+    delete[] all;
+  }
+
+  void maxln(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    (void)seqs;
+    if (count == 0) {
+      out << "0\n";
+      return;
+    }
+    size_t max_len = lens[0];
+    for (size_t i = 1; i < count; ++i) {
+      if (lens[i] > max_len)
+        max_len = lens[i];
+    }
+    out << max_len << '\n';
+  }
+
+  void maxseq(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    if (count == 0) {
+      out << "0\n";
+      return;
+    }
+    size_t idx = 0;
+    for (size_t i = 1; i < count; ++i) {
+      if (lens[i] > lens[idx])
+        idx = i;
+    }
+    out << lens[idx];
+    for (size_t j = 0; j < lens[idx]; ++j) {
+      out << ' ' << seqs[idx][j];
+    }
+    out << '\n';
+  }
+
+  void minln(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    (void)seqs;
+    if (count == 0) {
+      out << "0\n";
+      return;
+    }
+    size_t min_len = lens[0];
+    for (size_t i = 1; i < count; ++i) {
+      if (lens[i] < min_len)
+        min_len = lens[i];
+    }
+    out << min_len << '\n';
+  }
+
+  void minseq(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    if (count == 0) {
+      out << "0\n";
+      return;
+    }
+    size_t idx = 0;
+    for (size_t i = 1; i < count; ++i) {
+      if (lens[i] < lens[idx])
+        idx = i;
+    }
+    out << lens[idx];
+    for (size_t j = 0; j < lens[idx]; ++j) {
+      out << ' ' << seqs[idx][j];
+    }
+    out << '\n';
+  }
+
+  void negative(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        if (seqs[i][j] < 0)
+          ++cnt;
+      }
+    }
+    out << cnt << '\n';
+  }
+
+  void positive(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        if (seqs[i][j] > 0)
+          ++cnt;
+      }
+    }
+    out << cnt << '\n';
+  }
+
+  void medianln(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    (void)seqs;
+    if (count == 0) {
+      out << "0\n";
+      return;
+    }
+    size_t* lengths = new size_t[count];
+    for (size_t i = 0; i < count; ++i) {
+      lengths[i] = lens[i];
+    }
+    qsort(lengths, count, sizeof(size_t), cmpSize);
+
+    if (count % 2 == 1) {
+      out << lengths[count / 2] << '\n';
+    } else {
+      out << (lengths[count / 2 - 1] + lengths[count / 2]) / 2 << '\n';
+    }
+
+    delete[] lengths;
+  }
+
+  void empty(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    (void)seqs;
+    size_t cnt = 0;
+    for (size_t i = 0; i < count; ++i) {
+      if (lens[i] == 0)
+        ++cnt;
+    }
+    out << cnt << '\n';
+  }
+
+  void sumNegative(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    long long sum = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        if (seqs[i][j] < 0)
+          sum += seqs[i][j];
+      }
+    }
+    out << sum << '\n';
+  }
+
+  void sumPositive(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    long long sum = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        if (seqs[i][j] > 0)
+          sum += seqs[i][j];
+      }
+    }
+    out << sum << '\n';
+  }
+
+  void average(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    long long total = 0;
+    size_t total_count = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        total += seqs[i][j];
+        ++total_count;
+      }
+    }
+    if (total_count == 0) {
+      out << "0\n";
+      return;
+    }
+    out << total / static_cast<long long>(total_count) << '\n';
+  }
+
+  void sigma(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i) {
+      total += lens[i];
+    }
+    if (total == 0) {
+      out << "0\n";
+      return;
+    }
+
+    int* all = new int[total];
+    size_t idx = 0;
+    for (size_t i = 0; i < count; ++i) {
+      for (size_t j = 0; j < lens[i]; ++j) {
+        all[idx++] = seqs[i][j];
+      }
+    }
+
+    double mean = 0.0;
+    for (size_t i = 0; i < total; ++i) {
+      mean += all[i];
+    }
+    mean /= total;
+
+    double variance = 0.0;
+    for (size_t i = 0; i < total; ++i) {
+      double diff = static_cast<double>(all[i]) - mean;
+      variance += diff * diff;
+    }
+    variance /= total;
+
+    double stddev = sqrt(variance);
+    out << llround(stddev) << '\n';
+
+    delete[] all;
+  }
+
+  void dobsov(const int* const* seqs, const size_t* lens, size_t count, std::ostream& out)
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < count; ++i) {
+      long long sum = 0;
+      for (size_t j = 0; j < lens[i]; ++j) {
+        sum += seqs[i][j];
+      }
+      if (sum < 61)
+        ++cnt;
+    }
+    out << cnt << '\n';
+  }
+}
