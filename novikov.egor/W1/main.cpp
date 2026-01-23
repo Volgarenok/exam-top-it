@@ -48,11 +48,14 @@ void freeMemory(int **sequences, int *sequenceSizes, int count)
   delete[] sequenceSizes;
 }
 
-int compareInt(const void* a, const void* b) {
-  int int_a = *((int*)a);
-  int int_b = *((int*)b);
-  if (int_a < int_b) return -1;
-  if (int_a > int_b) return 1;
+int compareInt(const void *a, const void *b)
+{
+  int int_a = *((int *)a);
+  int int_b = *((int *)b);
+  if (int_a < int_b)
+    return -1;
+  if (int_a > int_b)
+    return 1;
   return 0;
 }
 
