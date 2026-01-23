@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <new>
 
 namespace parsov
 {
@@ -16,6 +17,8 @@ namespace parsov
 
     bool addValue(int value);
     size_t getCount() const;
+    size_t countPositive() const;
+    size_t countNegative() const;
 
   private:
     int* data_;
@@ -46,8 +49,12 @@ bool parsov::SequenceBuffer::addValue(int value)
       return false;
     }
   }
-  data_[count_++] = value;
-  return true;
+  if (data_)
+  {
+    data_[count_++] = value;
+    return true;
+  }
+  return false;
 }
 
 size_t parsov::SequenceBuffer::getCount() const
@@ -55,18 +62,47 @@ size_t parsov::SequenceBuffer::getCount() const
   return count_;
 }
 
+size_t parsov::SequenceBuffer::countPositive() const
+{
+  size_t result = 0;
+  for (size_t i = 0; i < count_; ++i)
+  {
+    if (data_[i] > 0)
+    {
+      result++;
+    }
+  }
+  return result;
+}
+
+size_t parsov::SequenceBuffer::countNegative() const
+{
+  size_t result = 0;
+  for (size_t i = 0; i < count_; ++i)
+  {
+    if (data_[i] < 0)
+    {
+      result++;
+    }
+  }
+  return result;
+}
+
 bool parsov::SequenceBuffer::expand()
 {
   const size_t new_capacity = (capacity_ == 0) ? 10 : capacity_ * 2;
   int* new_data = new(std::nothrow) int[new_capacity];
+  
   if (!new_data)
   {
     return false;
   }
+
   for (size_t i = 0; i < count_; ++i)
   {
     new_data[i] = data_[i];
   }
+
   delete[] data_;
   data_ = new_data;
   capacity_ = new_capacity;
@@ -87,6 +123,7 @@ int parsov::run(int argc, char* argv[])
 
   const std::string trait = argv[1];
   parsov::SequenceBuffer storage;
+  
   int n = 0;
   bool has_any_input = false;
 
@@ -114,7 +151,11 @@ int parsov::run(int argc, char* argv[])
 
   if (!has_any_input)
   {
-    return std::cin.eof() ? 6 : 2;
+    if (std::cin.eof())
+    {
+      return 6;
+    }
+    return 2;
   }
 
   if (storage.getCount() == 0)
@@ -124,11 +165,19 @@ int parsov::run(int argc, char* argv[])
 
   if (trait == "size")
   {
-    std::cout << storage.getCount() << std::endl;
+    std::cout << storage.getCount() << "\n";
+  }
+  else if (trait == "positive")
+  {
+    std::cout << storage.countPositive() << "\n";
+  }
+  else if (trait == "negative")
+  {
+    std::cout << storage.countNegative() << "\n";
   }
   else
   {
-    std::cout << "<NOT SUPPORT>" << std::endl;
+    std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
 
