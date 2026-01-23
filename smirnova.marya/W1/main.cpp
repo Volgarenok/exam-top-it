@@ -299,5 +299,69 @@ namespace smirnova
 
     return 0;
   }
+}
 
+int main(
+  int argc,
+  char* argv[])
+{
+  using namespace smirnova;
+  if (argc != 2)
+  {
+    std::cerr << "Usage: " << argv[0] << " <trait>" << std::endl;
+    return 4;
+  }
+
+  char* trait = argv[1];
+  bool supported = false;
+  const char* supportedTraits[] = {"size", "maxln", "negative"};
+
+  for (int i = 0; i < 3; ++i)
+  {
+    if (std::strcmp(trait, supportedTraits[i]) == 0)
+    {
+      supported = true;
+      break;
+    }
+  }
+
+  if (!supported)
+  {
+    if (std::strcmp(trait, "all") == 0)
+    {
+      std::cout << "<NOT SUPPORT>" << std::endl;
+      return 0;
+    }
+    std::cerr << "Trait not supported" << std::endl;
+    return 5;
+  }
+
+  SequenceCollection col;
+  int readResult = readInput(&col);
+
+  if (readResult != 0)
+  {
+    return readResult;
+  }
+
+  if (col.totalElements == 0)
+  {
+    std::cerr << "No elements in sequences" << std::endl;
+    return 3;
+  }
+
+  if (std::strcmp(trait, "size") == 0)
+  {
+    calculateSize(&col);
+  }
+  else if (std::strcmp(trait, "maxln") == 0)
+  {
+    calculateMaxln(&col);
+  }
+  else if (std::strcmp(trait, "negative") == 0)
+  {
+    calculateNegative(&col);
+  }
+
+  return 0;
 }
