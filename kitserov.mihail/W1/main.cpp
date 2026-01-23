@@ -2,7 +2,7 @@
 
 namespace kitserov
 {
-  void dataDelete(int* data[], size_t size);
+  void dataDelete(int** data, size_t size);
 }
 
 int main(int argc, char* argv[])
@@ -12,7 +12,7 @@ int main(int argc, char* argv[])
     std::cerr << "incorrect arguments\n";
     return 4;
   }
-  int* data[] = {};
+  int** data = nullptr;
   size_t dataSize = 0;
   size_t countLine = 0;
   std::cin >> countLine;
@@ -20,8 +20,8 @@ int main(int argc, char* argv[])
     std::cerr << "unsucces read count line\n";
     return 2;
   }
+  int* line = nullptr;
   while (!std::cin.eof()) {
-    int* line = nullptr;
     try {
       line = new int[countLine];
     } catch (...) {
@@ -29,23 +29,44 @@ int main(int argc, char* argv[])
       dataDelete(data, dataSize);
       return 1;
     }
-    dataSize++;
     for (size_t i = 0; i < countLine; i++) {
       std::cin >> line[i];
       if (std::cin.fail()) {
         std::cerr << "unsucces read number\n";
+        delete[] line;
         dataDelete(data, dataSize);
         return 2;
       }
     }
+    try {
+      int** temp = new int*[dataSize + 1];
+      for (size_t i = 0; i < dataSize; i++) {
+        temp[i] = data[i];
+      }
+      temp[dataSize] = line;
+      delete[] data;
+      data = temp;
+      dataSize++;
+    } catch (...) {
+      std::cerr << "bad allocation memory\n";
+      delete[] line;
+      dataDelete(data, dataSize);
+      return 1;
+    }
     std::cin >> countLine;
   }
+  if (line == nullptr) {
+    std::cerr << "no one element";
+    return 3;
+  }
   dataDelete(data, dataSize);
+  return 0;
 }
 
-void kitserov::dataDelete(int* data[], size_t size)
+void kitserov::dataDelete(int** data, size_t size)
 {
   for (size_t i = 0; i < size; i++) {
     delete[] data[i];
   }
+  delete[] data;
 }
