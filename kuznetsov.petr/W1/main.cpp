@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <cmath>
+#include <cstring>
 
 namespace kuznetsov {
   void append(int*** array, int** element, size_t capacity);
@@ -32,7 +33,7 @@ int main(int argc, char* args[])
 {
   using processFunc = void(*)(const int* const* seqs, const size_t* lens, size_t count);
   size_t countCommands = 16;
-  char* parametrs[] = {
+  const char* parametrs[] = {
         "size", "median", "maxln", "maxseq", "minln", "minseq", "negative", "positive", "medianln",
         "empty", "sum-negative", "sum-positive", "average", "sigma", "dobsov", "all"
       };
@@ -145,7 +146,7 @@ void kuznetsov::deleting(int** array, size_t count)
 int kuznetsov::match(const char* const* commands, const char* enter, size_t count)
 {
   for (int i = 0; i < count; ++i) {
-    if (std::strcmp(commands[i], enter) == 0) {
+    if (strcmp(commands[i], enter) == 0) {
       return i;
     }
   }
@@ -166,19 +167,21 @@ void kuznetsov::append(size_t** array, size_t element, size_t capacity)
 namespace kuznetsov {
   int cmpInt(const void* a, const void* b)
   {
-    int ia = *(const int*) a;
-    int ib = *(const int*) b;
+    int ia = *static_cast<const int*>(a);
+    int ib = *static_cast<const int*>(b);
     return (ia > ib) - (ia < ib);
   }
 
   int cmpSize(const void* a, const void* b)
   {
-    size_t sa = *(const size_t*) a;
-    size_t sb = *(const size_t*) b;
-    if (sa < sb)
+    size_t sa = *static_cast<const size_t*>(a);
+    size_t sb = *static_cast<const size_t*>(b);
+    if (sa < sb) {
       return -1;
-    if (sa > sb)
+    }
+    if (sa > sb) {
       return 1;
+    }
     return 0;
   }
 
