@@ -171,7 +171,6 @@ namespace gordejchik
     }
 
     return true;
-    
   }
 }
 
