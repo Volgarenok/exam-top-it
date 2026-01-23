@@ -234,4 +234,32 @@ int main(int argc, char* argv[])
     }
     std::cout << maxLen << "\n";
   }
+  else if (trait == "minln")
+  {
+    if (sequencesCount == 0)
+    {
+      std::cout << 0 << "\n";
+    }
+    else
+    {
+      int minLen = sequenceSizes[0];
+      for (int i = 1; i < sequencesCount; ++i)
+      {
+        if (sequenceSizes[i] < minLen)
+        {
+          minLen = sequenceSizes[i];
+        }
+      }
+      std::cout << minLen << "\n";
+    }
+  }
+
+  for (int i = 0; i < sequencesCount; ++i)
+  {
+    delete[] sequences[i];
+  }
+  delete[] sequences;
+  delete[] sequenceSizes;
+
+  return 0;
 }
