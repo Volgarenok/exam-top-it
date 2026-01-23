@@ -26,6 +26,7 @@ int main(int argc, char *argv[])
   }
   int **sequense_vec = nullptr;
   size_t size = 0;
+  size_t totalSize = 0;
   size_t len = 0;
   while (std::cin >> len) {
     if (len == 0) {
@@ -60,5 +61,9 @@ int main(int argc, char *argv[])
         return 2;
       }
     }
+    totalSize += len;
+  }
+  if (std::strcmp(argv[1], cmds[0]) == 0) {
+    std::cout << totalSize << '\n';
   }
 }
