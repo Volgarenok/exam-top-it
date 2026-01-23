@@ -75,15 +75,65 @@ namespace karpenko
       std::exit(5);
     }
   }
+
+  FileData openInputFiles(int argc, char* argv[])
+  {
+    FileData fileData;
+    fileData.count = argc - 3;
+    
+    try
+    {
+      fileData.files = new std::ifstream[fileData.count];
+    }
+    catch (const std::bad_alloc&)
+    {
+      printErrorAndExit("Memory allocation failed", 1);
+    }
+
+    bool allFilesOpened = true;
+    for (int i = 0; i < fileData.count; ++i)
+    {
+      fileData.files[i].open(argv[i + 3]);
+      if (!fileData.files[i].is_open())
+      {
+        std::cerr << "Cannot open file: " << argv[i + 3] << std::endl;
+        allFilesOpened = false;
+      }
+    }
+
+    if (!allFilesOpened)
+    {
+      delete[] fileData.files;
+      printErrorAndExit("File opening error", 11);
+    }
+
+    return fileData;
+  }
+
+  void closeInputFiles(FileData& fileData)
+  {
+    for (int i = 0; i < fileData.count; ++i)
+    {
+      if (fileData.files[i].is_open())
+      {
+        fileData.files[i].close();
+      }
+    }
+    delete[] fileData.files;
+    fileData.files = nullptr;
+    fileData.count = 0;
+  }
 }
 
 int main(int argc, char* argv[])
 {
   karpenko::validateCommandLineArguments(argc, argv);
   
-  std::cout << "Program started with trait: " << argv[1] << std::endl;
-  std::cout << "Output file: " << argv[2] << std::endl;
-  std::cout << "Input files count: " << (argc - 3) << std::endl;
+  karpenko::FileData inputFiles = karpenko::openInputFiles(argc, argv);
+  
+  std::cout << "Successfully opened " << inputFiles.count << " input files" << std::endl;
+  
+  karpenko::closeInputFiles(inputFiles);
 
   return 0;
 }
