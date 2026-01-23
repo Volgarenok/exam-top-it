@@ -1,122 +1,155 @@
   #include <iostream>
   #include <cstring>
 
-  namespace zhuravleva
+namespace zhuravleva
+{
+  struct Data
   {
-    struct Data
-    {
-      int* numbers;
-      size_t count;
-      size_t capacity;
-    };
+    int* numbers;
+    size_t count;
+    size_t capacity;
+  };
+   size_t size(Data* data)
+  {
+    return data -> count;
+  }
 
-    size_t size(Data* data)
+  size_t negative(Data* data)
+  {
+    size_t count = 0;
+    for (size_t i = 0; i < data -> count; i++)
     {
-      return data -> count;
-    }
-
-    size_t negative(Data* data)
-    {
-      size_t count = 0;
-      for (size_t i = 0; i < data -> count; i++)
+      if (data->numbers[i] < 0)
       {
-        if (data->numbers[i] < 0)
-        {
-          count++;
-        }
+        count++;
       }
-      return count;
     }
+    return count;
+  }
 
-    size_t positive(Data* data)
+  size_t positive(Data* data)
+  {
+    size_t count = 0;
+    for (size_t i = 0; i < data->count; i++)
     {
-      size_t count = 0;
-      for (size_t i = 0; i < data->count; i++)
+      if (data->numbers[i] > 0)
       {
-        if (data->numbers[i] > 0)
-        {
-          count++;
-        }
+        count++;
       }
-      return count;
     }
+    return count;
+  }
 
-    Data* createData()
-    {
-      Data* data = new Data;
-      data->capacity = 10;
-      data->count = 0;
-      data->numbers = new int[data->capacity];
-      return data;
-    }
+  Data* createData()
+  {
+    Data* data = new Data;
+    data->capacity = 10;
+    data->count = 0;
+    data->numbers = new int[data->capacity];
+    return data;
+  }
 
-    void freeData(Data* data)
+  void freeData(Data* data)
+  {
+    delete[] data->numbers;
+    delete data;
+  }
+
+  bool addNumber(Data* data, int value)
+  {
+    if (data->count == data->capacity)
     {
+      int newCapacity = data->capacity * 2;
+      int* newArray = new int[newCapacity];
+      if (!newArray) return false;
+      for (int i = 0; i < data->count; i++)
+      {
+        newArray[i] = data->numbers[i];
+      }
       delete[] data->numbers;
-      delete data;
+      data->numbers = newArray;
+      data->capacity = newCapacity;
     }
+    data->numbers[data->count] = value;
+    data->count++;
+    return true;
+  }
 
-    bool addNumber(Data* data, int value)
+  int readData(Data* data, bool& hasElements, bool& incompleteSequence)
+  {
+    int seqSize;
+    hasElements = false;
+    incompleteSequence = false;
+    while (std::cin >> seqSize)
     {
-      if (data->count == data->capacity)
+      if (seqSize < 0)
       {
-        int newCapacity = data->capacity * 2;
-        int* newArray = new int[newCapacity];
-        if (!newArray) return false;
-        for (int i = 0; i < data->count; i++)
-        {
-          newArray[i] = data->numbers[i];
-        }
-        delete[] data->numbers;
-        data->numbers = newArray;
-        data->capacity = newCapacity;
+        return 2;
       }
-      data->numbers[data->count] = value;
-      data->count++;
-      return true;
-    }
-
-
-    int readData(Data* data, bool& hasElements, bool& incompleteSequence)
-    {
-      int seqSize;
-      hasElements = false;
-      incompleteSequence = false;
-      while (std::cin >> seqSize)
+      for (int i = 0; i < seqSize; i++)
       {
-        if (seqSize < 0)
+        int element;
+        if (!(std::cin >> element))
         {
+          if (std::cin.eof())
+          {
+            incompleteSequence = true;
+            return 7;
+          }
           return 2;
         }
-        for (int i = 0; i < seqSize; i++)
+        hasElements = true;
+        if (!addNumber(data, element))
         {
-          int element;
-          if (!(std::cin >> element))
-          {
-            if (std::cin.eof())
-            {
-              incompleteSequence = true;
-              return 7;
-            }
-            return 2;
-          }
-          hasElements = true;
-          if (!addNumber(data, element))
-          {
-            return 1;
-          }
+          return 1;
         }
       }
-      return 0;
     }
-  }
-
-  int main()
-  {
-    Data* data = createData();
-    std::cout << "size: " << size(data) << "\n";
-    std::cout << "negatives: " << negative(data) << "\n";
-    std::cout << "positives: " << positive(data) << "\n";
-    freeData(data);
     return 0;
   }
+}
+
+int main(int argc, char* argv[])
+{
+  if (argc != 2)
+  {
+    std::cerr << "Incorrect command line arguments\n";
+    return 4;
+  }
+  if (std::cin.eof())
+  {
+    std::cerr << "Empty input\n";
+    return 6;
+  }
+  Data* data = createData();
+  if (!data || !data->numbers)
+  {
+    std::cerr << "Memory allocation failed\n";
+    return 1;
+  }
+  bool hasElements = false;
+  int result = readData(data, hasElements);
+  if (result == 1)
+  {
+    std::cerr << "Memory allocation failed while reading\n";
+    freeData(data);
+    return 1;
+  }
+  if (!std::cin.eof() && std::cin.fail())
+  {
+    std::cerr << "Reading error\n";
+    freeData(data);
+    return 2;
+  }
+  if (hasElements == false)
+  {
+    std::cerr << "Line is empty"
+    freeData(data);
+    return 3;
+  }
+  std::cout << "size: " << size(data) << "\n";
+  std::cout << "negatives: " << negative(data) << "\n";
+  std::cout << "positives: " << positive(data) << "\n";
+  freeData(data);
+  return 0;
+}
