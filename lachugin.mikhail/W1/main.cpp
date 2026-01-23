@@ -6,7 +6,19 @@ struct Sequence
   std::size_t length;
 };
 
-bool readSequence(Sequence &sequence);
+bool readSequence(Sequence &sequence)
+{
+  std::size_t length = 0;
+
+  if (!(std::cin >> length)) {
+    return false;
+  }
+
+  sequence.length = length;
+  sequence.data = nullptr;
+
+  return true;
+}
 
 int main(int argc, char *argv[])
 {
