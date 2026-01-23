@@ -17,5 +17,9 @@ int main(int argc, char *argv[])
     return 0;
   }
 
+  int value;
+  while (std::cin >> value) {
+  }
+
   return 0;
 }
