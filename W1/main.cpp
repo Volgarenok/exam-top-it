@@ -2,7 +2,8 @@
 
 int main()
 {
-  int *res = new int[1];
+  int res_size = 1;
+  int *res = new int[res_size];
   while (!std::cin.eof())
   {
     int n = 0;
@@ -12,12 +13,13 @@ int main()
     {
       std::cin>>temp_m[i];
     }
-    add(res,temp_m)
+    add(res,temp_m,res_size);
   }
+  
   return 0;
 }
 
-int add(int* a,int* b)
+int add(int* a,int* b, int n)
 {
   return 0;
 }
