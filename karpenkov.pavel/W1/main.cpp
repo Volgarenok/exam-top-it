@@ -57,7 +57,17 @@ int main(int argc, char **argv)
     sizes[seq_count] = size;
     seq_count++;
   }
-  std::cout << total_items << std::endl;
+  if (trait == "size") {
+    std::cout << total_elements << std::endl;
+  } else if (trait == "negative") {
+    int count = 0;
+    for (int i = 0; i < seq_count; i++) {
+      for (int j = 0; j < sizes[i]; j++) {
+        if (sequences[i][j] < 0) count++;
+      }
+    }
+    std::cout << count << std::endl;
+  }
 
   return 0;
 }
