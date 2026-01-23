@@ -37,7 +37,7 @@ namespace ulanova
 
     if (num < 0)
     {
-      std::cerr << "Error: Negative тгь size\n";
+      std::cerr << "Error: Negative size\n";
       return false;
     }
 
@@ -45,7 +45,7 @@ namespace ulanova
     emptyNum = (size == 0);
     return true;
   }
-   int* readSequence(std::istream& input, size_t size)
+   int* readNum(std::istream& input, size_t size)
   {
     if (size == 0)
     {
@@ -68,6 +68,49 @@ namespace ulanova
     }
     return num;
   }
+  bool countNums(std::istream& input, size_t& totalNums, size_t& totalElements)
+  {
+    totalNums = 0;
+    totalElements = 0;
+
+    while (true)
+    {
+      size_t size;
+      bool empty;
+      if (!readSize(input, size, empty))
+      {
+        break;
+      }
+
+      totalNums++;
+
+      if (!empty)
+      {
+        int dummy;
+        for (size_t i = 0; i < size; ++i)
+        {
+          if (!(input >> dummy))
+          {
+            std::cerr << "Error: Not enough elements in nums\n";
+            return false;
+          }
+        }
+        totalElements += size;
+      }
+    }
+    if (totalNums == 0)
+    {
+      std::cerr << "Error: Empty input\n";
+      return false;
+    }
+    if (totalElements == 0)
+    {
+      std::cerr << "Error: No elements in nums\n";
+      return false;
+    }
+
+    return true;
+  }
   int run(int argc, char* argv[])
   {
     if (!checkArguments(argc,argv))
@@ -80,8 +123,16 @@ namespace ulanova
       std::cout<< "NOT SSUPPORT\n";
       return 0;
     }
-    std::cout<< "0\n"
+    size_t totalNums = 0;
+    size_t totalElements = 0;
+    if (!countNums(std::cin, totalnums, totalElements))
+    {
+      return 2;
+    }
+    std::cout << totalElements << "\n";
+
     return 0;
+  }
   }
 }
 int main(int argc, int argv)
