@@ -31,19 +31,22 @@ namespace khasnulin
 int main(int argc, char **argv)
 {
   using namespace khasnulin;
-  size_t size = 16;
+  size_t cmd_size = 16;
   const char *cmds[] = {"size",     "median",   "maxln",    "maxseq", "minln",        "minseq",
                         "negative", "positive", "medianln", "empty",  "sum-negative", "sum-positive ",
                         "average",  "sigma",    "dobsov",   "all"};
+  const size_t all_cmds_i = 15;
+  const func commands_funcs[] = {size, median, maxseq, maxln, minln, minseq, size, size,
+                                 size, size,   size,   size,  size,  size,   size, size};
   if (argc != 2)
   {
     std::cerr << "incorrect args number, must be 1 argument\n";
     return 4;
   }
-  int cmd_i = findCmd(cmds, size, argv[1]);
-  if (cmd_i)
+  int cmd_i = findCmd(cmds, cmd_size, argv[1]);
+  if (cmd_i == -1)
   {
-    std::cerr << "unknown arg command\n";
+    std::cerr << "<command not support>\n";
     return 5;
   }
   int n = 0;
@@ -94,6 +97,28 @@ int main(int argc, char **argv)
         return 2;
       }
     }
+    if (!n)
+    {
+      std::cerr << "empty input\n";
+      clearSeqs(seqs, seqsSize);
+      return 6;
+    }
+    std::cout << "[" << cmds[cmd_i] << "]: ";
+    if (cmd_i != all_cmds_i)
+    {
+      commands_funcs[cmd_i](std::cout, seqs, seqsSize);
+      std::cout << "\n";
+    }
+    else
+    {
+      std::cout << "\n";
+      for (size_t i = 0; i < all_cmds_i; i++)
+      {
+        std::cout << "  " << "[" << cmds[i] << "]: ";
+        commands_funcs[i](std::cout, seqs, seqsSize);
+        std::cout << "\n";
+      }
+    }
   }
   catch (...)
   {
@@ -101,13 +126,7 @@ int main(int argc, char **argv)
     clearSeqs(seqs, seqsSize);
     return 1;
   }
-  if (!n)
-  {
-    std::cerr << "empty input\n";
-    clearSeqs(seqs, seqsSize);
-    return 6;
-  }
-  printSeqs(seqs, seqsSize);
+
   clearSeqs(seqs, seqsSize);
 }
 
