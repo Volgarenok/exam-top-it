@@ -145,7 +145,7 @@ namespace gordejchik
     return count;
   }
 
-  void processCharacteristic(const char *trait, const SequenceList &list)
+  bool processCharacteristic(const char *trait, const SequenceList &list)
   {
     if (std::strcmp(trait, "size") == 0) {
       std::cout << getTotalSize(list) << "\n";
@@ -166,8 +166,12 @@ namespace gordejchik
       std::cout << countNegative(list) << "\n";
 
     } else {
-      std::cout << "<NOT SUPPORT>\n";
+      std::cerr << "<NOT SUPPORT>\n";
+      return false;
     }
+
+    return true;
+    
   }
 }
 
@@ -261,8 +265,10 @@ int main(int argc, char *argv[])
     return 3;
   }
 
-  gordejchik::processCharacteristic(argv[1], list);
-  gordejchik::freeSequenceList(list);
+  if (!gordejchik::processCharacteristic(argv[1], list)) {
+    gordejchik::freeSequenceList(list);
+    return 4;
+  }
 
   return 0;
 }
