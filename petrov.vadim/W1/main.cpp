@@ -11,6 +11,16 @@ namespace petrov
   void minseq(int** seq, size_t* lens, size_t k);
 }
 
+size_t petrov::size(size_t* lens, size_t k)
+{
+  size_t res = 0;
+  for(size_t i = 0; i < k; ++i)
+  {
+    k += lens[i];
+  }
+  return res;
+}
+
 bool petrov::checkElements(size_t* lens, size_t k)
 {
   for(size_t i = 0; i < k; ++i)
