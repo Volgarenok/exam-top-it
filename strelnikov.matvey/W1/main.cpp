@@ -40,5 +40,10 @@ int main(int argc, char **argv)
     return 5;
   }
   size_t count = 0;
-  int *arr = input_array(count);
+  int *arr = nullptr;
+  try {
+    arr = input_array(count);
+  } catch (const std::bad_alloc &e) {
+    return 1;
+  }
 }
