@@ -11,7 +11,16 @@ int main(int argc, char *argv[])
 
   char *trait = argv[1];
 
+  bool sizeSupported = false;
+  bool maxlnSupported = false;
+
   if (strcmp(trait, "size") == 0) {
+    sizeSupported = true;
+  } else if (strcmp(trait, "maxln") == 0) {
+    maxlnSupported = true;
+  } else if (strcmp(trait, "all") == 0) {
+    sizeSupported = true;
+    maxlnSupported = true;
   } else {
     std::cout << "<NOT SUPPORT>" << std::endl;
     return 0;
@@ -24,6 +33,8 @@ int main(int argc, char *argv[])
   int expectedElements = 0;
   int elementsReadInCurrent = 0;
   int totalElements = 0;
+  int maxSequenceSize = 0;
+  int currentSequenceSize = 0;
   
   while (std::cin >> value) {
     inputEmpty = false;
@@ -35,6 +46,7 @@ int main(int argc, char *argv[])
       }
       expectedElements = value;
       elementsReadInCurrent = 0;
+      currentSequenceSize = 0;
       expectingSize = false;
       if (expectedElements == 0) {
         expectingSize = true;
@@ -42,8 +54,12 @@ int main(int argc, char *argv[])
     } else {
       elementsReadInCurrent++;
       totalElements++;
+      currentSequenceSize++;
       hasAnyElements = true;
       if (elementsReadInCurrent >= expectedElements) {
+        if (currentSequenceSize > maxSequenceSize) {
+          maxSequenceSize = currentSequenceSize;
+        }
         expectingSize = true;
       }
     }
@@ -69,8 +85,13 @@ int main(int argc, char *argv[])
     return 3;
   }
 
-  if (strcmp(trait, "size") == 0) {
+  if (strcmp(trait, "size") == 0 && sizeSupported) {
     std::cout << totalElements << std::endl;
+  } else if (strcmp(trait, "maxln") == 0 && maxlnSupported) {
+    std::cout << maxSequenceSize << std::endl;
+  } else if (strcmp(trait, "all") == 0) {
+    std::cout << totalElements << std::endl;
+    std::cout << maxSequenceSize << std::endl;
   }
 
   return 0;
