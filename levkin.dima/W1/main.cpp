@@ -1,5 +1,5 @@
 #include <iostream>
-#include <cstring> // Required for strcmp
+#include <cstring>
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
 
   char trait_req[256];
   std::strncpy(trait_req, argv[1], 255);
-  trait_req[255] = '\0'; // Ensure null termination
+  trait_req[255] = '\0'; 
 
   size_t capacity = 10, count = 0;
   long long** arrofarr = new long long*[capacity];
@@ -41,21 +41,29 @@ int main(int argc, char* argv[]) {
 
   long long n;
   bool has_input = false;
-  while (std::cin >> n) {
-    has_input = true;
-    if (n < 0) { std::cerr << "bad len\n"; return 2; }
-    if (count >= capacity) {
-      arrofarr = levkin::expand_double_ptr(arrofarr, capacity, capacity * 2);
-      lengths = levkin::expand_size_t(lengths, capacity, capacity * 2);
-      capacity *= 2;
+  try
+  {
+    while (std::cin >> n) {
+        has_input = true;
+        if (n < 0) { std::cerr << "bad len\n"; return 2; }
+        if (count >= capacity) {
+        arrofarr = levkin::expand_double_ptr(arrofarr, capacity, capacity * 2);
+        lengths = levkin::expand_size_t(lengths, capacity, capacity * 2);
+        capacity *= 2;
+        }
+        size_t len = static_cast<size_t>(n);
+        lengths[count] = len;
+        arrofarr[count] = new long long[len];
+        for (size_t i = 0; i < len; ++i) {
+        if (!(std::cin >> arrofarr[count][i])) return 7;
+        }
+        count++;
     }
-    size_t len = static_cast<size_t>(n);
-    lengths[count] = len;
-    arrofarr[count] = new long long[len];
-    for (size_t i = 0; i < len; ++i) {
-      if (!(std::cin >> arrofarr[count][i])) return 7;
-    }
-    count++;
+  } catch (const std::bad_alloc& e) {
+      for (size_t i = 0; i < count; i++) delete[] arrofarr[i];
+      delete[] arrofarr; delete[] lengths;
+      std::cerr << "bad alloc\n";
+      return 1;
   }
 
   if (!has_input) return 6;
@@ -99,7 +107,7 @@ namespace levkin {
       case 13: std::cout << get_sigma(arrofarr, lengths, count) << "\n"; break;
       case 14: std::cout << count_dobsov(arrofarr, lengths, count) << "\n"; break;
       case 15: print_all(arrofarr, lengths, count); break;
-      default: std::cerr << "Unknown characteristic\n"; return 5;
+      default: std::cout << "<NOT SUPPORT>"; std::cerr << "bad trait\n"; return 5;
     }
     return 0;
   }
@@ -230,7 +238,7 @@ namespace levkin {
       "negative", "positive", "medianln", "empty", "sum-negative",
       "sum-positive", "average", "sigma", "dobsov"
     };
-    for(size_t i = 0; i < 15; ++i) {
+    for(size_t i = 0; i < 15; ++i) {    
       std::cout << all_traits[i] << ": ";
       execute_trait(all_traits[i], arrofarr, lengths, count);
     }
