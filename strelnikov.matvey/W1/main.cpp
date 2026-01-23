@@ -35,7 +35,7 @@ int main(int argc, char **argv)
   if (argc != 2) {
     return 4;
   }
-  if (!check_trait(argv[2])) {
+  if (!check_trait(argv[1])) {
     std::cout << "Not support\n";
     return 5;
   }
