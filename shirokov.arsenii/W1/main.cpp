@@ -46,8 +46,22 @@ int main(int argc, char **argv)
   size_t *lengths = nullptr;
   size_t size = 0;
   size_t capacity = 0;
+  bool hasInput = false;
+
   while (std::cin >> n)
   {
+    hasInput = true;
+    if (std::cin.fail())
+    {
+      std::cerr << "Failed to read sequence size\n";
+      for (size_t i = 0; i < size; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 2;
+    }
     int *sqn = nullptr;
     try
     {
@@ -67,23 +81,26 @@ int main(int argc, char **argv)
     size_t i = 0;
     for (; i < n; ++i)
     {
-      std::cin >> sqn[i];
-      if (std::cin.fail())
+      if (!(std::cin >> sqn[i]))
       {
-        break;
+        delete[] sqn;
+        for (size_t j = 0; j < size; ++j)
+        {
+          delete[] sequences[j];
+        }
+        delete[] sequences;
+        delete[] lengths;
+        if (std::cin.eof())
+        {
+          std::cerr << "Insufficient elements in sequence\n";
+          return 7;
+        }
+        else
+        {
+          std::cerr << "Failed to read number\n";
+          return 2;
+        }
       }
-    }
-    if (i < n)
-    {
-      delete[] sqn;
-      for (size_t j = 0; j < size; ++j)
-      {
-        delete[] sequences[j];
-      }
-      delete[] sequences;
-      delete[] lengths;
-      std::cerr << "Insufficient elements in sequence\n";
-      return 7;
     }
 
     if (size >= capacity)
@@ -111,13 +128,31 @@ int main(int argc, char **argv)
     lengths[size] = n;
     size++;
   }
-  if (std::strcmp(argv[1], "size") == 0)
+
+  if (!hasInput)
   {
-    size_t totalElements = 0;
+    std::cerr << "Empty input\n";
+    return 6;
+  }
+
+  size_t totalElements = 0;
+  for (size_t i = 0; i < size; ++i)
+  {
+    totalElements += lengths[i];
+  }
+  if (totalElements == 0)
+  {
+    std::cerr << "No elements in sequences\n";
     for (size_t i = 0; i < size; ++i)
     {
-      totalElements += lengths[i];
+      delete[] sequences[i];
     }
+    delete[] sequences;
+    delete[] lengths;
+    return 3;
+  }
+  if (std::strcmp(argv[1], "size") == 0)
+  {
     std::cout << totalElements << "\n";
   }
   else if (std::strcmp(argv[1], "maxln") == 0)
@@ -181,4 +216,6 @@ int main(int argc, char **argv)
   }
   delete[] sequences;
   delete[] lengths;
+
+  return 0;
 }
