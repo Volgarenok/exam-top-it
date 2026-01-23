@@ -3,7 +3,11 @@
 
 namespace bukreev
 {
+  constexpr size_t initialSize = 4;
+
   int getTrait(std::string traitName);
+  int readAll(std::istream& in, int*** sequences, size_t** lenghts, size_t& count);
+  void growAll(int*** seqs, size_t** lens, size_t& capacity);
   int readSequence(std::istream& in, int** seq, size_t& len);
 }
 
@@ -22,9 +26,10 @@ int main(int argc, char* argv[])
     return 5;
   }
 
-  int* seq;
-  size_t len = 0;
-  int code = bukreev::readSequence(std::cin, &seq, len);
+  int** seqs = nullptr;
+  size_t* lens = nullptr;
+  size_t count = 0;
+  int code = bukreev::readAll(std::cin, &seqs, &lens, count);
   if (code != 0)
   {
     return code;
@@ -98,6 +103,77 @@ int bukreev::getTrait(std::string traitName)
     return 16;
   }
   return 0;
+}
+
+int bukreev::readAll(std::istream& in, int*** sequences, size_t** lenghts, size_t& count)
+{
+  size_t capacity = initialSize;
+  int** seqs = nullptr;
+  size_t* lens = nullptr;
+
+  try
+  {
+    seqs = new int*[capacity];
+    lens = new size_t[capacity];
+  }
+  catch (const std::bad_alloc& e)
+  {
+    return 1;
+  }
+
+  size_t size;
+  for (size = 0; true; size++)
+  {
+    if (size >= capacity)
+    {
+      int** oldSeqs = seqs;
+      size_t* oldLens = lens;
+      try
+      {
+        growAll(&seqs, &lens, capacity);
+      }
+      catch (const std::bad_alloc& e)
+      {
+        delete[] oldSeqs;
+        delete[] oldLens;
+        return 1;
+      }
+      delete[] oldSeqs;
+      delete[] oldLens;
+    }
+
+    int code = readSequence(in, &seqs[size], lens[size]);
+    if (code != 0 && code != 8)
+    {
+      return code;
+    }
+  }
+
+  *sequences = seqs;
+  *lenghts = lens;
+  count = size;
+
+  return 0;
+}
+
+void bukreev::growAll(int*** seqs, size_t** lens, size_t& capacity)
+{
+  constexpr double growRatio = 1.5;
+  size_t newCapacity = capacity * growRatio;
+
+  int** newSeqs = new int*[newCapacity];
+  size_t* newLens = new size_t[newCapacity];
+
+  for (size_t i = 0; i < capacity; i++)
+  {
+    newSeqs[i] = (*seqs)[i];
+    newLens[i] = (*lens)[i];
+  }
+
+  *seqs = newSeqs;
+  *lens = newLens;
+
+  capacity = newCapacity;
 }
 
 int bukreev::readSequence(std::istream& in, int** seq, size_t& len)
