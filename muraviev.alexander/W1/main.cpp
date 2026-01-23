@@ -26,7 +26,7 @@ int main(int argc, char* argv[]) {
   bool anyInput = false;
 
   while (true) {
-    size_t n;
+    int n;
 
     if (!(std::cin >> n)) {
       if (!anyInput) {
@@ -57,7 +57,7 @@ int main(int argc, char* argv[]) {
       return 1;
     }
 
-    for (size_t i = 0; i < n; ++i) {
+    for (size_t i = 0; i < (size_t)n; ++i) {
       if (!(std::cin >> stack[i])) {
         delete[] stack;
         return 7;
