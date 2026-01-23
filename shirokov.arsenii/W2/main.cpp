@@ -49,7 +49,7 @@ int main(int argc, char **argv)
   size_t capacity = 0;
   bool hasInput = false;
 
-  for (size_t k = 3; k < static_cast< size_t >(argc); ++k)
+  for (size_t k = 3; k < static_cast<size_t>(argc); ++k)
   {
     hasInput = true;
     std::ifstream in(argv[k]);
@@ -64,6 +64,19 @@ int main(int argc, char **argv)
       delete[] lengths;
       return 11;
     }
+    
+    if (in.peek() == std::ifstream::traits_type::eof())
+    {
+      std::cerr << "Empty file\n";
+      for (size_t i = 0; i < size; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] lengths;
+      return 12;
+    }
+    
     in >> n;
     if (in.fail())
     {
@@ -106,7 +119,7 @@ int main(int argc, char **argv)
         if (in.eof())
         {
           std::cerr << "Insufficient elements in sequence\n";
-          return 7;
+          return 13;
         }
         else
         {
@@ -215,6 +228,42 @@ int main(int argc, char **argv)
       }
     }
     std::cout << emptyCount << "\n";
+  }
+  else if (std::strcmp(argv[1], "minln") == 0)
+  {
+    size_t minLen = lengths[0];
+    for (size_t i = 1; i < size; ++i)
+    {
+      if (lengths[i] < minLen)
+      {
+        minLen = lengths[i];
+      }
+    }
+    std::cout << minLen << "\n";
+  }
+  else if (std::strcmp(argv[1], "negative") == 0)
+  {
+    size_t negCount = 0;
+    for (size_t i = 0; i < size; ++i)
+    {
+      for (size_t j = 0; j < lengths[i]; ++j)
+      {
+        if (sequences[i][j] < 0) negCount++;
+      }
+    }
+    std::cout << negCount << "\n";
+  }
+  else if (std::strcmp(argv[1], "positive") == 0)
+  {
+    size_t posCount = 0;
+    for (size_t i = 0; i < size; ++i)
+    {
+      for (size_t j = 0; j < lengths[i]; ++j)
+      {
+        if (sequences[i][j] > 0) posCount++;
+      }
+    }
+    std::cout << posCount << "\n";
   }
   else
   {
