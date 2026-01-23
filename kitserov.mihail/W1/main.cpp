@@ -1,8 +1,10 @@
+#include <cstring>
 #include <iostream>
 
 namespace kitserov
 {
   void dataDelete(int** data, size_t size);
+  void traitOutput(char* argv, int** data, size_t size);
 }
 
 int main(int argc, char* argv[])
@@ -55,10 +57,11 @@ int main(int argc, char* argv[])
     }
     std::cin >> countLine;
   }
-  if (line == nullptr) {
+  if (dataSize == 0) {
     std::cerr << "no one element";
     return 3;
   }
+  traitOutput(argv[1], data, dataSize);
   dataDelete(data, dataSize);
   return 0;
 }
@@ -69,4 +72,11 @@ void kitserov::dataDelete(int** data, size_t size)
     delete[] data[i];
   }
   delete[] data;
+}
+
+void kitserov::traitOutput(char* argv, int** data, size_t size)
+{
+  if (strcmp(argv, "size") == 0) {
+    std::cout << size << '\n';
+  }
 }
