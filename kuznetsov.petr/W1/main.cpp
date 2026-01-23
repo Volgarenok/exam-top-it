@@ -44,10 +44,11 @@ int main(int argc, char* args[])
         kuz::sumPositive, kuz::average, kuz::sigma, kuz::dobsov
       };
 
-  int matched = kuznetsov::match(parametrs, args[1], countCommands);
+
   if (argc != 2) {
     return 4;
   }
+  int matched = kuznetsov::match(parametrs, args[1], countCommands);
   if (matched == -1) {
     return 5;
   }
