@@ -31,9 +31,9 @@ int studilova::minLength(size_t* sizes, size_t count)
   {
     return 0;
   }
-  
+
   size_t minLength = sizes[0];
-  
+
   for (size_t i = 1; i < count; ++i)
   {
     if (sizes[i] < minLength)
@@ -41,7 +41,7 @@ int studilova::minLength(size_t* sizes, size_t count)
       minLength = sizes[i];
     }
   }
-  
+
   return minLength;
 }
 
@@ -57,17 +57,17 @@ int main(int argc, char* argv[])
 
   bool isSize = studilova::isEqual(trait, "size");
   bool isMinln = studilova::isEqual(trait, "minln");
-  
+
   if (!isSize && !isMinln)
   {
     std::cout << "<NOT SUPPORT>\n";
     return 5;
   }
-  
+
   const size_t firstCapacity = 10;
   int** sequences = new int*[firstCapacity];
   size_t* sizes = new size_t[firstCapacity];
-  
+
   size_t capacity = firstCapacity;
   size_t count = 0;
   size_t totalElements = 0;
@@ -126,7 +126,7 @@ int main(int argc, char* argv[])
       size_t newCapacity = capacity * 2;
       int** newSequences = new int*[newCapacity];
       size_t* newSizes = new size_t[newCapacity];
-      
+
       for (size_t i = 0; i < count; ++i)
       {
         newSequences[i] = sequences[i];
@@ -135,7 +135,7 @@ int main(int argc, char* argv[])
 
       delete[] sequences;
       delete[] sizes;
-      
+
       sequences = newSequences;
       sizes = newSizes;
       capacity = newCapacity;
@@ -154,14 +154,44 @@ int main(int argc, char* argv[])
     std::cerr << "Empty input\n";
     return 6;
   }
-  
-  std::cout << totalElements << "\n";
+
+  int result = 0;
+
+  if (isSize)
+  {
+    if (totalElements == 0)
+    {
+      for (size_t i = 0; i < count; ++i)
+      {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] sizes;
+      std::cerr << "No elements\n";
+      return 3;
+    }
+    result = studilova::totalSize(totalElements);
+  }
+  else if (isMinln)
+  {
+    if (count == 0)
+    {
+      delete[] sequences;
+      delete[] sizes;
+      std::cerr << "No elements\n";
+      return 3;
+    }
+    result = studilova::minLength(sizes, count);
+  }
+
+  std::cout << result << "\n";
+
   for (size_t i = 0; i < count; ++i)
   {
     delete[] sequences[i];
   }
   delete[] sequences;
   delete[] sizes;
-  
+
   return 0;
 }
