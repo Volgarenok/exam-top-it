@@ -44,10 +44,11 @@ int main(int argc, char *argv[])
       continue;
     }
     try {
-      int **tmp = new int *[++size]();
-      for (size_t i = 0; i < size - 1; ++i) {
+      int **tmp = new int *[size + 1]();
+      for (size_t i = 0; i < size; ++i) {
         tmp[i] = sequense_vec[i];
       }
+      ++size;
       delete[] sequense_vec;
       sequense_vec = tmp;
     } catch (...) {
