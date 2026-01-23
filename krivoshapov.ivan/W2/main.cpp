@@ -10,6 +10,12 @@ namespace krivoshapov
     int *data;
   };
 
+  struct Node
+  {
+    Sequence seq;
+    Node *next;
+  };
+
   Sequence readSequence(std::istream &input)
   {
     Sequence seq;
@@ -19,13 +25,13 @@ namespace krivoshapov
     int n;
     if (!(input >> n))
     {
-      seq.size = -1; // EOF
+      seq.size = -1;
       return seq;
     }
 
     if (n < 0)
     {
-      seq.size = -2; // Отрицательный размер
+      seq.size = -2;
       return seq;
     }
 
@@ -60,6 +66,39 @@ namespace krivoshapov
     }
     output << '\n';
   }
+
+  void addSequence(Node *&head, const Sequence &seq)
+  {
+    Node *newNode = new Node;
+    newNode->seq.size = seq.size;
+
+    if (seq.size > 0)
+    {
+      newNode->seq.data = new int[seq.size];
+      for (int i = 0; i < seq.size; ++i)
+      {
+        newNode->seq.data[i] = seq.data[i];
+      }
+    }
+    else
+    {
+      newNode->seq.data = nullptr;
+    }
+
+    newNode->next = head;
+    head = newNode;
+  }
+
+  void freeList(Node *head)
+  {
+    while (head != nullptr)
+    {
+      Node *temp = head;
+      head = head->next;
+      delete[] temp->seq.data;
+      delete temp;
+    }
+  }
 }
 
 int main(int argc, char *argv[])
@@ -80,6 +119,8 @@ int main(int argc, char *argv[])
     return 11;
   }
 
+  krivoshapov::Node *sequences = nullptr;
+
   if (argc > 3)
   {
     const char *inFileName = argv[3];
@@ -92,11 +133,13 @@ int main(int argc, char *argv[])
 
     krivoshapov::Sequence seq = krivoshapov::readSequence(inFile);
     krivoshapov::writeSequence(outFile, seq);
+    krivoshapov::addSequence(sequences, seq);
     delete[] seq.data;
 
     inFile.close();
   }
 
+  krivoshapov::freeList(sequences);
   outFile.close();
   return 0;
 }
