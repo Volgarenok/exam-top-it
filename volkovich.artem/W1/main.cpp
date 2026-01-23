@@ -143,6 +143,16 @@ int main(int argc, char* argv[]) {
       }
     }
     std::cout<< min_len;
+  } else if (strcmp(par_type, "negative")) {
+    size_t negs=0;
+    for (size_t i = 0;i<seq_count;i++) {
+      for (size_t j = 0;j<lengths[i];j++) {
+        if (sequences[i][j] < 0) {
+          negs += 1;
+        }
+      }
+    }
+    std:: cout<< negs;
   }
   else {
     std::cout<<"<NOT SUPPORT>";
@@ -153,6 +163,6 @@ int main(int argc, char* argv[]) {
   }
   delete[] sequences;
   delete[] lengths;
-  std:;cout <<'\n'
+  std::cout <<'\n';
   return 0;
 }
