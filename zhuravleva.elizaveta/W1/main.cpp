@@ -128,12 +128,25 @@ int main(int argc, char* argv[])
     return 1;
   }
   bool hasElements = false;
-  int result = readData(data, hasElements);
+  bool incompleteSequence = false;
+  int result = readData(data, hasElements, incompleteSequence);
   if (result == 1)
   {
     std::cerr << "Memory allocation failed while reading\n";
     freeData(data);
     return 1;
+  }
+  else if (result == 2)
+  {
+    std::cerr << "Reading error\n";
+    freeData(data);
+    return 2;
+  }
+  else if (result == 7)
+  {
+    std::cerr << "Not enough elements\n";
+    freeData(data);
+    return 7;
   }
   if (!std::cin.eof() && std::cin.fail())
   {
@@ -147,9 +160,27 @@ int main(int argc, char* argv[])
     freeData(data);
     return 3;
   }
-  std::cout << "size: " << size(data) << "\n";
-  std::cout << "negatives: " << negative(data) << "\n";
-  std::cout << "positives: " << positive(data) << "\n";
+
+  std::string command = argv[1];
+  if (command == "size")
+  {
+    std::cout << size(data) << "\n";
+  }
+  else if (command == "negative")
+  {
+    std::cout << negative(data) << "\n";
+  }
+  else if (command == "positive")
+  {
+    std::cout << positive(data) << "\n";
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>\n";
+    freeData(data);
+    return 5;
+  }
+
   freeData(data);
   return 0;
 }
