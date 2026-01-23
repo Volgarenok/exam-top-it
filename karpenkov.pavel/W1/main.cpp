@@ -22,8 +22,13 @@ int main(int argc, char **argv)
   size_t seq_count =0;
   size_t capacity 10;
 
-  sequences = new size_t * [capacity];
-  sizes = new size_t[capacity];
+  try {
+    sequences = new size_t*[capacity];
+    sizes = new size_t[capacity];
+  } catch (std::bad_alloc&) {
+    std::cerr << "Ошибка выделения памяти" << std::endl;
+    return 1;
+  }
 
   size_t total_items = 0;
 
@@ -41,8 +46,18 @@ int main(int argc, char **argv)
       delete[] sizes;
       return 2;
     }
-    size_t * seq = new size_t [count];
+    try{
+      size_t * seq = new size_t [count];
+    } catch (std::bad_alloc&) {
+      for (size_t i = 0; i < seq_count; i++) {
+        delete[] sequences[i];
+      }
+      delete[] sequences;
+      delete[] sizes;
 
+      std::cerr << "Ошибка выделения памяти" << std::endl;
+      return 1;
+    }
     for (size_t i = 0; i < size; i++) {
       if (!(std::cin >> seq[i])) {
         delete[] seq;
