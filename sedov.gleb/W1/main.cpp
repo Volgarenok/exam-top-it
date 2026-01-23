@@ -5,8 +5,8 @@ namespace sedov
 {
   bool strEqual(const char * a, const char * b);
   int calcSize(const int * b, int c);
-  int calcNeg(const int ** a, const int * b, int c);
-  int calcPos(const int ** a, const int * b, int c);
+  int calcNeg(int ** a, const int * b, int c);
+  int calcPos(int ** a, const int * b, int c);
 }
 
 int main(int argc, char ** argv)
@@ -17,10 +17,18 @@ int main(int argc, char ** argv)
     return 4;
   }
   const char * t = argv[1];
-  if (!sedov::strEqual(t, "size") && !sedov::strEqual(t, "positive") && !sedov::strEqual(t, "negative"))
+  bool r = !sedov::strEqual(t, "size");
+  r = r || !sedov::strEqual(t, "positive");
+  r = r || !sedov::strEqual(t, "negative");
+  if (r)
   {
     std::cerr << "NOT SUPPORT\n";
     return 5;
+  }
+  if (std::cin.eof())
+  {
+    std::cerr << "Inout is empty\n";
+    return 6;
   }
   int ** sequences = nullptr;
   int * seqSizes = nullptr;
@@ -41,7 +49,7 @@ int main(int argc, char ** argv)
     if (seqCount >= capacity)
     {
       int newCapacity = (capacity == 0) ? 4 : capacity * 2;
-      int** newSequences = new int*[newCapacity];
+      int ** newSequences = new int * [newCapacity];
       for (size_t i = 0; i < seqCount; ++i)
       {
         newSequences[i] = sequences[i];
@@ -51,7 +59,7 @@ int main(int argc, char ** argv)
         delete[] sequences;
       }
       sequences = newSequences;
-      int* newSeqSizes = new int[newCapacity];
+      int * newSeqSizes = new int[newCapacity];
       for (size_t i = 0; i < seqCount; ++i)
       {
         newSeqSizes[i] = seqSizes[i];
@@ -63,7 +71,17 @@ int main(int argc, char ** argv)
       seqSizes = newSeqSizes;
       capacity = newCapacity;
     }
-    sequences[seqCount] = new int[count];
+    try
+    {
+      sequences[seqCount] = new int[count];
+    }
+    catch (const std::bad_alloc & e)
+    {
+      std::cerr << "Memory failed\n";
+      hasError = true;
+      returnCode = 1;
+      break;
+    }
     seqSizes[seqCount] = count;
     if (count > 0)
     {
@@ -83,12 +101,19 @@ int main(int argc, char ** argv)
     }
     if (seqError)
     {
+      delete[] sequences[seqCount];
       break;
     }
     seqCount++;
   }
 
-  if (!hasError && !std::cin.eof())
+  if (!hasError && std::cin.eof() && count > 0)
+  {
+    std::cerr << "Incomplete seq at EOF\n";
+    hasError = true;
+    returnCode = 7;
+  }
+  else if (!hasError && !std::cin.eof() && std::cin.fail())
   {
     std::cerr << "Input error\n";
     hasError = true;
@@ -123,17 +148,11 @@ int main(int argc, char ** argv)
   {
     for (size_t i = 0; i < seqCount; ++i)
     {
-      if (sequences[i])
-      {
-        delete[] sequences[i];
-      }
+      delete[] sequences[i];
     }
     delete[] sequences;
   }
-  if (seqSizes)
-  {
-    delete[] seqSizes;
-  }
+  delete[] seqSizes;
   return returnCode;
 }
 
@@ -165,7 +184,7 @@ int sedov::calcSize(const int * b, int c)
   return size;
 }
 
-int sedov::calcNeg(const int ** a, const int * b, int c)
+int sedov::calcNeg(int ** a, const int * b, int c)
 {
   int count = 0;
   for (int i = 0; i < c; ++i)
@@ -181,7 +200,7 @@ int sedov::calcNeg(const int ** a, const int * b, int c)
   return count;
 }
 
-int sedov::calcPos(const int ** a, const int * b, int c)
+int sedov::calcPos(int ** a, const int * b, int c)
 {
   int count = 0;
   for (int i = 0; i < c; ++i)
