@@ -72,8 +72,8 @@ int main(int argc, char ** argv)
   }
   const char * trait = argv[1];
   bool r = !vasyakin::strEqual(trait, "size");
-  r = r && !vasyakin::strEqual(trait, "positive");
-  r = r && !vasyakin::strEqual(trait, "negative");
+  r = r || !vasyakin::strEqual(trait, "positive");
+  r = r || !vasyakin::strEqual(trait, "negative");
   if (r)
   {
     std::cerr << "<NOT SUPPORT>\n";
@@ -133,7 +133,7 @@ int main(int argc, char ** argv)
     {
       sequences[seqCount] = new int[count];
     }
-    catch (const std::bad_alloc&)
+    catch (const std::bad_alloc & e)
     {
       std::cerr << "Memory allocation failed\n";
       hasError = true;
