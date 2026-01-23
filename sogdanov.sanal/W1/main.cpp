@@ -1,12 +1,12 @@
 #include <iostream>
-#include <string>
 #include <cstring>
+#include <climits>
 
 struct Sequence {
   int * data;
   int size;
 };
-bool isValidTrait(const char* trait) {
+bool isValidTrait(const char * trait) {
     return strcmp(trait, "size") == 0 || strcmp(trait, "maxln") == 0 || strcmp(trait, "minln") == 0;
 }
 int main(int argc, char * argv[])
@@ -14,7 +14,7 @@ int main(int argc, char * argv[])
   if (argc != 2) {
     std::cerr << "Wrong number of arguments\n";
   }
-  string trait = argv[1];
+  const char * trait = argv[1];
   if (!isValidTrait(trait)) {
     std::cout << "NOT SUPPORT\n";
   }
@@ -23,24 +23,24 @@ int main(int argc, char * argv[])
   int seqCount = 0;
   int totalElements = 0;
   int maxSeqLen = 0;
-  int minSeqLen = 100000000000;
+  int minSeqLen = INT_MAX;
   while (true) {
     int seqSize;
-    if (!(cin >> seqSize)) {
-      if (cin.eof()) {
+    if (!(std::cin >> seqSize)) {
+      if (std::cin.eof()) {
          break;
       }
       if (seqCount >= seqCapacity) {
         int newCap = seqCapacity * 2;
-      }
-      Sequence * tempSeq = new Sequence[newCap];
-      for (size_t i = 0; i < seqCount; i++) {
+        Sequence * tempSeq = new Sequence[newCap];
+      for (int i = 0; i < seqCount; i++) {
         tempSeq[i] = sequences[i];
       }
       delete[] sequences;
       sequences = tempSeq;
       seqCapacity = newCap;
-   }
+      }
+    }
    Sequence& curr = sequences[seqCount];
    curr.size = seqSize;
    curr.data = nullptr;
