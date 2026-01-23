@@ -31,6 +31,23 @@ int main(int argc, char* argv[]) {
   SequencesData data = readAllSequences();
 }
 
+void exitWithError(int code) {
+  const char* msg = nullptr;
+  switch (code) {
+    case ERR_MEMORY: msg = "Error: Failed to allocate memory"; break;
+    case ERR_BAD_NUM: msg = "Error: Failed to recognize number"; break;
+    case ERR_ONLY_EMPTY: msg = "Error: No elements (only empty sequences)"; break;
+    case ERR_ARGS: msg = "Error: Invalid command line arguments"; break;
+    case ERR_BAD_TRAIT: msg = "Error: Trait not supported"; break;
+    case ERR_EMPTY_INPUT: msg = "Error: Empty input"; break;
+    case ERR_INCOMPLETE: msg = "Error: Incomplete sequence (not enough elements)"; break;
+  }
+  if (msg) {
+    std::cerr << msg << std::endl;
+  }
+  exit(code);
+}
+
 SequencesData readAllSequences() {
   int capacity = 0;
   int count = 0;
