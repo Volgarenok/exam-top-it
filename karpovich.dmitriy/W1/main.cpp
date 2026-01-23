@@ -190,6 +190,7 @@ int karpovich::process(const char *trait, int *data, int *size, int *starts, siz
   }
   if (std::strcmp(trait, "all")) {
     printNegative(data, total);
+    printPositive(data, total);
     printSize(total);
   } else {
     std::cout << "<NOT SUPPORT>";
