@@ -8,7 +8,6 @@ namespace yalovsky
     int size;
   };
 
-
   void ReadSequences(Sequence**& sequences, int& total_sequences)
   {
     const int initial_capacity = 4;
@@ -132,6 +131,25 @@ namespace yalovsky
     }
     delete[] sequences;
   }
+
+	bool IsTraitSupported(const char* trait)
+{
+  if (trait == nullptr)
+  {
+    return false;
+  }
+
+  const bool is_size = (trait[0] == 's' && trait[1] == 'i' && trait[2] == 'z' &&
+                        trait[3] == 'e' && trait[4] == '\0');
+  const bool is_positive = (trait[0] == 'p' && trait[1] == 'o' && trait[2] == 's' &&
+                            trait[3] == 'i' && trait[4] == 't' && trait[5] == 'i' &&
+                            trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
+  const bool is_negative = (trait[0] == 'n' && trait[1] == 'e' && trait[2] == 'g' &&
+                            trait[3] == 'a' && trait[4] == 't' && trait[5] == 'i' &&
+                            trait[6] == 'v' && trait[7] == 'e' && trait[8] == '\0');
+
+  return is_size || is_positive || is_negative;
+}
 
 }
 
