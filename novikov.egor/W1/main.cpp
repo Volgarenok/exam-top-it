@@ -2,6 +2,7 @@
 #include <cstring>
 #include <iostream>
 #include <limits>
+#include <cmath>
 
 bool addSequence(int ***allSequences, int **sequenceSizes, int *sequencesCount, int *sequencesCapacity,
                  int *currentSequence, int currentSize)
@@ -45,6 +46,14 @@ void freeMemory(int **sequences, int *sequenceSizes, int count)
   }
   delete[] sequences;
   delete[] sequenceSizes;
+}
+
+int compareInt(const void* a, const void* b) {
+  int int_a = *((int*)a);
+  int int_b = *((int*)b);
+  if (int_a < int_b) return -1;
+  if (int_a > int_b) return 1;
+  return 0;
 }
 
 int main(int argc, char *argv[])
