@@ -17,6 +17,12 @@ bool readSequence(Sequence &sequence)
   sequence.length = length;
   sequence.data = nullptr;
 
+  if (length == 0) {
+    return true;
+  }
+
+  sequence.data = new int[length];
+
   return true;
 }
 
