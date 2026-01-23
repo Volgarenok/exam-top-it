@@ -22,12 +22,25 @@ void extend(int *** seq_arr, size_t s, size_t & cap)
 
 int main(int argc, char ** argv)
 {
+  if (argc > 1) {
+    std::cerr << "Too many arguments\n";
+    return 4;
+  }
+  if (argc < 1) {
+    std::cerr << "Not enough arguments\n";
+    return 4;
+  }
   int ** sequences = nullptr;
   size_t n = 0;
   size_t size = 0;
   size_t capacity = 1;
 
   while (std::cin >> n) {
+    if (std::cin.fail()) {
+      std::cerr << "Reading failed\n";
+      rm(sequences, size);
+      return 2;
+    }
     int * seq = nullptr;
     try {
       seq = new int[n];
@@ -38,7 +51,17 @@ int main(int argc, char ** argv)
     }
 
     for (size_t i = 0; i < n; ++i) {
-      std::cin >> seq[i];
+      if (!(std::cin >> seq[i])) {
+        delete[] seq;
+        rm(sequences, size);
+        if (std::cin.eof()) {
+          std::cerr << "Not enough elements\n";
+          return 7;
+        } else if (std::cin.fail()) {
+          std::cerr << "Reading failed\n";
+          return 2;
+        }
+      }
     }
 
     if (size >= capacity) {
@@ -50,5 +73,7 @@ int main(int argc, char ** argv)
         return 1;
       }
     }
+    sequences[size] = seq;
+    ++size;
   }
 }
