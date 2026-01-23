@@ -69,10 +69,26 @@ int main(int argc, char ** argv)
 {
   if (argc != 2)
   {
-    std::cerr << "Invalid command line arguments\n";
     return 4;
   }
 
   const char * trait = argv[1];
 
+  if (argc != 2)
+  {
+    std::cerr << "Invalid command line arguments\n";
+    return 4;
+  }
+
+  if (!kondrat::is_trait_in_list(trait))
+  {
+    std::cerr << "Trait is not presented in the list\n";
+    return 5;
+  }
+
+  if (!kondrat::is_supported_trait(trait))
+  {
+    std::cout << "<NOT SUPPORT>\n";
+    return 0;
+  }
 }
