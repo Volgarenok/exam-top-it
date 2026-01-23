@@ -76,86 +76,65 @@ int main(int argc, char* argv[])
     }
 
     bool saw_any_token = false;
-    bool saw_any_element = false;
-    std::size_t total = 0;
+    alekseev::Sequence sequence;
+    const alekseev::ReadStatus status =
+        alekseev::readSequence(std::cin, sequence, saw_any_token);
 
-    while (true)
-    {
-      alekseev::Sequence sequence;
-      const alekseev::ReadStatus status =
-          alekseev::readSequence(std::cin, sequence, saw_any_token);
-
-      if (status == alekseev::ReadStatus::kEofBeforeSequence)
-      {
-        break;
-      }
-
-      if (status == alekseev::ReadStatus::kParseError)
-      {
-        std::cerr << "Failed to parse input number" << std::endl;
-        return alekseev::kExitParseError;
-      }
-
-      if (status == alekseev::ReadStatus::kPrematureEof)
-      {
-        std::cerr << "Unexpected EOF while reading sequence elements" << std::endl;
-        return alekseev::kExitPrematureEof;
-      }
-
-      if (!sequence.items.empty())
-      {
-        saw_any_element = true;
-      }
-
-      if (trait == alekseev::Trait::kSize)
-      {
-        total += sequence.items.size();
-      }
-      else if (trait == alekseev::Trait::kPositive)
-      {
-        for (const int value : sequence.items)
-        {
-          if (value > 0)
-          {
-            ++total;
-          }
-        }
-      }
-      else if (trait == alekseev::Trait::kNegative)
-      {
-        for (const int value : sequence.items)
-        {
-          if (value < 0)
-          {
-            ++total;
-          }
-        }
-      }
-      else
-      {
-        long long sum = 0;
-        for (const int value : sequence.items)
-        {
-          sum += value;
-        }
-        if (sum < 61)
-        {
-          ++total;
-        }
-      }
-
-    }
-
-    if (!saw_any_token)
+    if (status == alekseev::ReadStatus::kEofBeforeSequence)
     {
       std::cerr << "Input is empty" << std::endl;
       return alekseev::kExitEmptyInput;
     }
 
-    if (!saw_any_element)
+    if (status == alekseev::ReadStatus::kParseError)
+    {
+      std::cerr << "Failed to parse input number" << std::endl;
+      return alekseev::kExitParseError;
+    }
+
+    if (sequence.items.empty())
     {
       std::cerr << "No elements provided" << std::endl;
       return alekseev::kExitNoElements;
+    }
+
+    std::size_t total = 0;
+
+    if (trait == alekseev::Trait::kSize)
+    {
+      total = sequence.items.size();
+    }
+    else if (trait == alekseev::Trait::kPositive)
+    {
+      for (const int value : sequence.items)
+      {
+        if (value > 0)
+        {
+          ++total;
+        }
+      }
+    }
+    else if (trait == alekseev::Trait::kNegative)
+    {
+      for (const int value : sequence.items)
+      {
+        if (value < 0)
+        {
+          ++total;
+        }
+      }
+    }
+    else
+    {
+      long long sum = 0;
+      for (const int value : sequence.items)
+      {
+        sum += value;
+      }
+      if (sum < 61)
+      {
+        total = 1;
+      }
     }
 
     std::cout << total << std::endl;
@@ -325,48 +304,25 @@ alekseev::ReadStatus readSequence(
     alekseev::Sequence& sequence,
     bool& saw_any_token)
 {
-  std::string token;
-  if (!readToken(input, token))
-  {
-    if (input.eof())
-    {
-      return alekseev::ReadStatus::kEofBeforeSequence;
-    }
-    return alekseev::ReadStatus::kParseError;
-  }
-
-  saw_any_token = true;
-
-  long long size_ll = 0;
-  if (!parseLongLong(token, size_ll))
-  {
-    return alekseev::ReadStatus::kParseError;
-  }
-
-  if (size_ll < 0)
-  {
-    return alekseev::ReadStatus::kParseError;
-  }
-
-  if (size_ll > static_cast <long long>(std::numeric_limits <std::size_t>::max()))
-  {
-    return alekseev::ReadStatus::kParseError;
-  }
-
-  const std::size_t size = static_cast <std::size_t>(size_ll);
   sequence.items.clear();
-  sequence.items.reserve(size);
 
-  for (std::size_t i = 0; i < size; ++i)
+  std::string token;
+  while (true)
   {
     if (!readToken(input, token))
     {
       if (input.eof())
       {
-        return alekseev::ReadStatus::kPrematureEof;
+        if (!saw_any_token)
+        {
+          return alekseev::ReadStatus::kEofBeforeSequence;
+        }
+        return alekseev::ReadStatus::kOk;
       }
       return alekseev::ReadStatus::kParseError;
     }
+
+    saw_any_token = true;
 
     int value = 0;
     if (!parseInt(token, value))
@@ -376,8 +332,6 @@ alekseev::ReadStatus readSequence(
 
     sequence.items.push_back(value);
   }
-
-  return alekseev::ReadStatus::kOk;
 }
 
-}
+}  // namespace alekseev
