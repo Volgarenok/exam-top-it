@@ -205,7 +205,7 @@ int main(int argc, char* argv[])
     }
     result = studilova::minLength(sizes, count);
   }
-  else if (isMaxln)  // ← ДОБАВИТЬ ЭТОТ БЛОК
+  else if (isMaxln)
   {
     if (count == 0)
     {
