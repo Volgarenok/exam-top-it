@@ -76,7 +76,7 @@ int main(int argc, char *argv[])
     totalSize += len;
     maxLen = std::max(maxLen, len);
   }
-  if (emptySeq == 0) {
+  if (size == 0 && emptySeq == 0) {
     std::cerr << "empty input";
     clear(sequense_vec, size);
     return 6;
