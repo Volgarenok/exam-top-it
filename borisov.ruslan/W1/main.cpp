@@ -39,7 +39,19 @@ const char* validateArguments(int argc, char* argv[])
 }
 }
 
-int main()
+int main(int argc, char* argv[])
 {
+  using namespace borisov;
   
+  const char* trait = validateArguments(argc, argv);
+  
+  if (std::strcmp(trait, "size") != 0 &&
+      std::strcmp(trait, "negative") != 0 &&
+      std::strcmp(trait, "positive") != 0)
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
+    printError("Unknown trait", UNKNOWN_TRAIT);
+  }
+  
+  return SUCCESS;
 }
