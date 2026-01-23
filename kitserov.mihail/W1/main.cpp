@@ -4,7 +4,8 @@
 namespace kitserov
 {
   void dataDelete(int** data, size_t size);
-  void traitOutput(char* argv, int** data, size_t size);
+  void traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize);
+  size_t totalSize(size_t* lineSizes, size_t dataSize);
 }
 
 int main(int argc, char* argv[])
@@ -49,7 +50,6 @@ int main(int argc, char* argv[])
       temp[dataSize] = line;
       delete[] data;
       data = temp;
-      dataSize++;
 
       size_t* tempSizes = new size_t[dataSize + 1];
       for (size_t i = 0; i < dataSize; i++) {
@@ -58,6 +58,7 @@ int main(int argc, char* argv[])
       tempSizes[dataSize] = countLine;
       delete[] lineSizes;
       lineSizes = tempSizes;
+      dataSize++;
     } catch (...) {
       std::cerr << "bad allocation memory\n";
       delete[] line;
@@ -71,7 +72,7 @@ int main(int argc, char* argv[])
     std::cerr << "no one element";
     return 3;
   }
-  traitOutput(argv[1], data, dataSize);
+  traitOutput(argv[1], data, lineSizes, dataSize);
   dataDelete(data, dataSize);
   delete[] lineSizes;
   return 0;
@@ -85,9 +86,18 @@ void kitserov::dataDelete(int** data, size_t size)
   delete[] data;
 }
 
-void kitserov::traitOutput(char* argv, int** data, size_t size)
+void kitserov::traitOutput(char* argv, int** data, size_t* lineSizes, size_t dataSize)
 {
   if (strcmp(argv, "size") == 0) {
-    std::cout << size << '\n';
+    std::cout << totalSize(lineSizes, dataSize) << '\n';
   }
+}
+
+size_t kitserov::totalSize(size_t* lineSizes, size_t dataSize)
+{
+  size_t result = 0; 
+  for (size_t i = 0; i < dataSize; i++) {
+    result += lineSizes[i];
+  }
+  return result;
 }
