@@ -79,10 +79,39 @@ int main(int argc, char **argv)
       if (error)
         break;
     }
-
     total += n;
     ++seqs;
   }
+  if (error) {
+    delete[] sizes;
+    delete[] starts;
+    delete[] data;
+    return 2;
+  }
+
+  if (seqs == 0) {
+    delete[] sizes;
+    delete[] starts;
+    delete[] data;
+    return 6;
+  }
+
+  if (total == 0) {
+    delete[] sizes;
+    delete[] starts;
+    delete[] data;
+    return 3;
+  }
+
+  int ok = karpovich::process(trait, data, sizes, starts, seqs, total);
+  delete[] sizes;
+  delete[] starts;
+  delete[] data;
+  if (!ok) {
+    std::cout << "<NOT SUPPORT>\n";
+    return 5;
+  }
+  return 0;
 }
 
 int karpovich::readInt(std::istream &input, int &value)
@@ -192,7 +221,5 @@ int karpovich::process(const char *trait, int *data, int *size, int *starts, siz
     printNegative(data, total);
     printPositive(data, total);
     printSize(total);
-  } else {
-    std::cout << "<NOT SUPPORT>" << '\n';
   }
 }
