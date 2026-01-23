@@ -91,7 +91,13 @@ int main(int argc, char* args[])
 
   if (matched != 15) {
     funcs[matched](sequences, lensOfSeq, count);
+  } else {
+    for (size_t i = 0; i < countCommands - 1; ++i) {
+      funcs[i](sequences, lensOfSeq, count);
+    }
   }
+  delete[] lensOfSeq;
+  kuz::deleting(sequences, count);
 }
 
 void kuznetsov::append(int*** array, int** element, size_t capacity)
