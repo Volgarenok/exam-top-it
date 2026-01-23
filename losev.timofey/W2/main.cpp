@@ -3,7 +3,7 @@
 #include <cstdlib>
 
 namespace losev {
-  bool readSequence(std::istream& input, int**& seqData, size_t*& seqSizes, 
+  bool readSequence(std::istream& input, int**& seqData, size_t*& seqSizes,
  size_t& seqCount, size_t& capacity);
   size_t calculateSize(const size_t* seqSizes, size_t seqCount);
   size_t calculateMaxLen(const size_t* seqSizes, size_t seqCount);
@@ -13,7 +13,7 @@ namespace losev {
 
 int main(int argc, char** argv) {
   namespace los = losev;
-  
+
   if (argc < 3) {
     std::cerr << "Invalid command line arguments\n";
     return 4;
@@ -112,29 +112,28 @@ bool losev::readSequence(std::istream& input, int**& seqData, size_t*& seqSizes,
     }
     return false;
   }
-  
+
   if (length < 0) {
     return false;
   }
-  
+
   if (seqCount >= capacity) {
     size_t newCapacity = capacity * 2;
     int** newData = new int*[newCapacity];
     size_t* newSizes = new size_t[newCapacity];
-    
+
     for (size_t i = 0; i < seqCount; ++i) {
       newData[i] = seqData[i];
       newSizes[i] = seqSizes[i];
     }
-    
+
     delete[] seqData;
     delete[] seqSizes;
-    
+
     seqData = newData;
     seqSizes = newSizes;
     capacity = newCapacity;
   }
-  
   int* currentSeq = nullptr;
   if (length > 0) {
     currentSeq = new int[length];
@@ -145,10 +144,8 @@ bool losev::readSequence(std::istream& input, int**& seqData, size_t*& seqSizes,
       }
     }
   }
-  
   seqData[seqCount] = currentSeq;
   seqSizes[seqCount] = static_cast<size_t>(length);
   seqCount++;
-  
   return true;
 }
