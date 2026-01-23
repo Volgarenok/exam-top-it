@@ -176,7 +176,7 @@ int main(int argc, char ** argv)
     }
     std::cout << result << "\n";
   }
-  if (sequences) 
+  if (sequences)
   {
     for (int i = 0; i < seqCount; ++i)
     {
