@@ -1,20 +1,19 @@
 #include <iostream>
-#include <cstring>
+#include <string>
 #include <new>
-#include <cstddef>
 
 struct Sequence
 {
   long long *data = nullptr;
-  std::size_t size = 0;
+  size_t size = 0;
 };
 
 struct Store
 {
   Sequence *seqs = nullptr;
-  std::size_t count = 0;
-  std::size_t capacity = 0;
-  std::size_t totalElements = 0;
+  size_t count = 0;
+  size_t capacity = 0;
+  size_t totalElements = 0;
 };
 
 static void initStore(Store &st)
@@ -25,19 +24,19 @@ static void initStore(Store &st)
   st.totalElements = 0;
 }
 
-static int growStoreIfNeeded(Store &st)
+static int expandIfNeed(Store &st)
 {
   if (st.count < st.capacity)
   {
     return 0;
   }
-  std::size_t newCap = (st.capacity == 0) ? 4 : st.capacity * 2;
-  Sequence *newArr = new (std::nothrow) Sequence[newCap];
-  if (!newArr)
+  size_t newCap = (st.capacity == 0) ? 4 : st.capacity * 2;
+  Sequence *newArr = new Sequence[newCap];
+  if (newArr != nullptr)
   {
     return 1;
   }
-  for (std::size_t i = 0; i < st.count; ++i)
+  for (size_t i = 0; i < st.count; ++i)
   {
     newArr[i] = st.seqs[i];
   }
@@ -47,19 +46,19 @@ static int growStoreIfNeeded(Store &st)
   return 0;
 }
 
-static int pushSequence(Store &st, const long long *data, std::size_t n)
+static int pushSequence(Store &st, const long long *data, size_t n)
 {
-  if (growStoreIfNeeded(st) != 0)
+  if (expandIfNeed(st) != 0)
   {
     return 1;
   }
   long long *arr = nullptr;
   if (n > 0)
   {
-    arr = new (std::nothrow) long long[n];
-    if (!arr)
+    arr = new long long[n];
+    if (arr != nullptr)
       return 1;
-    for (std::size_t i = 0; i < n; ++i)
+    for (size_t i = 0; i < n; ++i)
       arr[i] = data[i];
   }
 
@@ -74,7 +73,7 @@ static void freeStore(Store &st)
 {
   if (st.seqs)
   {
-    for (std::size_t i = 0; i < st.count; ++i)
+    for (size_t i = 0; i < st.count; ++i)
     {
       delete[] st.seqs[i].data;
     }
@@ -83,7 +82,7 @@ static void freeStore(Store &st)
   initStore(st);
 }
 
-static bool isTraitInAllowedList(const std::string &t)
+static bool AllowedList(const std::string &t)
 {
   return t == "size" || t == "median" || t == "maxln" || t == "maxseq" || t == "minln" ||
          t == "minseq" || t == "negative" || t == "positive" || t == "medianln" || t == "empty" ||
@@ -112,7 +111,7 @@ static int readAll(Store &st)
 
     if (nll < 0)
       return 2;
-    std::size_t n = static_cast< std::size_t >(nll);
+    size_t n = static_cast< size_t >(nll);
 
     long long *tmp = nullptr;
     if (n > 0)
@@ -121,7 +120,7 @@ static int readAll(Store &st)
       if (!tmp)
         return 1;
 
-      for (std::size_t i = 0; i < n; ++i)
+      for (size_t i = 0; i < n; ++i)
       {
         if (!(std::cin >> tmp[i]))
         {
@@ -152,8 +151,8 @@ static long long traitSize(const Store &st)
 static long long traitNegative(const Store &st)
 {
   long long cnt = 0;
-  for (std::size_t i = 0; i < st.count; ++i)
-    for (std::size_t j = 0; j < st.seqs[i].size; ++j)
+  for (size_t i = 0; i < st.count; ++i)
+    for (size_t j = 0; j < st.seqs[i].size; ++j)
       if (st.seqs[i].data[j] < 0)
         ++cnt;
   return cnt;
@@ -161,8 +160,8 @@ static long long traitNegative(const Store &st)
 
 static long long traitMaxLen(const Store &st)
 {
-  std::size_t mx = 0;
-  for (std::size_t i = 0; i < st.count; ++i)
+  size_t mx = 0;
+  for (size_t i = 0; i < st.count; ++i)
     if (st.seqs[i].size > mx)
       mx = st.seqs[i].size;
   return static_cast< long long >(mx);
@@ -176,7 +175,7 @@ int main(int argc, char **argv)
     return 4;
   }
   std::string trait = argv[1];
-  if (!isTraitInAllowedList(trait))
+  if (!AllowedList(trait))
   {
     std::cerr << "Trait is not in the list\n";
     return 5;
