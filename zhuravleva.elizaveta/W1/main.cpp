@@ -192,7 +192,7 @@ int main(int argc, char* argv[])
   {
     std::cout << "<NOT SUPPORT>\n";
     zhuravleva::freeData(data);
-    return 5;
+    return 2;
   }
 
   zhuravleva::freeData(data);
