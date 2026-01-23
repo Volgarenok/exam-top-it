@@ -14,6 +14,7 @@ const char *const *find(const char *const *start, const char *const *end, const 
 
 int main(int argc, char *argv[])
 {
+  size_t emptySeq = 0;
   size_t maxLen = 0;
   constexpr size_t cmdsSize = 3;
   const char *cmds[cmdsSize]{"size", "maxln", "empty"};
@@ -31,6 +32,7 @@ int main(int argc, char *argv[])
   size_t len = 0;
   while (std::cin >> len) {
     if (len == 0) {
+      ++emptySeq;
       continue;
     }
     try {
@@ -69,5 +71,7 @@ int main(int argc, char *argv[])
     std::cout << totalSize << '\n';
   } else if (std::strcmp(argv[1], cmds[1]) == 0) {
     std::cout << maxLen << '\n';
+  } else if (std::strcmp(argv[1], cmds[2]) == 0) {
+    std::cout << emptySeq << '\n';
   }
 }
