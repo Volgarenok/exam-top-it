@@ -19,5 +19,22 @@ int main(int argc, char* argv[]) {
     std::cout << "<NOT SUPPORT>";
     return 5;
   }
+
+  bool anyInput = false;
+
+  while (true) {
+    int n;
+
+    if (!(std::cin >> n)) {
+      if (!anyInput) {
+        std::cerr << "Empty input\n";
+        return 6;
+      }
+      break;
+    }
+
+    anyInput = true;
+  }
+
   return 0;
 }
