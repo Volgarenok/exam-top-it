@@ -26,5 +26,46 @@ namespace vasyakin
     }
     return true;
   }
-  
+  void writeSequence(std::ostream& out, int* data, int size)
+  {
+    out << size;
+    for (int i = 0; i < size; ++i)
+    {
+      out << ' ' << data[i];
+    }
+    out << '\n';
+  }
+  int calculateNegative(int** sequences, int* sizes, int seqCount)
+  {
+    int count = 0;
+    for (int i = 0; i < seqCount; ++i)
+    {
+      for (int j = 0; j < sizes[i]; ++j)
+      {
+        if (sequences[i][j] < 0) ++count;
+      }
+    }
+    return count;
+  }
+  int calculatePositive(int** sequences, int* sizes, int seqCount)
+  {
+    int count = 0;
+    for (int i = 0; i < seqCount; ++i)
+    {
+      for (int j = 0; j < sizes[i]; ++j)
+      {
+        if (sequences[i][j] > 0) ++count;
+      }
+    }
+    return count;
+  }
+  void freeSequences(int** sequences, int* sizes, int seqCount)
+  {
+    for (int i = 0; i < seqCount; ++i)
+    {
+      delete[] sequences[i];
+    }
+    delete[] sequences;
+    delete[] sizes;
+  }
 }
