@@ -10,8 +10,8 @@ int main(int argc, char* argv[]) {
   const char* arg = argv[1];
 
   bool support = (
-    strcmp(arg, "size") == 0 || 
-    strcmp(arg, "negative") == 0 || 
+    strcmp(arg, "size") == 0 ||
+    strcmp(arg, "negative") == 0 ||
     strcmp(arg, "positive") == 0
     );
 
