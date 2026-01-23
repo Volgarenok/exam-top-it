@@ -99,6 +99,18 @@ namespace krivoshapov
       delete temp;
     }
   }
+
+  int calculateSize(Node *head)
+  {
+    int total = 0;
+    Node *current = head;
+    while (current != nullptr)
+    {
+      total += current->seq.size;
+      current = current->next;
+    }
+    return total;
+  }
 }
 
 int main(int argc, char *argv[])
@@ -121,13 +133,14 @@ int main(int argc, char *argv[])
 
   krivoshapov::Node *sequences = nullptr;
 
-  if (argc > 3)
+  for (int i = 3; i < argc; ++i)
   {
-    const char *inFileName = argv[3];
+    const char *inFileName = argv[i];
     std::ifstream inFile(inFileName);
     if (!inFile.is_open())
     {
       std::cerr << "Error: cannot open input file" << std::endl;
+      krivoshapov::freeList(sequences);
       return 11;
     }
 
@@ -137,6 +150,15 @@ int main(int argc, char *argv[])
     delete[] seq.data;
 
     inFile.close();
+  }
+
+  if (std::strcmp(trait, "size") == 0)
+  {
+    std::cout << krivoshapov::calculateSize(sequences) << std::endl;
+  }
+  else
+  {
+    std::cout << "<NOT SUPPORT>" << std::endl;
   }
 
   krivoshapov::freeList(sequences);
