@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 
 struct Sequence
 {
